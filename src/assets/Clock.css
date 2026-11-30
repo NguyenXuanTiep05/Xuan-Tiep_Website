@@ -1,6 +1,6 @@
 @reference "../app/global.css";
 .focused {
-    @apply fixed! w-full! h-full! left-0! top-0! z-50! inset-0! bg-(--bg-dark);
+    @apply fixed! w-full! h-full! left-0! top-0! z-50! inset-0! bg-(--bg);
 }
 .focused svg {
     width: 100%;

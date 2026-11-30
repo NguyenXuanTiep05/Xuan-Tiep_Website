@@ -1,9 +1,9 @@
 import { tabs } from "@/lib/shortcuts";
+import PageHeader from "@/components/shared/PageHeader";
 
 const sections = [
     {
         title: "Navigation",
-        icon: "\u{F0A1D}",
         shortcuts: [
             ...tabs.map((tab) => ({ keys: ["g", tab.key], label: tab.label })),
             { keys: ["?"], label: "Help" },
@@ -11,7 +11,6 @@ const sections = [
     },
     {
         title: "Finance",
-        icon: "\u{F0BDD}",
         shortcuts: [
             { keys: ["a"], label: "Add record (focus amount)" },
             { keys: ["i"], label: "Switch to income" },
@@ -21,7 +20,6 @@ const sections = [
     },
     {
         title: "Tasks",
-        icon: "\u{F0135}",
         shortcuts: [
             { keys: ["f"], label: "Clock focus mode" },
             { keys: ["Esc"], label: "Leave focus mode" },
@@ -29,7 +27,6 @@ const sections = [
     },
     {
         title: "General",
-        icon: "\u{F097B}",
         shortcuts: [{ keys: ["Esc"], label: "Leave the current input" }],
     },
 ];
@@ -37,30 +34,26 @@ const sections = [
 const HelpView = () => {
     return (
         <div className="slide-in content-wrapper">
-            <h1 className="page-title">Help</h1>
-            <p className="mb-8 max-w-2xl text-(--text-muted)">
-                Shortcuts work anywhere outside a text field. For two-key
-                shortcuts, press the keys one after the other.
-            </p>
-            <div className="slide-in grid grid-cols-2 items-start gap-6 max-laptop:grid-cols-1">
+            <PageHeader
+                title="Help"
+                description="Shortcuts work anywhere outside a text field. For two-key shortcuts, press the keys one after the other."
+            />
+            <div className="slide-in grid flex-1 min-h-0 grid-cols-2 grid-rows-2 gap-x-10 gap-y-8 max-laptop:flex-none max-laptop:grid-cols-1 max-laptop:grid-rows-none">
                 {sections.map((section) => (
-                    <section key={section.title} className="card">
-                        <h2 className="card-header">
-                            <span>{section.icon}</span>
-                            {section.title}
-                        </h2>
-                        <ul className="px-2 pb-2">
+                    <section key={section.title} className="flex min-h-0 flex-col">
+                        <h2 className="heading">{section.title}</h2>
+                        <ul className="min-h-0 overflow-y-auto no-scrollbar">
                             {section.shortcuts.map((shortcut) => (
                                 <li
                                     key={shortcut.label}
                                     className="flex items-center gap-4 px-2 py-1.5 text-(--text-lighter) hover:bg-(--bg-light)"
                                 >
                                     {shortcut.label}
-                                    <span className="ml-auto flex items-center gap-1 text-(--text-muted)">
+                                    <span className="ml-auto flex items-center gap-1">
                                         {shortcut.keys.map((key) => (
                                             <kbd
                                                 key={key}
-                                                className="min-w-6 bg-(--highlight) px-1.5 text-center text-(--text)"
+                                                className="min-w-6 border border-(--border) bg-(--bg-light) px-1.5 py-0.5 text-center font-mono text-xs text-(--text)"
                                             >
                                                 {key}
                                             </kbd>

@@ -8,6 +8,7 @@ import FinanceOverviewDto from "@/models/finance/FinanceOverviewDto";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 import "@/assets/FinanceOverview.css";
 import axios from "axios";
+import PageHeader from "@/components/shared/PageHeader";
 
 // const incomeNames = [
 //     "Salary",
@@ -148,13 +149,13 @@ const FinanceView = () => {
     };
 
     return (
-        <div className="slide-in content-wrapper flex flex-col">
-            <h1 className="page-title">Finance</h1>
+        <div className="slide-in content-wrapper">
+            <PageHeader title="Finance" />
             {err && (
-                <p className="mb-4 text-sm text-(--warning-text)">{err}</p>
+                <p className="mb-4 shrink-0 text-(--warning-text)">{err}</p>
             )}
-            <div className="slide-in flex flex-1 min-h-0 gap-6 max-tablet:flex-col max-tablet:flex-none">
-                <div className="w-96 shrink-0 flex flex-col gap-6 max-tablet:w-full">
+            <div className="slide-in flex flex-1 min-h-0 gap-10 max-tablet:flex-col max-tablet:flex-none max-tablet:gap-8">
+                <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-tablet:w-full max-tablet:min-w-0">
                     <IncomeExpense
                         amounts={[
                             (data?.summary.totalIncome ?? 0) +
@@ -163,16 +164,16 @@ const FinanceView = () => {
                             data?.summary.totalExpenses ?? 0,
                         ]}
                     />
-                    <FinanceValueForm onAdd={addRecord} />
-                    <div className="card flex flex-1 flex-col border-dashed max-tablet:h-40 max-tablet:flex-none">
-                        <h2 className="card-header">
-                            <span>{"\u{F012B}"}</span>
-                            breakdown
-                        </h2>
-                        <p className="label m-auto">wip: pie chart here</p>
-                    </div>
+                    <section className="flex flex-1 min-h-0 flex-col max-tablet:h-60 max-tablet:flex-none">
+                        <h2 className="heading">Breakdown</h2>
+                        <div className="callout flex flex-1 border border-dashed border-(--border) bg-transparent">
+                            <p className="label m-auto">WIP: Pie chart here</p>
+                        </div>
+                    </section>
                 </div>
-                <div className="flex-1 min-w-0 min-h-0 max-tablet:h-[60vh] max-tablet:flex-none">
+                <section className="flex min-w-0 flex-1 min-h-0 flex-col max-tablet:h-[75vh] max-tablet:flex-none">
+                    <h2 className="heading">History</h2>
+                    <FinanceValueForm onAdd={addRecord} />
                     <FinanceList
                         History={
                             data
@@ -189,7 +190,7 @@ const FinanceView = () => {
                         onDelete={removeRecord}
                         added={added}
                     />
-                </div>
+                </section>
             </div>
         </div>
     );

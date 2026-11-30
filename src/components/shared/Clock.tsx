@@ -121,26 +121,17 @@ const Clock = ({
         role="img"
         onDoubleClick={() => TimeToggle()}
       >
-        <circle
-          cx={50}
-          cy={50}
-          r={48}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-        ></circle>
         {Array.from({ length: 60 }, (_, i) => {
           const isHour = i % 5 === 0;
           return (
             <line
               key={i}
               x1={50}
-              y1={5}
+              y1={2}
               x2={50}
-              y2={isHour ? 12 : 8}
-              stroke="currentColor"
-              strokeWidth={isHour ? 1.6 : 0.75}
-              opacity={isHour ? 1 : 0.5}
+              y2={isHour ? 9 : 5}
+              stroke={isHour ? "var(--text)" : "var(--text-muted)"}
+              strokeWidth={isHour ? 1.5 : 0.5}
               transform={`rotate(${i * 6} 50 50)`}
             />
           );
@@ -149,49 +140,34 @@ const Clock = ({
           <g>
             <line
               x1={50}
-              y1={18}
+              y1={26}
               x2={50}
-              y2={50}
-              stroke="currentColor"
-              strokeWidth={1.6}
+              y2={56}
+              stroke="var(--text)"
+              strokeWidth={3.5}
               style={handStyle(angles.hour)}
             ></line>
             <line
               x1={50}
-              y1={13}
+              y1={11}
               x2={50}
-              y2={50}
-              stroke="currentColor"
-              strokeWidth={1.2}
+              y2={56}
+              stroke="var(--text-lighter)"
+              strokeWidth={2}
               style={handStyle(angles.minute)}
             ></line>
             <line
               x1={50}
-              y1={8}
+              y1={4}
               x2={50}
-              y2={50}
-              stroke="red"
-              strokeWidth={0.75}
+              y2={62}
+              stroke="var(--warning-text)"
+              strokeWidth={0.6}
               style={handStyle(angles.second)}
-            ></line>
-            <line
-              x1={50}
-              y1={43}
-              x2={50}
-              y2={50}
-              stroke="red"
-              strokeWidth={0.75}
-              style={handStyle(angles.second + 180)}
             ></line>
           </g>
         )}
-        <circle
-          cx={50}
-          cy={50}
-          r={2}
-          stroke="currentColor"
-          fill="currentColor"
-        ></circle>
+        <rect x={48} y={48} width={4} height={4} fill="var(--warning-text)"></rect>
       </svg>
       {showDTime_ && (
         <div className={`text-center w-full mt-4 select-none ${dTimeClassName}`}>
@@ -199,23 +175,28 @@ const Clock = ({
         </div>
       )}
       {showFocus && (
-        <div
-          className="absolute top-2 right-2 cursor-pointer"
+        <button
+          className="btn btn-sm absolute top-3 right-3 bg-transparent text-(--text-muted)"
           onClick={() => FocusMode(!focus)}
+          title={focus ? "Leave focus mode" : "Focus mode"}
         >
           <svg
             viewBox="0 0 24 24"
-            width="27"
-            height="27"
+            width="18"
+            height="18"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            strokeLinecap="round"
+            strokeLinecap="square"
             aria-hidden="true"
           >
-            <path d="M15.6 4.3 A8.5 8.5 0 1 0 19.7 8.4" />
+            {focus ? (
+              <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+            ) : (
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            )}
           </svg>
-        </div>
+        </button>
       )}
     </div>
   );

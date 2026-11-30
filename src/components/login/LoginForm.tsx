@@ -53,54 +53,52 @@ const LoginForm = () => {
     return (
         <article
             id="login-form"
-            className="animate card z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit bg-(--bg-dark) text-(--text) max-[492px]:w-11/12"
+            className="animate z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit border border-(--border) bg-(--bg) text-(--text) shadow-2xl max-[492px]:w-11/12"
         >
-            <h2 className="card-header">
-                <span className="text-(--input-highlight)">{"\u{F0341}"}</span>
-                login
-            </h2>
-            <form onSubmit={handleLogin} className="flex flex-col gap-4 px-5 pt-3 pb-5">
-                <div className="mb-3">
-                    <h1 className="text-xl font-semibold">
-                        <span className="text-(--input-highlight)">{"\u276F"} </span>
-                        welcome<span className="max-[492px]:hidden"> back</span>
+            <form onSubmit={handleLogin} className="flex flex-col gap-4 p-8 max-[492px]:p-6">
+                <span className="flex size-10 items-center justify-center bg-(--text) font-bold text-(--bg-dark)">
+                    XT
+                </span>
+                <div className="mb-2">
+                    <h1 className="text-2xl font-bold tracking-tight">
+                        Welcome<span className="max-[492px]:hidden"> back</span>
                     </h1>
                     <p className="mt-1 text-(--text-muted)">
                         Sign in to continue
                     </p>
                 </div>
-                <label className="flex items-baseline gap-3">
-                    <span className="w-20 shrink-0 text-(--text-muted)">username</span>
+                <label className="flex flex-col gap-1.5">
+                    <span className="label">Username</span>
                     <input
                         name="username"
                         type="text"
                         placeholder="Enter your username"
                         autoComplete="off"
-                        className="min-w-0 flex-1 input-primary"
+                        className="input-primary"
                         onChange={(e) => setUsername(e.target.value)}
                     />
                 </label>
-                <label className="flex items-baseline gap-3">
-                    <span className="w-20 shrink-0 text-(--text-muted)">password</span>
+                <label className="flex flex-col gap-1.5">
+                    <span className="label">Password</span>
                     <input
                         name="password"
                         type="password"
                         placeholder="Enter your password"
                         autoComplete="off"
-                        className="min-w-0 flex-1 input-primary"
+                        className="input-primary"
                         onChange={(e) => setPassword(e.target.value)}
                     />
                 </label>
-                <div className="mt-3 flex items-center gap-4 max-[492px]:flex-col-reverse max-[492px]:items-stretch">
+                {error && (
                     <p className="text-(--warning-text)">{error}</p>
-                    <button
-                        type="submit"
-                        id="login-btn"
-                        className="primary-btn btn ml-auto max-[492px]:ml-0"
-                    >
-                        log in {"\u23CE"}
-                    </button>
-                </div>
+                )}
+                <button
+                    type="submit"
+                    id="login-btn"
+                    className="primary-btn btn mt-2 py-2"
+                >
+                    Continue
+                </button>
             </form>
         </article>
     );

@@ -39,21 +39,20 @@ const FinanceOverview = () => {
         Math.abs(SpendBigger ? expenses : income);
 
     return (
-        <article className="card">
-            <h2 className="card-header">
-                <span>{"\u{F0128}"}</span>
-                finance
+        <section className="w-96 min-w-0 shrink max-tablet-sm:w-full">
+            <h2 className="heading">
+                Finance
                 {err != "" ? <InfoTooltip text={err} /> : ""}
             </h2>
-            <div className="flex flex-col gap-5 px-4 pt-3 pb-5">
+            <div className="flex flex-col gap-6">
                 <div>
-                    <div className="mb-1.5 flex items-baseline">
-                        <span className="text-(--text-muted)">income</span>
+                    <div className="mb-2 flex items-baseline">
+                        <span className="text-(--text-lighter)">Income</span>
                         <span className="num ml-auto text-(--success-text)">
-                            +{income} {curr}
+                            {income} {curr}
                         </span>
                     </div>
-                    <div className="h-3 w-full border border-(--border) p-px">
+                    <div className="h-1.5 w-full overflow-hidden bg-(--bg-light)">
                         <div
                             className="fill h-full bg-(--color-positive)"
                             style={{ width: `${!SpendBigger ? 100 : procent}%` }}
@@ -61,13 +60,13 @@ const FinanceOverview = () => {
                     </div>
                 </div>
                 <div>
-                    <div className="mb-1.5 flex items-baseline">
-                        <span className="text-(--text-muted)">spending</span>
+                    <div className="mb-2 flex items-baseline">
+                        <span className="text-(--text-lighter)">Spending</span>
                         <span className="num ml-auto text-(--warning-text)">
                             {expenses} {curr}
                         </span>
                     </div>
-                    <div className="h-3 w-full border border-(--border) p-px">
+                    <div className="h-1.5 w-full overflow-hidden bg-(--bg-light)">
                         <div
                             className="fill h-full bg-(--color-negative)"
                             style={{ width: `${SpendBigger ? 100 : procent}%` }}
@@ -75,7 +74,7 @@ const FinanceOverview = () => {
                     </div>
                 </div>
             </div>
-        </article>
+        </section>
     );
 };
 

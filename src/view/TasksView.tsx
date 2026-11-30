@@ -1,20 +1,17 @@
 "use client";
 import Clock from "@/components/shared/Clock";
+import PageHeader from "@/components/shared/PageHeader";
 
 const TasksView = () => {
     return (
         <div className="slide-in content-wrapper">
-            <h1 className="page-title">Tasks</h1>
-            <section className="card w-72">
-                <h2 className="card-header">
-                    <span>{"\u{F0135}"}</span>
-                    clock
-                </h2>
+            <PageHeader title="Tasks" />
+            <div className="callout flex aspect-square w-72 max-w-full shrink-0">
                 <Clock
-                    dTimeClassName="num text-(--text-muted)"
-                    ContainerClassName="w-full h-72 pb-4"
+                    dTimeClassName="num text-lg text-(--text-lighter)"
+                    ContainerClassName="flex-1 min-h-0 w-full py-6"
                 />
-            </section>
+            </div>
         </div>
     );
 };

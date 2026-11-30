@@ -115,32 +115,31 @@ const FinanceList = ({
     };
 
     return (
-        <article className="h-full w-full card flex flex-col">
-            <h2 className="card-header">
-                <span>{"\u{F02DA}"}</span>
-                history
-            </h2>
+        <div className="flex flex-1 min-h-0 flex-col">
             {error && (
-                <p className="px-4 pt-1 text-(--warning-text)">{error}</p>
+                <p className="mb-2 text-(--warning-text)">{error}</p>
             )}
-            <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar px-2 pb-2">
-                <table className="w-full table-auto border-collapse">
-                    <thead className="sticky top-0 bg-(--bg-dark)">
-                        <tr className="label border-b border-dashed border-(--highlight)">
-                            <th className="w-px whitespace-nowrap px-2 py-1.5 text-left font-normal max-tablet-sm:hidden">
-                                date
+            <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
+                <table className="w-full border-collapse">
+                    <thead className="sticky top-0 z-10 bg-(--bg)">
+                        <tr className="border-b border-(--border) text-left text-(--text-muted)">
+                            <th className="border-r border-(--border) px-2 py-2 font-normal">
+                                <span className="mr-1.5 text-xs">Aa</span>Description
                             </th>
-                            <th className="px-2 py-1.5 text-left font-normal">
-                                description
+                            <th className="w-28 border-r border-(--border) px-2 py-2 font-normal max-laptop:hidden">
+                                Type
                             </th>
-                            <th className="px-2 py-1.5 text-right font-normal">value</th>
-                            <th></th>
+                            <th className="w-36 border-r border-(--border) px-2 py-2 text-right font-normal">
+                                <span className="mr-1.5 text-xs">#</span>Value
+                            </th>
+                            <th className="w-48 px-2 py-2 font-normal max-laptop:hidden">Date</th>
+                            <th className="w-16"></th>
                         </tr>
                     </thead>
                     <tbody>
                         {History == null || History.length === 0 ? (
                             <tr>
-                                <td colSpan={4} className="label px-2 py-10 text-center">
+                                <td colSpan={5} className="label px-2 py-10 text-center">
                                     There is no data to show.
                                 </td>
                             </tr>
@@ -148,44 +147,39 @@ const FinanceList = ({
                             History.map((val) => (
                                 <tr
                                     key={`${val.type}-${val.recordId}`}
-                                    className={`group hover:bg-(--bg-light) ${added === `${val.type}-${val.recordId}` ? "row-added" : ""}`}
+                                    className={`group border-b border-(--border) hover:bg-(--bg-light) ${added === `${val.type}-${val.recordId}` ? "row-added" : ""}`}
                                 >
-                                    <td className="num w-px whitespace-nowrap px-2 text-(--text-muted) max-tablet-sm:hidden">
+                                    <td className="border-r border-(--border) px-2 py-2 text-(--text)">
+                                        {val.description}
+                                    </td>
+                                    <td className="border-r border-(--border) px-2 py-2 max-laptop:hidden">
+                                        <span
+                                            className={`tag ${val.type === "income" ? "bg-(--color-positive)/25 text-(--success-text)" : "bg-(--color-negative)/25 text-(--warning-text)"}`}
+                                        >
+                                            {val.type === "income" ? "Income" : "Expense"}
+                                        </span>
+                                    </td>
+                                    <td
+                                        className={`num whitespace-nowrap border-r border-(--border) px-2 py-2 text-right ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
+                                    >
+                                        {val.value} {val.currency}
+                                    </td>
+                                    <td className="num whitespace-nowrap px-2 py-2 text-(--text-muted) max-laptop:hidden">
                                         {new Date(val.date).toLocaleString("en-GB", {
-                                            day: "2-digit",
+                                            day: "numeric",
                                             month: "short",
-                                            year: "2-digit",
+                                            year: "numeric",
                                             hour: "2-digit",
                                             minute: "2-digit",
                                         })}
                                     </td>
-                                    <td className="px-2 py-1.5 text-(--text)">
-                                        <div className="flex flex-col">
-                                            <span>{val.description}</span>
-                                            <span className="num hidden text-xs text-(--text-muted) max-tablet-sm:block">
-                                                {new Date(val.date).toLocaleString("en-GB", {
-                                                    day: "2-digit",
-                                                    month: "short",
-                                                    year: "2-digit",
-                                                    hour: "2-digit",
-                                                    minute: "2-digit",
-                                                })}
-                                            </span>
-                                        </div>
-                                    </td>
-                                    <td
-                                        className={`num w-fit whitespace-nowrap text-right px-2 ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
-                                    >
-                                        {val.value > 0 ? "+" : ""}
-                                        {val.value} {val.currency}
-                                    </td>
-                                    <td className="w-[1em] pr-1 text-right">
+                                    <td className="px-1 text-right">
                                         <button
                                             onClick={() => DeleteRecord(val.recordId, val.type)}
                                             disabled={deleting === `${val.type}-${val.recordId}`}
-                                            className="btn btn-sm border-transparent text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-transparent hover:text-(--warning-text) max-tablet:opacity-100"
+                                            className="btn btn-sm px-1.5! text-xs text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
                                         >
-                                            {"\u{F0A7A}"}
+                                            Delete
                                         </button>
                                     </td>
                                 </tr>
@@ -194,7 +188,7 @@ const FinanceList = ({
                     </tbody>
                 </table>
             </div>
-        </article>
+        </div>
     );
 };
 

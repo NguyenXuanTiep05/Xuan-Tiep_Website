@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { usePathname, useRouter } from "next/navigation";
 import "@/assets/Header.css";
@@ -75,46 +76,42 @@ const Header = () => {
     }, [isMainPage, router]);
 
     return (
-        <nav className="z-50 flex h-8 shrink-0 items-stretch border-b border-(--border) bg-(--bg) select-none">
+        <nav className="z-50 flex w-60 shrink-0 flex-col gap-0.5 bg-(--bg-light) px-2 py-3 select-none max-tablet:w-full max-tablet:flex-row max-tablet:items-center max-tablet:py-2 max-phone:flex-wrap max-phone:px-1">
             <Link
                 href={!isMainPage ? "/" : "/dashboard"}
-                className={`flex items-center gap-2 px-3 font-semibold text-(--text) hover:bg-(--bg-light) ${isMainPage ? "max-tablet-sm:hidden" : ""}`}
+                className={`header_link mb-4 max-tablet:mb-0 ${isMainPage ? "max-phone:hidden" : ""}`}
             >
-                <span className="text-(--input-highlight)">{"\u276F"}</span>
-                <h1>xuan-tiep</h1>
+                <Image src="/dashboardWhite.png" alt="" width={20} height={20} className="shrink-0" />
+                <h1 className="font-semibold text-(--text) max-tablet-sm:hidden">Xuan Tiep</h1>
             </Link>
             {isMainPage ? (
                 <>
-                    <div className="flex flex-1 overflow-x-auto no-scrollbar">
-                        {tabs.map((tab) => (
-                            <Link
-                                key={tab.href}
-                                href={tab.href}
-                                className={pathname === tab.href ? "header_link active" : "header_link"}
-                            >
-                                <span className="opacity-60">{tab.key}:</span>
-                                {tab.label}
-                            </Link>
-                        ))}
-                    </div>
+                    <p className="label px-2 pb-1 max-tablet:hidden">Pages</p>
+                    {tabs.map((tab) => (
+                        <Link
+                            key={tab.href}
+                            href={tab.href}
+                            className={pathname === tab.href ? "header_link active" : "header_link"}
+                        >
+                            {tab.label}
+                        </Link>
+                    ))}
                     {error && (
-                        <p className="flex items-center px-3 text-xs text-(--warning-text) max-tablet:hidden">
+                        <p className="mt-auto px-2 pb-2 text-xs text-(--warning-text) max-tablet:hidden">
                             {error}
                         </p>
                     )}
                     <Link
                         href="/help"
-                        className={pathname === "/help" ? "header_link active" : "header_link"}
+                        className={`${pathname === "/help" ? "header_link active" : "header_link"} ${error ? "" : "mt-auto"} max-tablet:mt-0 max-tablet:ml-auto`}
                     >
-                        <span>{"\u{F097B}"}</span>
-                        <span className="max-tablet-sm:hidden">help</span>
+                        Help
                     </Link>
                     <button
                         onClick={() => LogOut()}
-                        className="header_link border-l border-(--border) hover:text-(--warning-text)!"
+                        className="header_link hover:text-(--warning-text)!"
                     >
-                        <span>{"\u{F0343}"}</span>
-                        <span className="max-tablet-sm:hidden">log out</span>
+                        Log out
                     </button>
                 </>
             ) : null}

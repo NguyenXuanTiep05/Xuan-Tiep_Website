@@ -1,22 +1,21 @@
 import FinanceOverview from "../components/dashboard/FinanceOverview";
 import Clock from "@/components/shared/Clock";
+import PageHeader from "@/components/shared/PageHeader";
 
 const DashboardView = () => {
     return (
         <div className="slide-in content-wrapper">
-            <h1 className="page-title">Dashboard</h1>
-            <div className="slide-in grid grid-cols-[16rem_minmax(0,32rem)] items-start gap-6 max-tablet-sm:grid-cols-1">
-                <section className="card">
-                    <h2 className="card-header">
-                        <span>{"\u{F0135}"}</span>
-                        clock
-                    </h2>
-                    <Clock
-                        dTimeClassName="num text-(--text-muted)"
-                        ContainerClassName="w-full pt-3 pb-5"
-                        clockSize="150"
-                        showFocus={false}
-                    />
+            <PageHeader title="Dashboard" />
+            <div className="slide-in flex items-start gap-10 max-tablet-sm:flex-col max-tablet-sm:gap-8">
+                <section className="max-w-full">
+                    <h2 className="heading">Clock</h2>
+                    <div className="callout flex aspect-square w-72 max-w-full shrink-0">
+                        <Clock
+                            dTimeClassName="num text-lg text-(--text-lighter)"
+                            ContainerClassName="flex-1 min-h-0 w-full py-6"
+                            showFocus={false}
+                        />
+                    </div>
                 </section>
                 <FinanceOverview />
             </div>

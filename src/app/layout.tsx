@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import "./global.css";
 
+import { Geist } from "next/font/google";
 import localFont from "next/font/local";
+
+const geist = Geist({
+    subsets: ["latin", "latin-ext"],
+    display: "swap",
+    variable: "--font-geist",
+});
 
 const jetbrainsMono = localFont({
     src: [
@@ -34,7 +41,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={jetbrainsMono.variable}>
+        <html lang="en" className={`${geist.variable} ${jetbrainsMono.variable}`}>
             <body>{children}</body>
         </html>
     );
