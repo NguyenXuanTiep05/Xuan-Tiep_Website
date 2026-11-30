@@ -1,5 +1,6 @@
 // app/(main)/layout.tsx
 import Header from "@/components/shared/Header";
+import StatusLine from "@/components/shared/StatusLine";
 
 export default function MainLayout({
     children,
@@ -7,9 +8,10 @@ export default function MainLayout({
     children: React.ReactNode;
 }) {
     return (
-        <main id="root" className="max-tablet:flex-col-reverse">
+        <main id="root">
             <Header />
             {children}
+            <StatusLine />
         </main>
     );
 }

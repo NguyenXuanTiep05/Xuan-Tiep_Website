@@ -153,8 +153,8 @@ const FinanceView = () => {
             {err && (
                 <p className="mb-4 text-sm text-(--warning-text)">{err}</p>
             )}
-            <div className="slide-in flex flex-1 min-h-0 gap-4 max-tablet:flex-col max-tablet:flex-none">
-                <div className="w-80 shrink-0 flex flex-col gap-4 max-tablet:w-full">
+            <div className="slide-in flex flex-1 min-h-0 gap-6 max-tablet:flex-col max-tablet:flex-none">
+                <div className="w-96 shrink-0 flex flex-col gap-6 max-tablet:w-full">
                     <IncomeExpense
                         amounts={[
                             (data?.summary.totalIncome ?? 0) +
@@ -163,34 +163,32 @@ const FinanceView = () => {
                             data?.summary.totalExpenses ?? 0,
                         ]}
                     />
-                    <div className="card flex flex-1 flex-col border-dashed max-tablet:h-60 max-tablet:flex-none">
+                    <FinanceValueForm onAdd={addRecord} />
+                    <div className="card flex flex-1 flex-col border-dashed max-tablet:h-40 max-tablet:flex-none">
                         <h2 className="card-header">
-                            <span className="text-sm leading-none">{"\u{F012B}"}</span>
-                            Breakdown
+                            <span>{"\u{F012B}"}</span>
+                            breakdown
                         </h2>
-                        <p className="label m-auto">WIP: Pie chart here</p>
+                        <p className="label m-auto">wip: pie chart here</p>
                     </div>
                 </div>
-                <div className="flex flex-1 flex-col gap-4 min-w-0">
-                    <FinanceValueForm onAdd={addRecord} />
-                    <div className="flex-1 min-h-0 max-tablet:h-[60vh] max-tablet:flex-none">
-                        <FinanceList
-                            History={
-                                data
-                                    ? [
-                                          ...(data.income ?? []),
-                                          ...(data.expenses ?? []),
-                                      ].sort(
-                                          (a, b) =>
-                                              new Date(b.date).getTime() -
-                                              new Date(a.date).getTime(),
-                                      )
-                                    : null
-                            }
-                            onDelete={removeRecord}
-                            added={added}
-                        />
-                    </div>
+                <div className="flex-1 min-w-0 min-h-0 max-tablet:h-[60vh] max-tablet:flex-none">
+                    <FinanceList
+                        History={
+                            data
+                                ? [
+                                      ...(data.income ?? []),
+                                      ...(data.expenses ?? []),
+                                  ].sort(
+                                      (a, b) =>
+                                          new Date(b.date).getTime() -
+                                          new Date(a.date).getTime(),
+                                  )
+                                : null
+                        }
+                        onDelete={removeRecord}
+                        added={added}
+                    />
                 </div>
             </div>
         </div>

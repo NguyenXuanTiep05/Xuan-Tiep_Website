@@ -9,13 +9,19 @@ const NotesView = () => {
   return (
     <div className="slide-in content-wrapper flex flex-col">
       <h1 className="page-title">Notes</h1>
-      <div className="card flex-1 min-h-0 overflow-y-auto no-scrollbar">
-        <TextEditor
-          value={body ?? ""}
-          onChange={setBody}
-          placeholder="Start writing..."
-        />
-      </div>
+      <section className="card flex flex-1 min-h-0 flex-col">
+        <h2 className="card-header">
+          <span>{"\u{F11D7}"}</span>
+          notes.md
+        </h2>
+        <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
+          <TextEditor
+            value={body ?? ""}
+            onChange={setBody}
+            placeholder="Start writing..."
+          />
+        </div>
+      </section>
     </div>
   );
 };

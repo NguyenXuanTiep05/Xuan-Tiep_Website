@@ -75,50 +75,46 @@ const Header = () => {
     }, [isMainPage, router]);
 
     return (
-        <nav className="z-50 flex w-(--sidebar-width) shrink-0 flex-col border-r border-(--border) bg-(--bg-dark) max-tablet:w-full max-tablet:flex-row max-tablet:border-r-0 max-tablet:border-t">
+        <nav className="z-50 flex h-8 shrink-0 items-stretch border-b border-(--border) bg-(--bg) select-none">
             <Link
                 href={!isMainPage ? "/" : "/dashboard"}
-                className={`flex h-14 shrink-0 items-center gap-2 border-b border-(--border) px-5 font-mono text-sm font-semibold text-(--text) hover:bg-(--bg-light) transition-colors duration-150 max-tablet:h-auto max-tablet:border-b-0 max-tablet:px-4 max-tablet:py-3 ${isMainPage ? "max-tablet:hidden" : ""}`}
+                className={`flex items-center gap-2 px-3 font-semibold text-(--text) hover:bg-(--bg-light) ${isMainPage ? "max-tablet-sm:hidden" : ""}`}
             >
-                <span className="text-(--input-highlight)">&gt;</span>
-                <h1>Xuan Tiep</h1>
+                <span className="text-(--input-highlight)">{"\u276F"}</span>
+                <h1>xuan-tiep</h1>
             </Link>
             {isMainPage ? (
                 <>
-                    <div className="flex flex-1 flex-col gap-px py-3 select-none max-tablet:flex-row max-tablet:py-0">
+                    <div className="flex flex-1 overflow-x-auto no-scrollbar">
                         {tabs.map((tab) => (
                             <Link
                                 key={tab.href}
                                 href={tab.href}
-                                className={
-                                    pathname === tab.href
-                                        ? "header_link active"
-                                        : "header_link"
-                                }
+                                className={pathname === tab.href ? "header_link active" : "header_link"}
                             >
-                                <span className="text-base leading-none">{tab.icon}</span>
+                                <span className="opacity-60">{tab.key}:</span>
                                 {tab.label}
                             </Link>
                         ))}
                     </div>
                     {error && (
-                        <p className="px-5 pb-2 text-xs text-(--warning-text) max-tablet:hidden">
+                        <p className="flex items-center px-3 text-xs text-(--warning-text) max-tablet:hidden">
                             {error}
                         </p>
                     )}
                     <Link
                         href="/help"
-                        className={`${pathname === "/help" ? "header_link active" : "header_link"} max-tablet:hidden`}
+                        className={pathname === "/help" ? "header_link active" : "header_link"}
                     >
-                        <span className="text-base leading-none">{"\u{F097B}"}</span>
-                        Help
+                        <span>{"\u{F097B}"}</span>
+                        <span className="max-tablet-sm:hidden">help</span>
                     </Link>
                     <button
                         onClick={() => LogOut()}
-                        className="header_link border-t border-t-(--border) py-3 max-tablet:flex-none max-tablet:border-t-0 max-tablet:border-l max-tablet:border-l-(--border) max-tablet:px-4"
+                        className="header_link border-l border-(--border) hover:text-(--warning-text)!"
                     >
-                        <span className="text-base leading-none">{"\u{F0343}"}</span>
-                        Log out
+                        <span>{"\u{F0343}"}</span>
+                        <span className="max-tablet-sm:hidden">log out</span>
                     </button>
                 </>
             ) : null}

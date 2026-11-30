@@ -78,61 +78,63 @@ export default function FinanceValueForm({
     return (
         <form onSubmit={HandleSubmit} className="card">
             <div className="card-header">
-                <span className="text-sm leading-none">{"\u{F0415}"}</span>
-                Add record
-                <div className="ml-auto flex border border-(--highlight) select-none">
+                <span>{"\u{F0415}"}</span>
+                add record
+            </div>
+            <div className="flex flex-col gap-4 px-4 pt-3 pb-4">
+                <div className="flex w-fit border border-(--highlight) select-none">
                     <button
                         type="button"
                         onClick={() => setMode(true)}
-                        className={`px-3 py-1 uppercase cursor-pointer transition-colors duration-150 ${mode ? "bg-(--text) text-(--bg-dark)" : "hover:text-(--text)"}`}
+                        className={`px-3 py-0.5 cursor-pointer transition-colors duration-100 ${mode ? "bg-(--color-positive) text-(--bg-dark)" : "text-(--text-muted) hover:text-(--text)"}`}
                     >
-                        Income
+                        income
                     </button>
                     <button
                         type="button"
                         onClick={() => setMode(false)}
-                        className={`px-3 py-1 uppercase cursor-pointer transition-colors duration-150 ${!mode ? "bg-(--text) text-(--bg-dark)" : "hover:text-(--text)"}`}
+                        className={`px-3 py-0.5 cursor-pointer transition-colors duration-100 ${!mode ? "bg-(--color-negative) text-(--text)" : "text-(--text-muted) hover:text-(--text)"}`}
                     >
-                        Expense
+                        expense
+                    </button>
+                </div>
+                <div className="flex gap-4 max-phone:flex-col">
+                    <label className="flex w-32 items-baseline gap-2 max-phone:w-full">
+                        <span className="text-(--text-muted)">Kč</span>
+                        <input
+                            ref={amountRef}
+                            name="value"
+                            type="number"
+                            className="num w-full input-primary"
+                            autoComplete="off"
+                            placeholder="0"
+                            value={val}
+                            onChange={(e) => setVal(e.target.value)}
+                        />
+                    </label>
+                    <input
+                        name="description"
+                        type="text"
+                        className="min-w-0 flex-1 input-primary"
+                        autoComplete="off"
+                        placeholder="description"
+                        value={desc}
+                        onChange={(e) => setDesc(e.target.value)}
+                    />
+                </div>
+                <div className="flex items-center gap-4">
+                    {error && (
+                        <p className="text-(--warning-text)">{error}</p>
+                    )}
+                    <button
+                        className="primary-btn btn ml-auto"
+                        type="submit"
+                        disabled={Number(val) === 0 || submitting}
+                    >
+                        save {"\u23CE"}
                     </button>
                 </div>
             </div>
-            <div className="flex gap-3 p-4 max-laptop:flex-col">
-                <div className="relative flex-1">
-                    <span className="num absolute left-3 top-1/2 -translate-y-1/2 text-sm text-(--text-muted) pointer-events-none select-none">
-                        Kč
-                    </span>
-                    <input
-                        ref={amountRef}
-                        name="value"
-                        type="number"
-                        className="num w-full input-primary pl-9"
-                        autoComplete="off"
-                        placeholder="0"
-                        value={val}
-                        onChange={(e) => setVal(e.target.value)}
-                    />
-                </div>
-                <input
-                    name="description"
-                    type="text"
-                    className="flex-2 input-primary"
-                    autoComplete="off"
-                    placeholder="Description"
-                    value={desc}
-                    onChange={(e) => setDesc(e.target.value)}
-                />
-                <button
-                    className="primary-btn btn"
-                    type="submit"
-                    disabled={Number(val) === 0 || submitting}
-                >
-                    Save
-                </button>
-            </div>
-            {error && (
-                <p className="px-4 pb-3 text-sm text-(--warning-text)">{error}</p>
-            )}
         </form>
     );
 }

@@ -38,29 +38,29 @@ const HelpView = () => {
     return (
         <div className="slide-in content-wrapper">
             <h1 className="page-title">Help</h1>
-            <p className="mb-5 text-sm text-(--text-muted)">
+            <p className="mb-8 max-w-2xl text-(--text-muted)">
                 Shortcuts work anywhere outside a text field. For two-key
                 shortcuts, press the keys one after the other.
             </p>
-            <div className="slide-in grid grid-cols-2 items-start gap-4 max-laptop:grid-cols-1">
+            <div className="slide-in grid grid-cols-2 items-start gap-6 max-laptop:grid-cols-1">
                 {sections.map((section) => (
                     <section key={section.title} className="card">
                         <h2 className="card-header">
-                            <span className="text-sm leading-none">{section.icon}</span>
+                            <span>{section.icon}</span>
                             {section.title}
                         </h2>
-                        <ul>
+                        <ul className="px-2 pb-2">
                             {section.shortcuts.map((shortcut) => (
                                 <li
                                     key={shortcut.label}
-                                    className="flex items-center border-t border-(--border) px-4 py-2.5 text-sm first:border-t-0"
+                                    className="flex items-center gap-4 px-2 py-1.5 text-(--text-lighter) hover:bg-(--bg-light)"
                                 >
                                     {shortcut.label}
-                                    <span className="ml-auto flex gap-1">
+                                    <span className="ml-auto flex items-center gap-1 text-(--text-muted)">
                                         {shortcut.keys.map((key) => (
                                             <kbd
                                                 key={key}
-                                                className="min-w-6 border border-(--highlight) bg-(--bg-light) px-1.5 py-0.5 text-center font-mono text-xs text-(--text-lighter)"
+                                                className="min-w-6 bg-(--highlight) px-1.5 text-center text-(--text)"
                                             >
                                                 {key}
                                             </kbd>

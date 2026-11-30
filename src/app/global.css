@@ -11,8 +11,8 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --font-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 :root {
@@ -40,11 +40,6 @@
 
     --slide-in-s: 0.35s;
     --slide-in-delayed-s: calc(var(--slide-in-s) + 0.2s);
-
-    --radius-control: 2px;
-    --radius-card: 2px;
-
-    --sidebar-width: 13rem;
 }
 
 @layer base {
@@ -58,10 +53,13 @@
     body {
         width: 100dvw;
         height: 100dvh;
-        @apply bg-(--bg-dark) overflow-hidden;
+        @apply bg-(--bg-dark) text-sm overflow-hidden;
     }
     #root {
-        @apply flex w-full h-full text-(--text);
+        @apply flex flex-col w-full h-full text-(--text);
+    }
+    ::selection {
+        @apply bg-(--input-highlight) text-(--bg-dark);
     }
 
     .slide-in > * {
@@ -103,44 +101,47 @@
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center rounded-(--radius-control) border border-(--highlight) bg-(--bg-light) px-4 py-2 font-mono text-xs uppercase tracking-wider text-(--text-lighter) cursor-pointer select-none transition duration-150 hover:bg-(--bg-hover) hover:text-(--text) active:translate-y-px active:duration-0 disabled:opacity-40 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-2 border border-(--highlight) px-3 py-1 lowercase text-(--text-lighter) cursor-pointer select-none transition-colors duration-100 hover:bg-(--bg-hover) hover:text-(--text) disabled:opacity-40 disabled:cursor-not-allowed;
     }
     .btn-sm {
-        @apply p-1! px-2!;
+        @apply p-0! px-1!;
     }
     .primary-btn {
-        @apply border-(--text) bg-(--text) text-(--bg-dark) hover:bg-white hover:text-(--bg-dark);
+        @apply border-(--text) bg-(--text) text-(--bg-dark) hover:border-white hover:bg-white hover:text-(--bg-dark);
     }
     .warning-btn {
-        @apply border-(--warning-text) bg-transparent text-(--warning-text) hover:bg-(--warning-text)/10 hover:text-(--warning-text);
+        @apply border-(--warning-text) text-(--warning-text) hover:bg-(--warning-text) hover:text-(--bg-dark);
     }
 
     .label {
-        @apply font-mono text-[11px] uppercase tracking-[0.15em] text-(--text-muted);
+        @apply text-xs lowercase text-(--text-muted);
     }
     .num {
-        @apply font-mono tabular-nums;
+        @apply tabular-nums;
     }
 
     .page-title {
-        @apply mb-5 border-b border-(--border) pb-3 text-xl font-semibold tracking-tight;
+        @apply mb-6 text-(--text-muted) lowercase;
 
         &::before {
-            content: "~/";
-            @apply mr-1 font-mono font-normal text-(--text-muted);
+            content: "\276F  ~/";
+            @apply text-(--input-highlight);
         }
     }
 
     .card {
-        @apply bg-(--bg) rounded-(--radius-card) border border-(--highlight);
+        @apply border border-(--highlight) transition-colors duration-150 focus-within:border-(--input-highlight);
     }
     .card-header {
-        @apply flex items-center gap-2 border-b border-(--border) px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.15em] text-(--text-muted);
+        @apply -mt-2.5 mb-1 ml-3 flex h-5 w-fit items-center gap-2 bg-(--bg-dark) px-2 lowercase leading-none text-(--text-lighter);
+    }
+    .card:focus-within > .card-header {
+        @apply text-(--input-highlight);
     }
 
     .input-primary {
-        @apply bg-(--bg-light) rounded-(--radius-control) px-3 py-2 text-sm text-(--text)
-			 placeholder-(--text-muted) outline-none border border-(--border) focus:border-(--input-highlight) transition-colors duration-150;
+        @apply border-0 border-b border-(--highlight) bg-transparent px-1 py-1 text-(--text) caret-(--input-highlight)
+            placeholder-(--text-muted) outline-none focus:border-(--input-highlight) transition-colors duration-150;
 
         appearance: textfield;
 
@@ -152,8 +153,7 @@
     }
 
     .content-wrapper {
-        @apply flex-1 min-w-0 h-full p-6 overflow-y-auto max-tablet:p-4;
-        /*background: var(--main-bg);*/
+        @apply flex-1 min-h-0 w-full px-6 pt-5 pb-6 overflow-y-auto max-tablet:px-3 max-tablet:pt-4;
     }
 }
 @layer utilities {
