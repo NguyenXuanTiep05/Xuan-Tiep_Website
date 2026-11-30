@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import "./global.css";
 
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 
-const inter = Inter({
-    subsets: ["latin"],
+const geist = Geist({
+    subsets: ["latin", "latin-ext"],
     display: "swap",
+    variable: "--font-geist",
+});
+
+const geistMono = localFont({
+    src: [
+        { path: "../assets/fonts/GeistMonoNerd-Regular.woff2", weight: "400" },
+        { path: "../assets/fonts/GeistMonoNerd-SemiBold.woff2", weight: "600" },
+    ],
+    display: "swap",
+    variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +41,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={inter.className}>
+        <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
             <body>{children}</body>
         </html>
     );

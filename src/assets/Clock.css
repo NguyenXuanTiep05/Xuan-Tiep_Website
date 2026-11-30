@@ -6,13 +6,17 @@
     width: 100%;
     height: 100%;
 }
-svg {
-    transition:
-        width 300ms ease-in-out,
-        height 400ms ease-in-out;
+
+::view-transition-group(clock) {
+    animation-duration: 400ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
-#clock-container {
-    transition:
-        width 300ms ease-in-out 100ms,
-        height 300ms ease-in-out 100ms;
+::view-transition-old(clock),
+::view-transition-new(clock) {
+    height: 100%;
+    object-fit: contain;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
 }

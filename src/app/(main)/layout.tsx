@@ -7,7 +7,7 @@ export default function MainLayout({
     children: React.ReactNode;
 }) {
     return (
-        <main id="root">
+        <main id="root" className="max-tablet:flex-col-reverse">
             <Header />
             {children}
         </main>

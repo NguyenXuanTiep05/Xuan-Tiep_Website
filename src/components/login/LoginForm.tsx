@@ -53,48 +53,49 @@ const LoginForm = () => {
     return (
         <article
             id="login-form"
-            className="animate z-10 absolute left-1/2 top-1/2  -translate-x-1/2 -translate-y-1/2 w-120 h-fit bg-(--bg) rounded-2xl shadow-sm shadow-(color:--border) p-6 text-(--text) border  border-(--border) max-[492px]:w-11/12"
+            className="animate z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit bg-(--bg) rounded-(--radius-card) text-(--text) border border-(--border) max-[492px]:w-11/12"
         >
-            <form onSubmit={handleLogin}>
-                <h1 className="text-4xl font-bold ">
-                    Welcome<span className="max-[492px]:hidden"> Back</span>
-                </h1>
-                <h1 className="text-sm text-(--text-muted) mt-1 mb-7  font-semibold">
-                    Sign in to continue
-                </h1>
-                <label className=" text-md text-(--text-lighter)">
-                    Username:
+            <div className="card-header">
+                <span className="text-sm leading-none text-(--input-highlight)">{"\u{F0341}"}</span>
+                Login
+            </div>
+            <form onSubmit={handleLogin} className="flex flex-col gap-4 p-6">
+                <div className="mb-2">
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                        Welcome<span className="max-[492px]:hidden"> back</span>
+                    </h1>
+                    <p className="mt-1 text-sm text-(--text-muted)">
+                        Sign in to continue
+                    </p>
+                </div>
+                <label className="flex flex-col gap-1.5">
+                    <span className="label">Username</span>
+                    <input
+                        name="username"
+                        type="text"
+                        placeholder="Enter your username"
+                        autoComplete="off"
+                        className="input-primary"
+                        onChange={(e) => setUsername(e.target.value)}
+                    />
                 </label>
-                <br />
-                <input
-                    name="username"
-                    type="text"
-                    placeholder="Enter your username"
-                    autoComplete="off"
-                    className="mt-2 h-10 w-full input-primary"
-                    onChange={(e) => setUsername(e.target.value)}
-                />
-                <label className="text-md text-(--text-lighter)">
-                    Password:
+                <label className="flex flex-col gap-1.5">
+                    <span className="label">Password</span>
+                    <input
+                        name="password"
+                        type="password"
+                        placeholder="Enter your password"
+                        autoComplete="off"
+                        className="input-primary"
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
                 </label>
-                <br />
-                <input
-                    name="password"
-                    type="password"
-                    placeholder="Enter your password"
-                    autoComplete="off"
-                    className="mt-2 h-10 w-full input-primary"
-                    onChange={(e) => setPassword(e.target.value)}
-                />
-
-                <div className=" flex w-100% max-tablet:flex-col">
-                    <div className="text-(--warning-text) ml-2 mt-6 flex items-center">
-                        {error}
-                    </div>
+                <div className="mt-2 flex items-center gap-4 max-[492px]:flex-col-reverse max-[492px]:items-stretch">
+                    <p className="text-sm text-(--warning-text)">{error}</p>
                     <button
                         type="submit"
                         id="login-btn"
-                        className="primary-btn btn ml-auto mt-6 max-tablet:ml-0 max-[492px]:w-full"
+                        className="primary-btn btn ml-auto max-[492px]:ml-0"
                     >
                         Log in
                     </button>

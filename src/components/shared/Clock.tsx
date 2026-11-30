@@ -1,7 +1,9 @@
 "use client";
 
 import { CSSProperties, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
+import { isTyping } from "@/lib/shortcuts";
 
 type ClockProps = {
   ContainerClassName?: string;
@@ -39,18 +41,39 @@ const Clock = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [time, setTime] = useState<Date>(new Date());
 
-  const FocusMode = () => {
-    const el = document.querySelector("#clock-container");
-    if (!el) return false;
-    if (!focus) {
-      el.classList.add("focused");
-      setFocus(true);
-    } else {
-      el.classList.remove("focused");
-      setFocus(false);
+  const FocusMode = (next: boolean) => {
+    const update = () => {
+      flushSync(() => {
+        setFocus(next);
+        setShowDTime_(!next);
+      });
+    };
+    if (!("startViewTransition" in document)) {
+      update();
+      return;
     }
-    setShowDTime_(focus);
+    document.startViewTransition(update);
   };
+
+  useEffect(() => {
+    if (!showFocus) {
+      return;
+    }
+    const handleKey = (e: KeyboardEvent) => {
+      if (isTyping(e)) {
+        return;
+      }
+      if (e.key === "f") {
+        FocusMode(!focus);
+      }
+      if (e.key === "Escape" && focus) {
+        FocusMode(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  });
   const TimeToggle = () => {
     setShowDTime_((prev: boolean) => !prev);
   };
@@ -87,8 +110,8 @@ const Clock = ({
 
   return (
     <div
-      id="clock-container"
-      className={`relative flex flex-col justify-center items-center ${ContainerClassName}`}
+      className={`relative flex flex-col justify-center items-center ${ContainerClassName} ${focus ? "focused" : ""}`}
+      style={{ viewTransitionName: "clock" }}
     >
       <svg
         viewBox="0 0 100 100"
@@ -171,14 +194,14 @@ const Clock = ({
         ></circle>
       </svg>
       {showDTime_ && (
-        <div className={`text-center w-full mt-4 select-none${dTimeClassName}`}>
+        <div className={`text-center w-full mt-4 select-none ${dTimeClassName}`}>
           {time.toLocaleTimeString()}
         </div>
       )}
       {showFocus && (
         <div
           className="absolute top-2 right-2 cursor-pointer"
-          onClick={() => FocusMode()}
+          onClick={() => FocusMode(!focus)}
         >
           <svg
             viewBox="0 0 24 24"

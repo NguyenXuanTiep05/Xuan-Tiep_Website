@@ -1,6 +1,7 @@
 "use client";
 import { apiClient } from "@/api/client";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
+import { useState } from "react";
 
 const ArrowLeft = ({ size = 30, className = "" }) => (
     <svg
@@ -121,113 +122,136 @@ const financeChanges: FinanceChangeDto[] = [
 const FinanceList = ({
     History,
     onDelete,
+    added,
 }: {
     History: FinanceChangeDto[] | null;
     onDelete: (id: string, type: string) => void;
+    added: string;
 }) => {
+    const [deleting, setDeleting] = useState<string | null>(null);
+    const [error, setError] = useState("");
+
     const DeleteRecord = async (id: string, type: string) => {
+        if (!window.confirm("Delete this record?")) {
+            return;
+        }
+        setDeleting(`${type}-${id}`);
+        setError("");
         try {
             await apiClient.post("finance/del_finance_rec", { id, type });
 
             onDelete(id, type);
         } catch {
-            return "There was a problem with deleting the record.";
+            setError("Record could not be deleted.");
         }
+        setDeleting(null);
     };
 
     return (
         <>
-            <article className="h-full w-full card p-0! overflow-y-scroll overflow-x-hidden no-scrollbar">
-                <table className="w-full table-auto border-collapse">
-                    <thead className="sticky top-0 bg-(--bg)">
-                        <tr className="border-b border-(--highlight) font-medium text-(--text-lighter)">
-                            <th className="w-fit max-tablet:hidden"></th>
-                            <th className="w-px whitespace-nowrap max-tablet-sm:hidden">
-                                Datum
-                            </th>
-                            <th className=" text-left  px-8 py-4">
-                                Description
-                            </th>
-                            <th className="">Value</th>
-                            <th className="text-right"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {History == null || History.length === 0 ? (
-                            <tr>
-                                <td
-                                    colSpan={5}
-                                    className="px-4 py-6 text-center text-(--text-muted)"
-                                >
-                                    There is no data to show.
-                                </td>
+            <article className="h-full w-full card flex flex-col">
+                <h2 className="card-header">
+                    <span className="text-sm leading-none">{"\u{F02DA}"}</span>
+                    History
+                    {error && (
+                        <span className="ml-auto normal-case tracking-normal font-sans text-xs text-(--warning-text)">
+                            {error}
+                        </span>
+                    )}
+                </h2>
+                <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar">
+                    <table className="w-full table-auto border-collapse text-sm">
+                        <thead className="sticky top-0 bg-(--bg)">
+                            <tr className="label border-b border-(--highlight)">
+                                <th className="w-fit max-tablet:hidden"></th>
+                                <th className="w-px whitespace-nowrap px-4 py-2 text-left font-normal max-tablet-sm:hidden">
+                                    Datum
+                                </th>
+                                <th className="px-4 py-2 text-left font-normal">
+                                    Description
+                                </th>
+                                <th className="px-4 py-2 text-right font-normal">Value</th>
+                                <th></th>
                             </tr>
-                        ) : (
-                            History.map((val, i) => (
-                                <tr
-                                    key={i}
-                                    className="border-t  border-(--border) hover:bg-(--bg-light)"
-                                >
-                                    <td className="w-12 px-4 max-tablet:hidden">
-                                        <div className="flex items-center justify-center">
-                                            {val.value > 0 ? (
-                                                <ArrowRight />
-                                            ) : (
-                                                <ArrowLeft />
-                                            )}
-                                        </div>
+                        </thead>
+                        <tbody>
+                            {History == null || History.length === 0 ? (
+                                <tr>
+                                    <td
+                                        colSpan={5}
+                                        className="label px-4 py-10 text-center"
+                                    >
+                                        There is no data to show.
                                     </td>
-                                    <td className="w-px whitespace-nowrap px-8 text-(--text-muted) max-tablet-sm:hidden">
-                                        {new Date(val.date).toLocaleString(
-                                            "en-GB",
-                                            {
-                                                day: "numeric",
-                                                month: "short",
-                                                year: "numeric",
-                                                hour: "2-digit",
-                                                minute: "2-digit",
-                                            },
-                                        )}
-                                    </td>
-                                    <td className="w-auto px-8 text-(--text) text-sm max-phone:px-2">
-                                        <div className="flex flex-col">
-                                            <span>{val.description}</span>
-                                            <span className="hidden text-(--text-muted) max-tablet-sm:block">
-                                                {new Date(
-                                                    val.date,
-                                                ).toLocaleString("en-GB", {
+                                </tr>
+                            ) : (
+                                History.map((val) => (
+                                    <tr
+                                        key={`${val.type}-${val.recordId}`}
+                                        className={`border-t border-(--border) hover:bg-(--bg-light) transition-colors duration-100 ${added === `${val.type}-${val.recordId}` ? "row-added" : ""}`}
+                                    >
+                                        <td className="w-10 pl-4 max-tablet:hidden">
+                                            <div className="flex items-center justify-center">
+                                                {val.value > 0 ? (
+                                                    <ArrowRight size={16} className="text-(--success-text)" />
+                                                ) : (
+                                                    <ArrowLeft size={16} className="text-(--warning-text)" />
+                                                )}
+                                            </div>
+                                        </td>
+                                        <td className="num w-px whitespace-nowrap px-4 text-xs text-(--text-muted) max-tablet-sm:hidden">
+                                            {new Date(val.date).toLocaleString(
+                                                "en-GB",
+                                                {
                                                     day: "numeric",
                                                     month: "short",
                                                     year: "numeric",
                                                     hour: "2-digit",
                                                     minute: "2-digit",
-                                                })}
-                                            </span>
-                                        </div>
-                                    </td>
-                                    <td
-                                        className={`w-fit whitespace-nowrap text-center px-8 ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"} max-phone:px-2`}
-                                    >
-                                        {val.value} {val.currency}
-                                    </td>
-                                    <td className="w-[1em] p-4 text-right">
-                                        <button
-                                            onClick={() =>
-                                                DeleteRecord(
-                                                    val.recordId,
-                                                    val.type,
-                                                )
-                                            }
-                                            className=" btn btn-sm hover:bg-(--bg-hover)"
+                                                },
+                                            )}
+                                        </td>
+                                        <td className="w-auto px-4 py-2.5 text-(--text) max-phone:px-2">
+                                            <div className="flex flex-col">
+                                                <span>{val.description}</span>
+                                                <span className="num hidden text-xs text-(--text-muted) max-tablet-sm:block">
+                                                    {new Date(
+                                                        val.date,
+                                                    ).toLocaleString("en-GB", {
+                                                        day: "numeric",
+                                                        month: "short",
+                                                        year: "numeric",
+                                                        hour: "2-digit",
+                                                        minute: "2-digit",
+                                                    })}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td
+                                            className={`num w-fit whitespace-nowrap text-right px-4 ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"} max-phone:px-2`}
                                         >
-                                            &#x2715;
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))
-                        )}
-                    </tbody>
-                </table>
+                                            {val.value} {val.currency}
+                                        </td>
+                                        <td className="w-[1em] py-1 pr-3 text-right">
+                                            <button
+                                                onClick={() =>
+                                                    DeleteRecord(
+                                                        val.recordId,
+                                                        val.type,
+                                                    )
+                                                }
+                                                disabled={deleting === `${val.type}-${val.recordId}`}
+                                                className="btn btn-sm border-transparent bg-transparent text-(--text-muted) hover:text-(--warning-text)"
+                                            >
+                                                <span className="text-sm leading-none">{"\u{F0A7A}"}</span>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
             </article>
         </>
     );

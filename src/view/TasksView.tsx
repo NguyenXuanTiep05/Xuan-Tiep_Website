@@ -4,12 +4,11 @@ import Clock from "@/components/shared/Clock";
 const TasksView = () => {
     return (
         <div className="slide-in content-wrapper">
-            <div className="w-full h-full">
-                <Clock
-                    dTimeClassName=""
-                    ContainerClassName="card w-[250] h-[250]"
-                />
-            </div>
+            <h1 className="page-title">Tasks</h1>
+            <Clock
+                dTimeClassName="num text-sm text-(--text-muted)"
+                ContainerClassName="card w-[260px] h-[260px]"
+            />
         </div>
     );
 };

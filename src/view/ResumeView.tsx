@@ -1,7 +1,7 @@
 const ResumeView = () => {
 	return (
 		<div className="slide-in content-wrapper h-full flex">
-			<center className="m-auto">In works!</center>
+			<p className="label m-auto">In works!</p>
 		</div>
 	);
 };

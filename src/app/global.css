@@ -10,6 +10,11 @@
     --breakpoint-phone: 470px;
 }
 
+@theme inline {
+    --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 :root {
     --bg-dark: hsl(0, 0%, 0%);
     --bg: hsl(0, 0%, 4%);
@@ -33,13 +38,13 @@
     --color-negative: hsl(0, 100%, 40%);
     --color-positive: hsl(118, 100%, 30%);
 
-    --slide-in-s: 0.2s;
+    --slide-in-s: 0.35s;
     --slide-in-delayed-s: calc(var(--slide-in-s) + 0.2s);
 
-    --radius-control: 8px;
+    --radius-control: 2px;
     --radius-card: 2px;
 
-    --spacing-header: 3.75rem;
+    --sidebar-width: 13rem;
 }
 
 @layer base {
@@ -56,14 +61,26 @@
         @apply bg-(--bg-dark) overflow-hidden;
     }
     #root {
-        @apply flex w-full h-full pt-(--spacing-header) text-(--text);
-    }
-    #root.auth-layout {
-        @apply pt-0!;
+        @apply flex w-full h-full text-(--text);
     }
 
     .slide-in > * {
-        animation: slide-in var(--slide-in-s) ease-in-out backwards;
+        animation: slide-in var(--slide-in-s) cubic-bezier(0.2, 0, 0, 1) backwards;
+    }
+    .slide-in > :nth-child(2) {
+        animation-delay: 60ms;
+    }
+    .slide-in > :nth-child(3) {
+        animation-delay: 120ms;
+    }
+    .slide-in > :nth-child(n + 4) {
+        animation-delay: 180ms;
+    }
+
+    .row-added {
+        animation:
+            slide-in var(--slide-in-s) cubic-bezier(0.2, 0, 0, 1) backwards,
+            row-glow 1.2s ease-out;
     }
 }
 
@@ -78,37 +95,52 @@
     }
 }
 
+@keyframes row-glow {
+    from {
+        background: var(--bg-hover);
+    }
+}
+
 @layer components {
     .btn {
-        @apply rounded-(--radius-control) p-2 px-5 text-gray-100 cursor-pointer select-none  transition-colors duration-150 active:duration-0;
+        @apply inline-flex items-center justify-center rounded-(--radius-control) border border-(--highlight) bg-(--bg-light) px-4 py-2 font-mono text-xs uppercase tracking-wider text-(--text-lighter) cursor-pointer select-none transition duration-150 hover:bg-(--bg-hover) hover:text-(--text) active:translate-y-px active:duration-0 disabled:opacity-40 disabled:cursor-not-allowed;
     }
     .btn-sm {
         @apply p-1! px-2!;
     }
     .primary-btn {
-        @apply bg-blue-600  hover:bg-blue-500 active:bg-blue-700;
+        @apply border-(--text) bg-(--text) text-(--bg-dark) hover:bg-white hover:text-(--bg-dark);
     }
     .warning-btn {
-        @apply bg-red-600  hover:bg-red-500 active:bg-red-700;
+        @apply border-(--warning-text) bg-transparent text-(--warning-text) hover:bg-(--warning-text)/10 hover:text-(--warning-text);
     }
 
-    .h2 {
-        @apply font-bold text-2xl;
+    .label {
+        @apply font-mono text-[11px] uppercase tracking-[0.15em] text-(--text-muted);
     }
-    .h3 {
-        @apply font-bold text-xl;
+    .num {
+        @apply font-mono tabular-nums;
     }
-    .h4 {
-        @apply font-bold text-xl;
+
+    .page-title {
+        @apply mb-5 border-b border-(--border) pb-3 text-xl font-semibold tracking-tight;
+
+        &::before {
+            content: "~/";
+            @apply mr-1 font-mono font-normal text-(--text-muted);
+        }
     }
 
     .card {
-        @apply bg-(--bg) p-5 rounded-(--radius-card) border border-(--highlight);
+        @apply bg-(--bg) rounded-(--radius-card) border border-(--highlight);
+    }
+    .card-header {
+        @apply flex items-center gap-2 border-b border-(--border) px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.15em] text-(--text-muted);
     }
 
     .input-primary {
-        @apply bg-(--bg-light) rounded-(--radius-control) pl-3 text-(--text)
-			 placeholder-(--text-muted) outline-none border-2 border-(--bg-light)  focus:border-(--input-highlight) transition-colors duration-200;
+        @apply bg-(--bg-light) rounded-(--radius-control) px-3 py-2 text-sm text-(--text)
+			 placeholder-(--text-muted) outline-none border border-(--border) focus:border-(--input-highlight) transition-colors duration-150;
 
         appearance: textfield;
 
@@ -120,7 +152,7 @@
     }
 
     .content-wrapper {
-        @apply w-full h-full p-5;
+        @apply flex-1 min-w-0 h-full p-6 overflow-y-auto max-tablet:p-4;
         /*background: var(--main-bg);*/
     }
 }
@@ -143,7 +175,7 @@
     }
 }
 
-/* @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -151,4 +183,4 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-} */
+}

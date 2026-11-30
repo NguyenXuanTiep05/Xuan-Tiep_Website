@@ -2,10 +2,10 @@
 
 @layer components {
     .header_link {
-        @apply flex items-center font-bold text-(--text-lighter) border-2 border-transparent text-base hover:border-b-blue-300/50  transition-all duration-150;
+        @apply flex items-center gap-3 border-l-2 border-transparent px-3 py-2 font-mono text-xs uppercase tracking-wider text-(--text-muted) cursor-pointer transition-colors duration-150 hover:bg-(--bg-light) hover:text-(--text) max-tablet:flex-1 max-tablet:flex-col max-tablet:gap-0.5 max-tablet:border-l-0 max-tablet:border-t-2 max-tablet:px-1 max-tablet:text-[10px];
     }
 
     .header_link.active {
-        @apply text-(--text) border-b-blue-300;
+        @apply border-(--input-highlight) bg-(--bg-light) text-(--text);
     }
 }

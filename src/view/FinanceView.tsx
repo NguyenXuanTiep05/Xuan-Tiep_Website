@@ -70,25 +70,25 @@ import axios from "axios";
 const FinanceView = () => {
     const [data, setData] = useState<FinanceOverviewDto>();
     const [err, setErr] = useState("");
-    if (err) {
-    }
+    const [added, setAdded] = useState("");
 
     useEffect(() => {
         const controller = new AbortController();
         apiClient
-            .get("/finance/overview", {})
+            .get("/finance/overview", { signal: controller.signal })
             .then((res) => {
                 setData(res.data);
             })
             .catch((error) => {
                 // setData(() => createMockOverview());
                 if (axios.isCancel(error)) return;
-                setErr(error.message);
+                setErr("Records could not be loaded.");
             });
         return () => controller.abort();
     }, []);
 
     const addRecord = (record: FinanceChangeDto) => {
+        setAdded(`${record.type}-${record.recordId}`);
         setData((prev) => {
             if (!prev) return prev;
 
@@ -148,9 +148,13 @@ const FinanceView = () => {
     };
 
     return (
-        <div className="slide-in content-wrapper flex gap-8 max-tablet:flex-col max-tablet:overflow-scroll">
-            <div className="flex-1 max-w-[30%] flex flex-col gap-4 max-tablet:max-w-full max-tablet:flex-none">
-                <div className="w-full min-h-[22%] gap-2 flex flex-col">
+        <div className="slide-in content-wrapper flex flex-col">
+            <h1 className="page-title">Finance</h1>
+            {err && (
+                <p className="mb-4 text-sm text-(--warning-text)">{err}</p>
+            )}
+            <div className="slide-in flex flex-1 min-h-0 gap-4 max-tablet:flex-col max-tablet:flex-none">
+                <div className="w-80 shrink-0 flex flex-col gap-4 max-tablet:w-full">
                     <IncomeExpense
                         amounts={[
                             (data?.summary.totalIncome ?? 0) +
@@ -159,31 +163,34 @@ const FinanceView = () => {
                             data?.summary.totalExpenses ?? 0,
                         ]}
                     />
+                    <div className="card flex flex-1 flex-col border-dashed max-tablet:h-60 max-tablet:flex-none">
+                        <h2 className="card-header">
+                            <span className="text-sm leading-none">{"\u{F012B}"}</span>
+                            Breakdown
+                        </h2>
+                        <p className="label m-auto">WIP: Pie chart here</p>
+                    </div>
                 </div>
-                <div className="flex flex-10 border-dashed card max-tablet:h-80 max-tablet:flex-none">
-                    <h1 className="text-3xl m-auto">WIP: Pie chart here</h1>
-                </div>
-            </div>
-            <div className="w-[70%] h-full flex flex-col min-w-0 max-tablet:w-full">
-                <div className="w-full h-fit self-start flex flex-row items-center">
+                <div className="flex flex-1 flex-col gap-4 min-w-0">
                     <FinanceValueForm onAdd={addRecord} />
-                </div>
-                <div className="flex-1 mt-4 min-h-0">
-                    <FinanceList
-                        History={
-                            data
-                                ? [
-                                      ...(data.income ?? []),
-                                      ...(data.expenses ?? []),
-                                  ].sort(
-                                      (a, b) =>
-                                          new Date(b.date).getTime() -
-                                          new Date(a.date).getTime(),
-                                  )
-                                : null
-                        }
-                        onDelete={removeRecord}
-                    />
+                    <div className="flex-1 min-h-0 max-tablet:h-[60vh] max-tablet:flex-none">
+                        <FinanceList
+                            History={
+                                data
+                                    ? [
+                                          ...(data.income ?? []),
+                                          ...(data.expenses ?? []),
+                                      ].sort(
+                                          (a, b) =>
+                                              new Date(b.date).getTime() -
+                                              new Date(a.date).getTime(),
+                                      )
+                                    : null
+                            }
+                            onDelete={removeRecord}
+                            added={added}
+                        />
+                    </div>
                 </div>
             </div>
         </div>
