@@ -2,30 +2,25 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
 import { usePathname, useRouter } from "next/navigation";
-import "@/assets/Header.css";
 import { apiClient } from "@/api/client";
-import { isTyping, tabs } from "@/lib/shortcuts";
+import ErrorMessage from "@/components/shared/ErrorMessage";
+import { isTextField, skipShortcut, tabs } from "@/lib/shortcuts";
+import "@/assets/Header.css";
 
 const Header = () => {
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState("");
     const router = useRouter();
     const pathname = usePathname();
     const isMainPage = pathname !== "/";
 
-    const LogOut = async () => {
+    const logOut = async () => {
+        setError("");
         try {
-            apiClient
-                .post("/auth/logout", {})
-                .then(() => {
-                    router.replace("/login");
-                })
-                .catch(() => {
-                    setError("Logout failed, you are still logged in.");
-                });
+            await apiClient.post("/auth/logout", {});
+            router.replace("/login");
         } catch {
-            setError(`Something went wrong`);
+            setError("Logout failed, you are still logged in.");
         }
     };
 
@@ -38,24 +33,25 @@ const Header = () => {
 
         const handleKey = (e: KeyboardEvent) => {
             const target = e.target as HTMLElement;
-            if (e.key === "Escape" && target.tagName === "INPUT") {
+            if (e.key === "Escape" && isTextField(target)) {
                 target.blur();
                 return;
             }
-            if (isTyping(e)) {
+            if (skipShortcut(e)) {
                 return;
             }
+            const key = e.key.toLowerCase();
             if (waitingForKey) {
                 e.stopImmediatePropagation();
                 waitingForKey = false;
                 clearTimeout(timer);
-                const tab = tabs.find((t) => t.key === e.key);
+                const tab = tabs.find((t) => t.key === key);
                 if (tab) {
                     router.push(tab.href);
                 }
                 return;
             }
-            if (e.key === "g") {
+            if (key === "g") {
                 e.stopImmediatePropagation();
                 waitingForKey = true;
                 timer = setTimeout(() => {
@@ -75,46 +71,45 @@ const Header = () => {
         };
     }, [isMainPage, router]);
 
+    if (!isMainPage) {
+        return (
+            <nav className="absolute top-0 z-50 flex h-15 w-full items-center border-b border-(--border) bg-(--bg-dark) px-14 max-tablet:px-4">
+                <Link
+                    href="/"
+                    className="translate-x-2 text-2xl font-semibold text-(--text) transition-transform duration-100 hover:-translate-y-0.5"
+                >
+                    <h1>Xuan Tiep</h1>
+                </Link>
+            </nav>
+        );
+    }
+
     return (
-        <nav className="z-50 flex w-60 shrink-0 flex-col gap-0.5 bg-(--bg-light) px-2 py-3 select-none max-tablet:w-full max-tablet:flex-row max-tablet:items-center max-tablet:py-2 max-phone:flex-wrap max-phone:px-1">
-            <Link
-                href={!isMainPage ? "/" : "/dashboard"}
-                className={`header_link mb-4 max-tablet:mb-0 ${isMainPage ? "max-phone:hidden" : ""}`}
-            >
+        <nav className="z-50 flex w-60 shrink-0 flex-col gap-0.5 border-r border-(--border) bg-(--bg) px-2 py-3 select-none max-tablet:w-full max-tablet:border-r-0 max-tablet:border-b max-tablet:flex-row max-tablet:items-center max-tablet:py-2 max-phone:flex-wrap max-phone:px-1">
+            <Link href="/dashboard" className="header_link mb-4 max-tablet:mb-0 max-phone:hidden">
                 <Image src="/dashboardWhite.png" alt="" width={20} height={20} className="shrink-0" />
-                <h1 className="font-semibold text-(--text) max-tablet-sm:hidden">Xuan Tiep</h1>
+                <h1 className="font-semibold lowercase text-(--text) max-tablet-sm:hidden">xuan tiep</h1>
             </Link>
-            {isMainPage ? (
-                <>
-                    <p className="label px-2 pb-1 max-tablet:hidden">Pages</p>
-                    {tabs.map((tab) => (
-                        <Link
-                            key={tab.href}
-                            href={tab.href}
-                            className={pathname === tab.href ? "header_link active" : "header_link"}
-                        >
-                            {tab.label}
-                        </Link>
-                    ))}
-                    {error && (
-                        <p className="mt-auto px-2 pb-2 text-xs text-(--warning-text) max-tablet:hidden">
-                            {error}
-                        </p>
-                    )}
-                    <Link
-                        href="/help"
-                        className={`${pathname === "/help" ? "header_link active" : "header_link"} ${error ? "" : "mt-auto"} max-tablet:mt-0 max-tablet:ml-auto`}
-                    >
-                        Help
-                    </Link>
-                    <button
-                        onClick={() => LogOut()}
-                        className="header_link hover:text-(--warning-text)!"
-                    >
-                        Log out
-                    </button>
-                </>
-            ) : null}
+            <p className="label px-2 pb-1 max-tablet:hidden">pages</p>
+            {tabs.map((tab) => (
+                <Link
+                    key={tab.href}
+                    href={tab.href}
+                    className={pathname === tab.href ? "header_link active" : "header_link"}
+                >
+                    {tab.label}
+                </Link>
+            ))}
+            <ErrorMessage text={error} className="mt-auto px-2 pb-2 text-xs max-tablet:hidden" />
+            <Link
+                href="/help"
+                className={`${pathname === "/help" ? "header_link active" : "header_link"} ${error ? "" : "mt-auto"} max-tablet:mt-0 max-tablet:ml-auto`}
+            >
+                help
+            </Link>
+            <button onClick={logOut} className="header_link hover:text-(--warning-text)!">
+                log out
+            </button>
         </nav>
     );
 };

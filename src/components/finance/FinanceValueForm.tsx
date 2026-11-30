@@ -1,33 +1,32 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
+import ErrorMessage from "@/components/shared/ErrorMessage";
+import { skipShortcut } from "@/lib/shortcuts";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
-import React, { useEffect, useRef, useState } from "react";
-import { isTyping } from "@/lib/shortcuts";
-export default function FinanceValueForm({
-    onAdd,
-}: {
-    onAdd: (r: FinanceChangeDto) => void;
-}) {
-    const [val, setVal] = useState<string>("");
-    const [desc, setDesc] = useState<string>("");
-    const [mode, setMode] = useState<boolean>(true);
-    const [submitting, setSubmitting] = useState<boolean>(false);
+
+const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void }) => {
+    const [val, setVal] = useState("");
+    const [desc, setDesc] = useState("");
+    const [mode, setMode] = useState(true);
+    const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
     const amountRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
-            if (isTyping(e)) {
+            if (skipShortcut(e)) {
                 return;
             }
-            if (e.key === "a") {
+            const key = e.key.toLowerCase();
+            if (key === "a") {
                 e.preventDefault();
                 amountRef.current?.focus();
             }
-            if (e.key === "i") {
+            if (key === "i") {
                 setMode(true);
             }
-            if (e.key === "e") {
+            if (key === "e") {
                 setMode(false);
             }
         };
@@ -36,14 +35,17 @@ export default function FinanceValueForm({
         return () => window.removeEventListener("keydown", handleKey);
     }, []);
 
-    const sendValue = async () => {
+    const handleSubmit = async (e: React.SubmitEvent) => {
+        e.preventDefault();
+        if (Number(val) === 0 || submitting) {
+            return;
+        }
         try {
-            if (Number(val) === 0 || submitting) return;
             setSubmitting(true);
             setError("");
 
             const value = mode ? Math.abs(Number(val)) : -Math.abs(Number(val));
-            const description = desc.trim() == "" ? "Others" : desc;
+            const description = desc.trim() === "" ? "Others" : desc;
 
             const res = await apiClient.post(
                 mode ? "finance/create_income" : "finance/create_expense",
@@ -67,16 +69,8 @@ export default function FinanceValueForm({
         setSubmitting(false);
     };
 
-    const HandleSubmit = async (e: React.SubmitEvent) => {
-        e.preventDefault();
-
-        try {
-            await sendValue();
-        } catch {}
-    };
-
     return (
-        <form onSubmit={HandleSubmit} className="mb-2 shrink-0">
+        <form onSubmit={handleSubmit} className="mb-2 shrink-0">
             <div className="flex flex-wrap items-center gap-2">
                 <div className="flex shrink-0 gap-1 select-none">
                     <button
@@ -126,9 +120,9 @@ export default function FinanceValueForm({
                     Save
                 </button>
             </div>
-            {error && (
-                <p className="mt-2 text-(--warning-text)">{error}</p>
-            )}
+            <ErrorMessage text={error} className="mt-2" />
         </form>
     );
-}
+};
+
+export default FinanceValueForm;

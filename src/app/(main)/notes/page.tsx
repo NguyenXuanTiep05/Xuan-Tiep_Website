@@ -1,11 +1,11 @@
 import NotesView from "@/view/NotesView";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "XT - Notes",
     description: "Notes application - Xuan Tiep",
 };
 
-export default async function FinancePage() {
+export default function Page() {
     return <NotesView />;
 }

@@ -1,104 +1,22 @@
 "use client";
-import { apiClient } from "@/api/client";
-import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 import { useState } from "react";
-
-const financeChanges: FinanceChangeDto[] = [
-    {
-        recordId: "1",
-        value: 2500,
-        currency: "USD",
-        description: "Monthly salary",
-        date: "2026-09-01",
-        type: "income",
-    },
-    {
-        recordId: "2",
-        value: 950,
-        currency: "USD",
-        description: "Rent",
-        date: "2026-09-02",
-        type: "expense",
-    },
-    {
-        recordId: "3",
-        value: 78.4,
-        currency: "USD",
-        description: "Groceries",
-        date: "2026-09-03",
-        type: "expense",
-    },
-    {
-        recordId: "4",
-        value: 12.99,
-        currency: "USD",
-        description: "Streaming subscription",
-        date: "2026-09-04",
-        type: "expense",
-    },
-    {
-        recordId: "5",
-        value: 400,
-        currency: "USD",
-        description: "Freelance project",
-        date: "2026-09-05",
-        type: "income",
-    },
-    {
-        recordId: "6",
-        value: 45,
-        currency: "EUR",
-        description: "Train ticket",
-        date: "2026-09-06",
-        type: "expense",
-    },
-    {
-        recordId: "7",
-        value: 130.5,
-        currency: "USD",
-        description: "Electricity bill",
-        date: "2026-09-08",
-        type: "expense",
-    },
-    {
-        recordId: "8",
-        value: 60,
-        currency: "USD",
-        description: "Dinner with friends",
-        date: "2026-09-10",
-        type: "expense",
-    },
-    {
-        recordId: "9",
-        value: 150,
-        currency: "USD",
-        description: "Dividends",
-        date: "2026-09-11",
-        type: "income",
-    },
-    {
-        recordId: "10",
-        value: 89.99,
-        currency: "USD",
-        description: "New headphones",
-        date: "2026-09-12",
-        type: "expense",
-    },
-];
+import { apiClient } from "@/api/client";
+import ErrorMessage from "@/components/shared/ErrorMessage";
+import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
 const FinanceList = ({
-    History,
+    history,
     onDelete,
     added,
 }: {
-    History: FinanceChangeDto[] | null;
+    history: FinanceChangeDto[] | null;
     onDelete: (id: string, type: string) => void;
     added: string;
 }) => {
     const [deleting, setDeleting] = useState<string | null>(null);
     const [error, setError] = useState("");
 
-    const DeleteRecord = async (id: string, type: string) => {
+    const deleteRecord = async (id: string, type: string) => {
         if (!window.confirm("Delete this record?")) {
             return;
         }
@@ -116,12 +34,10 @@ const FinanceList = ({
 
     return (
         <div className="flex flex-1 min-h-0 flex-col">
-            {error && (
-                <p className="mb-2 text-(--warning-text)">{error}</p>
-            )}
+            <ErrorMessage text={error} className="mb-2" />
             <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
                 <table className="w-full border-collapse">
-                    <thead className="sticky top-0 z-10 bg-(--bg)">
+                    <thead className="sticky top-0 z-10 bg-(--bg-dark) lowercase">
                         <tr className="border-b border-(--border) text-left text-(--text-muted)">
                             <th className="border-r border-(--border) px-2 py-2 font-normal">
                                 <span className="mr-1.5 text-xs">Aa</span>Description
@@ -137,14 +53,14 @@ const FinanceList = ({
                         </tr>
                     </thead>
                     <tbody>
-                        {History == null || History.length === 0 ? (
+                        {history == null || history.length === 0 ? (
                             <tr>
                                 <td colSpan={5} className="label px-2 py-10 text-center">
                                     There is no data to show.
                                 </td>
                             </tr>
                         ) : (
-                            History.map((val) => (
+                            history.map((val) => (
                                 <tr
                                     key={`${val.type}-${val.recordId}`}
                                     className={`group border-b border-(--border) hover:bg-(--bg-light) ${added === `${val.type}-${val.recordId}` ? "row-added" : ""}`}
@@ -175,7 +91,7 @@ const FinanceList = ({
                                     </td>
                                     <td className="px-1 text-right">
                                         <button
-                                            onClick={() => DeleteRecord(val.recordId, val.type)}
+                                            onClick={() => deleteRecord(val.recordId, val.type)}
                                             disabled={deleting === `${val.type}-${val.recordId}`}
                                             className="btn btn-sm px-1.5! text-xs text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
                                         >

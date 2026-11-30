@@ -1,5 +1,5 @@
 import LoginView from "@/view/LoginView";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Xuan Tiep - Login",

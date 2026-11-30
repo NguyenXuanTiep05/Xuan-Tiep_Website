@@ -1,6 +1,5 @@
-import LoginForm from "../components/login/LoginForm";
-
-import "../assets/LoginView.css";
+import LoginForm from "@/components/login/LoginForm";
+import "@/assets/LoginView.css";
 
 const LoginView = () => {
     return (

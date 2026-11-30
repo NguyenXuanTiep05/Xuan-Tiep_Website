@@ -11,7 +11,7 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
     --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
@@ -43,17 +43,13 @@
 }
 
 @layer base {
-    /* *{
-	font-family: 'Inter', sans-serif;
-} */
-
     html {
         height: 100%;
     }
     body {
         width: 100dvw;
         height: 100dvh;
-        @apply bg-(--bg) text-sm overflow-hidden;
+        @apply bg-(--bg-dark) text-sm overflow-hidden;
     }
     #root {
         @apply flex w-full h-full text-(--text);
@@ -90,6 +86,12 @@
     }
 }
 
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
 @keyframes row-glow {
     from {
         background: var(--bg-hover);
@@ -98,7 +100,7 @@
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-(--text-lighter) cursor-pointer select-none transition-colors duration-100 hover:bg-(--bg-light) hover:text-(--text) disabled:opacity-40 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1 lowercase text-(--text-lighter) cursor-pointer select-none transition-colors duration-100 hover:bg-(--bg-light) hover:text-(--text) disabled:opacity-40 disabled:cursor-not-allowed;
     }
     .btn-sm {
         @apply p-1!;
@@ -118,17 +120,22 @@
     }
 
     .heading {
-        @apply mb-3 flex shrink-0 items-center gap-2 text-lg font-semibold text-(--text);
+        @apply mb-3 flex shrink-0 items-center gap-2 text-base font-semibold lowercase text-(--text) before:font-normal before:text-(--text-muted) before:content-['#'];
     }
     .callout {
-        @apply bg-(--bg-light);
+        @apply border border-(--border);
     }
     .tag {
-        @apply inline-flex items-center px-1.5 py-0.5 text-xs leading-none;
+        @apply inline-flex items-center px-1.5 py-0.5 text-xs lowercase leading-none;
+    }
+    .cursor {
+        @apply ml-1 inline-block h-[0.85em] w-[0.5em] translate-y-[0.08em] bg-(--input-highlight);
+
+        animation: blink 1.1s steps(1) infinite;
     }
 
     .input-primary {
-        @apply border border-(--border) bg-(--bg-light) px-2.5 py-1.5 text-(--text)
+        @apply border border-(--border) bg-(--bg) px-2.5 py-1.5 text-(--text) caret-(--input-highlight)
             placeholder-(--text-muted) outline-none transition-colors duration-100 focus:border-(--input-highlight);
 
         appearance: textfield;

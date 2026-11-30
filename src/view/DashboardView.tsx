@@ -1,4 +1,4 @@
-import FinanceOverview from "../components/dashboard/FinanceOverview";
+import FinanceOverview from "@/components/dashboard/FinanceOverview";
 import Clock from "@/components/shared/Clock";
 import PageHeader from "@/components/shared/PageHeader";
 
@@ -12,7 +12,7 @@ const DashboardView = () => {
                     <div className="callout flex aspect-square w-72 max-w-full shrink-0">
                         <Clock
                             dTimeClassName="num text-lg text-(--text-lighter)"
-                            ContainerClassName="flex-1 min-h-0 w-full py-6"
+                            containerClassName="flex-1 min-h-0 w-full py-6"
                             showFocus={false}
                         />
                     </div>

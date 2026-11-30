@@ -1,23 +1,24 @@
 "use client";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/api/client";
+import ErrorMessage from "@/components/shared/ErrorMessage";
 
-import { useEffect, useState } from "react";
-
-const SidePanelAnimation = () => {
-    const animations = document.querySelectorAll(".animate");
-    if (animations.length > 0) {
-        animations.forEach((element) => {
-            element.classList.add("slide");
-        });
-    }
+const slidePanels = () => {
+    document.querySelectorAll(".animate").forEach((element) => {
+        element.classList.add("slide");
+    });
 };
 
 const LoginForm = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [callbackUrl, setCallbackUrl] = useState(() => {
-        if (typeof document === "undefined") return "/"; // SSR guard
+    const [error, setError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const [callbackUrl] = useState(() => {
+        if (typeof document === "undefined") {
+            return "/";
+        }
         const match = document.cookie.match(/(?:^|; )callbackUrl=([^;]+)/);
         if (!match) {
             return "/dashboard";
@@ -30,23 +31,21 @@ const LoginForm = () => {
     });
     const router = useRouter();
 
-    const [error, setError] = useState<string | null>(null);
-
     const handleLogin = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setError(null);
-
+        setError("");
+        setSubmitting(true);
         try {
-            setError("Verifying...");
             await apiClient.post("/auth/login", { username, password });
             document.cookie = "callbackUrl=; max-age=0; path=/";
 
-            SidePanelAnimation();
+            slidePanels();
             setTimeout(() => {
                 router.push(callbackUrl);
             }, 900);
         } catch {
             setError("Invalid credentials");
+            setSubmitting(false);
         }
     };
 
@@ -56,11 +55,11 @@ const LoginForm = () => {
             className="animate z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit border border-(--border) bg-(--bg) text-(--text) shadow-2xl max-[492px]:w-11/12"
         >
             <form onSubmit={handleLogin} className="flex flex-col gap-4 p-8 max-[492px]:p-6">
-                <span className="flex size-10 items-center justify-center bg-(--text) font-bold text-(--bg-dark)">
+                <span className="flex size-10 items-center justify-center bg-(--text) font-semibold text-(--bg-dark)">
                     XT
                 </span>
                 <div className="mb-2">
-                    <h1 className="text-2xl font-bold tracking-tight">
+                    <h1 className="text-2xl font-semibold tracking-tight">
                         Welcome<span className="max-[492px]:hidden"> back</span>
                     </h1>
                     <p className="mt-1 text-(--text-muted)">
@@ -89,15 +88,14 @@ const LoginForm = () => {
                         onChange={(e) => setPassword(e.target.value)}
                     />
                 </label>
-                {error && (
-                    <p className="text-(--warning-text)">{error}</p>
-                )}
+                <ErrorMessage text={error} />
                 <button
                     type="submit"
                     id="login-btn"
                     className="primary-btn btn mt-2 py-2"
+                    disabled={submitting}
                 >
-                    Continue
+                    {submitting ? "Verifying..." : "Continue"}
                 </button>
             </form>
         </article>

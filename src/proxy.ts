@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import apiClient from "./api/client";
 
 export function proxy(request: NextRequest) {
     if (process.env.NODE_ENV === "development") {

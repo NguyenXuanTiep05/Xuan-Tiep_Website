@@ -2,10 +2,10 @@
 
 @layer components {
     .header_link {
-        @apply flex shrink-0 items-center gap-2 px-2 py-1.5 whitespace-nowrap max-phone:px-1 max-phone:text-[13px] text-(--text-muted) cursor-pointer transition-colors duration-100 hover:bg-(--bg-hover)/50 hover:text-(--text);
+        @apply flex shrink-0 items-center gap-2 px-2 py-1.5 whitespace-nowrap lowercase text-(--text-muted) cursor-pointer transition-colors duration-100 hover:bg-(--bg-light) hover:text-(--text) focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--input-highlight) before:text-transparent before:content-['>'] max-tablet:before:hidden max-phone:px-1 max-phone:text-[13px];
     }
 
     .header_link.active {
-        @apply bg-(--bg-hover)/70 text-(--text);
+        @apply bg-(--bg-light) text-(--text) before:text-(--input-highlight);
     }
 }

@@ -1,5 +1,3 @@
-"use client";
-
 const IncomeExpense = ({ amounts }: { amounts: number[] }) => {
     return (
         <section className="shrink-0">

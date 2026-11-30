@@ -1,8 +1,8 @@
-import FinanceSummaryDto from "./FinanceSummaryDto";
-import FinanceChangeDto from "./FinanceChangeDto";
+import FinanceSummaryDto from "@/models/finance/FinanceSummaryDto";
+import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
-export default interface FinanceOverviewDto{
-	income: FinanceChangeDto[];
-	expenses: FinanceChangeDto[];
-	summary: FinanceSummaryDto;
+export default interface FinanceOverviewDto {
+    income: FinanceChangeDto[];
+    expenses: FinanceChangeDto[];
+    summary: FinanceSummaryDto;
 }

@@ -6,13 +6,10 @@ export const tabs = [
     { label: "Tasks", href: "/tasks", key: "t" },
 ];
 
-export const isTyping = (e: KeyboardEvent) => {
-    const target = e.target as HTMLElement;
-    return (
-        e.ctrlKey ||
-        e.metaKey ||
-        e.altKey ||
-        target.isContentEditable ||
-        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
-    );
+export const isTextField = (target: HTMLElement) => {
+    return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
+};
+
+export const skipShortcut = (e: KeyboardEvent) => {
+    return e.ctrlKey || e.metaKey || e.altKey || e.repeat || isTextField(e.target as HTMLElement);
 };
