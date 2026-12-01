@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { apiClient } from "@/api/client";
+import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
@@ -15,11 +16,9 @@ const FinanceList = ({
 }) => {
     const [deleting, setDeleting] = useState<string | null>(null);
     const [error, setError] = useState("");
+    const [pending, setPending] = useState<FinanceChangeDto | null>(null);
 
     const deleteRecord = async (id: string, type: string) => {
-        if (!window.confirm("Delete this record?")) {
-            return;
-        }
         setDeleting(`${type}-${id}`);
         setError("");
         try {
@@ -35,6 +34,16 @@ const FinanceList = ({
     return (
         <div className="flex flex-1 min-h-0 flex-col">
             <ErrorMessage text={error} className="mb-2" />
+            {pending && (
+                <ConfirmDialog
+                    text={`Delete "${pending.description}"?`}
+                    onConfirm={() => {
+                        deleteRecord(pending.recordId, pending.type);
+                        setPending(null);
+                    }}
+                    onCancel={() => setPending(null)}
+                />
+            )}
             <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
                 <table className="w-full border-collapse">
                     <thead className="sticky top-0 z-10 bg-(--bg-dark) lowercase">
@@ -91,7 +100,7 @@ const FinanceList = ({
                                     </td>
                                     <td className="px-1 text-right">
                                         <button
-                                            onClick={() => deleteRecord(val.recordId, val.type)}
+                                            onClick={() => setPending(val)}
                                             disabled={deleting === `${val.type}-${val.recordId}`}
                                             className="btn btn-sm px-1.5! text-xs text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
                                         >
