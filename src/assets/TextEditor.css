@@ -21,13 +21,15 @@
 
 .notes-editor .vditor-toolbar,
 .notes-editor .vditor-ir__menu,
+.notes-editor .vditor-wysiwyg .vditor-panel,
 .notes-editor .vditor-tip {
     display: none !important;
 }
 
-.notes-editor pre.vditor-reset {
+.notes-editor pre.vditor-reset,
+.notes-editor .vditor-sv {
     min-height: 300px;
-    padding: 0.5rem 1rem 4rem !important;
+    padding: 0.5rem 1rem 4rem 2.5rem !important;
     font-family: inherit;
     font-size: 14px;
     line-height: 1.75;

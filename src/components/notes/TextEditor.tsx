@@ -35,7 +35,7 @@ const TextEditor = ({
                 value,
                 placeholder,
                 theme: "dark",
-                preview: { theme: { current: "dark" } },
+                preview: { mode: "editor", theme: { current: "dark" } },
                 height: "100%",
                 minHeight: 300,
                 toolbarConfig: { hide: true },
@@ -43,6 +43,16 @@ const TextEditor = ({
                 cache: { enable: false },
                 cdn: "/vditor",
                 input: (md) => onChangeRef.current(md),
+                keydown: (e) => {
+                    if (!e.ctrlKey || e.altKey || e.key.toLowerCase() !== "e") {
+                        return;
+                    }
+                    e.preventDefault();
+                    const code = editorRef.current?.getCurrentMode() === "ir" ? "Digit9" : "Digit8";
+                    e.target?.dispatchEvent(
+                        new KeyboardEvent("keydown", { code, ctrlKey: true, altKey: true, bubbles: true }),
+                    );
+                },
                 after: () => {
                     readyRef.current = true;
                 },
