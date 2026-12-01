@@ -8,10 +8,6 @@ export function proxy(request: NextRequest) {
     const isLoggedIn = request.cookies.has("token");
     const { pathname } = request.nextUrl;
 
-    if (pathname == "/") {
-        return NextResponse.next();
-    }
-
     if (!isLoggedIn && pathname !== "/login") {
         const loginUrl = new URL("/login", request.url);
         const response = NextResponse.redirect(loginUrl);
@@ -23,7 +19,7 @@ export function proxy(request: NextRequest) {
         return response;
     }
     if (isLoggedIn && pathname === "/login") {
-        return NextResponse.redirect(new URL("/dashboard", request.url));
+        return NextResponse.redirect(new URL("/", request.url));
     }
     return NextResponse.next();
 }

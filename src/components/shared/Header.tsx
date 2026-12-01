@@ -12,7 +12,6 @@ const Header = () => {
     const [error, setError] = useState("");
     const router = useRouter();
     const pathname = usePathname();
-    const isMainPage = pathname !== "/";
 
     const logOut = async () => {
         setError("");
@@ -25,9 +24,6 @@ const Header = () => {
     };
 
     useEffect(() => {
-        if (!isMainPage) {
-            return;
-        }
         let waitingForKey = false;
         let timer: ReturnType<typeof setTimeout>;
 
@@ -69,24 +65,11 @@ const Header = () => {
             window.removeEventListener("keydown", handleKey, true);
             clearTimeout(timer);
         };
-    }, [isMainPage, router]);
-
-    if (!isMainPage) {
-        return (
-            <nav className="absolute top-0 z-50 flex h-15 w-full items-center border-b border-(--border) bg-(--bg-dark) px-14 max-tablet:px-4">
-                <Link
-                    href="/"
-                    className="translate-x-2 text-2xl font-semibold text-(--text) transition-transform duration-100 hover:-translate-y-0.5"
-                >
-                    <h1>Xuan Tiep</h1>
-                </Link>
-            </nav>
-        );
-    }
+    }, [router]);
 
     return (
         <nav className="z-50 flex w-60 shrink-0 flex-col gap-0.5 border-r border-(--border) bg-(--bg) px-2 py-3 select-none max-tablet:w-full max-tablet:border-r-0 max-tablet:border-b max-tablet:flex-row max-tablet:items-center max-tablet:py-2 max-phone:flex-wrap max-phone:px-1">
-            <Link href="/dashboard" className="header_link mb-4 max-tablet:mb-0 max-phone:hidden">
+            <Link href="/" className="header_link mb-4 max-tablet:mb-0 max-phone:hidden">
                 <Image src="/dashboardWhite.png" alt="" width={20} height={20} className="shrink-0" />
                 <h1 className="font-semibold lowercase text-(--text) max-tablet-sm:hidden">xuan tiep</h1>
             </Link>

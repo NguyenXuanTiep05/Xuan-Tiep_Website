@@ -21,11 +21,11 @@ const LoginForm = () => {
         }
         const match = document.cookie.match(/(?:^|; )callbackUrl=([^;]+)/);
         if (!match) {
-            return "/dashboard";
+            return "/";
         }
         const url = decodeURIComponent(match[1]);
         if (!url.startsWith("/") || url.startsWith("//") || url.startsWith("/\\")) {
-            return "/dashboard";
+            return "/";
         }
         return url;
     });

@@ -1,6 +1,5 @@
 export const tabs = [
-    // { label: "Resume", href: "/" },
-    { label: "Dashboard", href: "/dashboard", key: "d" },
+    { label: "Dashboard", href: "/", key: "d" },
     { label: "Finance", href: "/finance", key: "f" },
     { label: "Notes", href: "/notes", key: "n" },
     { label: "Tasks", href: "/tasks", key: "t" },
