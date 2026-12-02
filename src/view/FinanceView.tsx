@@ -9,17 +9,34 @@ import ErrorMessage from "@/components/shared/ErrorMessage";
 import PageHeader from "@/components/shared/PageHeader";
 import FinanceOverviewDto from "@/models/finance/FinanceOverviewDto";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
+import DateRangePicker from "@/components/finance/DateRangePicker";
+
+const toParam = (date: Date) => {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
+};
 
 const FinanceView = () => {
     const [data, setData] = useState<FinanceOverviewDto>();
     const [error, setError] = useState("");
     const [added, setAdded] = useState("");
+    const [range, setRange] = useState(() => {
+        const today = new Date();
+        return {
+            from: new Date(today.getFullYear(), today.getMonth(), 1),
+            to: new Date(today.getFullYear(), today.getMonth() + 1, 0),
+        };
+    });
 
     useEffect(() => {
         const controller = new AbortController();
         const load = async () => {
             try {
-                const res = await apiClient.get("/finance/overview", { signal: controller.signal });
+                const res = await apiClient.get("/finance/overview", {
+                    params: { dateFrom: toParam(range.from), dateTo: toParam(range.to) },
+                    signal: controller.signal,
+                });
                 setData(res.data);
             } catch (e) {
                 if (axios.isCancel(e)) {
@@ -30,7 +47,7 @@ const FinanceView = () => {
         };
         load();
         return () => controller.abort();
-    }, []);
+    }, [range]);
 
     const addRecord = (record: FinanceChangeDto) => {
         setAdded(`${record.type}-${record.recordId}`);
@@ -77,7 +94,10 @@ const FinanceView = () => {
 
     return (
         <div className="slide-in content-wrapper">
-            <PageHeader title="Finance" />
+            <div className="flex flex-wrap items-start justify-between gap-x-4">
+                <PageHeader title="Finance" />
+                <DateRangePicker from={range.from} to={range.to} onChange={(from, to) => setRange({ from, to })} />
+            </div>
             <ErrorMessage text={error} className="mb-4 shrink-0" />
             <div className="slide-in flex flex-1 min-h-0 gap-10 max-tablet:flex-col max-tablet:flex-none max-tablet:gap-8">
                 <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-tablet:w-full max-tablet:min-w-0">
