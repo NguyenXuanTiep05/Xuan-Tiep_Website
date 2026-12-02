@@ -8,8 +8,8 @@
 }
 
 ::view-transition-group(clock) {
-    animation-duration: 400ms;
-    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    animation-duration: var(--duration);
+    animation-timing-function: var(--ease-emphasized);
 }
 ::view-transition-old(clock),
 ::view-transition-new(clock) {

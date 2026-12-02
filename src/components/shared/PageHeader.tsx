@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const PageHeader = ({
     title,
     description,
@@ -9,7 +11,9 @@ const PageHeader = ({
         <header className="mb-6 shrink-0">
             <h1 className="text-3xl font-semibold tracking-tight lowercase text-(--text) max-tablet:text-2xl">
                 <span className="text-(--text-muted)">~/</span>
-                {title}
+                <span className="typewriter" style={{ "--chars": title.length } as CSSProperties}>
+                    {title}
+                </span>
                 <span className="cursor"></span>
             </h1>
             {description && (

@@ -17,11 +17,15 @@ const toParam = (date: Date) => {
     return `${date.getFullYear()}-${month}-${day}`;
 };
 
-const FinanceView = () => {
+const FinanceView = ({ savedRange }: { savedRange?: string }) => {
     const [data, setData] = useState<FinanceOverviewDto>();
     const [error, setError] = useState("");
     const [added, setAdded] = useState("");
     const [range, setRange] = useState(() => {
+        if (savedRange) {
+            const [from, to] = savedRange.split("_");
+            return { from: new Date(`${from}T00:00`), to: new Date(`${to}T00:00`) };
+        }
         const today = new Date();
         return {
             from: new Date(today.getFullYear(), today.getMonth(), 1),
@@ -48,6 +52,11 @@ const FinanceView = () => {
         load();
         return () => controller.abort();
     }, [range]);
+
+    const changeRange = (from: Date, to: Date) => {
+        setRange({ from, to });
+        document.cookie = `financeRange=${toParam(from)}_${toParam(to)}; path=/; max-age=31536000`;
+    };
 
     const addRecord = (record: FinanceChangeDto) => {
         setAdded(`${record.type}-${record.recordId}`);
@@ -96,7 +105,7 @@ const FinanceView = () => {
         <div className="slide-in content-wrapper">
             <div className="flex flex-wrap items-start justify-between gap-x-4">
                 <PageHeader title="Finance" />
-                <DateRangePicker from={range.from} to={range.to} onChange={(from, to) => setRange({ from, to })} />
+                <DateRangePicker from={range.from} to={range.to} onChange={changeRange} />
             </div>
             <ErrorMessage text={error} className="mb-4 shrink-0" />
             <div className="slide-in flex flex-1 min-h-0 gap-10 max-tablet:flex-col max-tablet:flex-none max-tablet:gap-8">

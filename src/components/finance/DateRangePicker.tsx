@@ -94,7 +94,7 @@ const DateRangePicker = ({
                 {formatDate(to)}
             </button>
             {open && (
-                <div className="absolute right-0 top-full z-20 mt-1 w-72 border border-(--border) bg-(--bg) select-none max-phone:left-0 max-phone:right-auto">
+                <div className="animate-slide-in absolute right-0 top-full z-20 mt-1 w-72 border border-(--border) bg-(--bg) select-none max-phone:left-0 max-phone:right-auto">
                     <div className="flex items-center justify-between border-b border-(--border) px-1 py-1">
                         <button
                             type="button"

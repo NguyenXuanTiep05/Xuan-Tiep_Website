@@ -1,7 +1,7 @@
 .fill {
     transform-origin: left;
-    animation: fillTrans 1s cubic-bezier(0, -0.17, 0, 1)
-        var(--slide-in-delayed-s) both;
+    animation: fillTrans var(--duration-slow) var(--ease-emphasized)
+        calc(var(--duration) + 0.2s) both;
 }
 
 @keyframes fillTrans {

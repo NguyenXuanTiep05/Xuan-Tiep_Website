@@ -1,26 +1,41 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ConfirmDialog = ({
     text,
     onConfirm,
-    onCancel,
+    onClose,
 }: {
     text: string;
     onConfirm: () => void;
-    onCancel: () => void;
+    onClose: () => void;
 }) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
+    const [closing, setClosing] = useState(false);
 
     useEffect(() => {
         dialogRef.current?.showModal();
     }, []);
 
+    const confirm = () => {
+        onConfirm();
+        setClosing(true);
+    };
+
     return (
         <dialog
             ref={dialogRef}
-            onClose={onCancel}
-            className="m-auto w-96 border border-(--border) bg-(--bg) text-(--text) backdrop:bg-black/60 max-phone:w-[90vw]"
+            onCancel={(e) => {
+                e.preventDefault();
+                setClosing(true);
+            }}
+            onClose={onClose}
+            onAnimationEnd={() => {
+                if (closing) {
+                    onClose();
+                }
+            }}
+            className={`m-auto w-96 border border-(--border) bg-(--bg) text-(--text) backdrop:bg-black/60 max-phone:w-[90vw] ${closing ? "animate-slide-out backdrop:animate-fade-out" : "animate-slide-in backdrop:animate-fade-in"}`}
         >
             <div className="border-b border-(--border) px-3 py-1.5 text-xs text-(--text-muted)">
                 confirm
@@ -32,10 +47,10 @@ const ConfirmDialog = ({
                     <span className="cursor"></span>
                 </p>
                 <div className="flex justify-end gap-2">
-                    <button className="btn" onClick={onCancel}>
+                    <button className="btn" onClick={() => setClosing(true)}>
                         [ Cancel ]
                     </button>
-                    <button className="btn warning-btn" onClick={onConfirm}>
+                    <button className="btn warning-btn" onClick={confirm} disabled={closing}>
                         [ Delete ]
                     </button>
                 </div>

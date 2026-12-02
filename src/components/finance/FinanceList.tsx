@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import ErrorMessage from "@/components/shared/ErrorMessage";
@@ -17,13 +17,45 @@ const FinanceList = ({
     const [deleting, setDeleting] = useState<string | null>(null);
     const [error, setError] = useState("");
     const [pending, setPending] = useState<FinanceChangeDto | null>(null);
+    const rows = useRef(new Map<string, HTMLTableRowElement>());
+    const positions = useRef(new Map<string, number>());
+
+    useLayoutEffect(() => {
+        if (positions.current.size === 0) {
+            return;
+        }
+        const style = getComputedStyle(document.documentElement);
+        const duration = parseFloat(style.getPropertyValue("--duration")) * 1000;
+        const easing = style.getPropertyValue("--ease-emphasized");
+        for (const [key, row] of rows.current) {
+            const oldTop = positions.current.get(key);
+            if (oldTop === undefined) {
+                continue;
+            }
+            const shift = oldTop - row.getBoundingClientRect().top;
+            if (shift === 0) {
+                continue;
+            }
+            row.animate([{ transform: `translateY(${shift}px)` }, { transform: "none" }], { duration, easing });
+        }
+        positions.current.clear();
+    }, [history]);
 
     const deleteRecord = async (id: string, type: string) => {
-        setDeleting(`${type}-${id}`);
+        const key = `${type}-${id}`;
+        setDeleting(key);
         setError("");
         try {
             await apiClient.post("finance/del_finance_rec", { id, type });
 
+            const row = rows.current.get(key);
+            if (row) {
+                row.classList.add("animate-fade-out");
+                await Promise.all(row.getAnimations().map((animation) => animation.finished));
+            }
+            for (const [rowKey, other] of rows.current) {
+                positions.current.set(rowKey, other.getBoundingClientRect().top);
+            }
             onDelete(id, type);
         } catch {
             setError("Record could not be deleted.");
@@ -37,11 +69,8 @@ const FinanceList = ({
             {pending && (
                 <ConfirmDialog
                     text={`Delete "${pending.description}"?`}
-                    onConfirm={() => {
-                        deleteRecord(pending.recordId, pending.type);
-                        setPending(null);
-                    }}
-                    onCancel={() => setPending(null)}
+                    onConfirm={() => deleteRecord(pending.recordId, pending.type)}
+                    onClose={() => setPending(null)}
                 />
             )}
             <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
@@ -72,7 +101,13 @@ const FinanceList = ({
                             history.map((val) => (
                                 <tr
                                     key={`${val.type}-${val.recordId}`}
-                                    className={`group border-b border-(--border) hover:bg-(--bg-light) ${added === `${val.type}-${val.recordId}` ? "row-added" : ""}`}
+                                    ref={(row) => {
+                                        rows.current.set(`${val.type}-${val.recordId}`, row!);
+                                        return () => {
+                                            rows.current.delete(`${val.type}-${val.recordId}`);
+                                        };
+                                    }}
+                                    className={`group border-b border-(--border) hover:bg-(--bg-light) transition-opacity duration-100 ${added === `${val.type}-${val.recordId}` ? "row-added" : ""} ${deleting === `${val.type}-${val.recordId}` ? "opacity-40" : ""}`}
                                 >
                                     <td className="border-r border-(--border) px-2 py-2 text-(--text)">
                                         {val.description}
