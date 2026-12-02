@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { skipShortcut } from "@/lib/shortcuts";
 
 const ConfirmDialog = ({
     text,
@@ -30,6 +31,18 @@ const ConfirmDialog = ({
                 setClosing(true);
             }}
             onClose={onClose}
+            onKeyDown={(e) => {
+                if (closing || skipShortcut(e.nativeEvent)) {
+                    return;
+                }
+                const key = e.key.toLowerCase();
+                if (key === "y") {
+                    confirm();
+                }
+                if (key === "n") {
+                    setClosing(true);
+                }
+            }}
             onAnimationEnd={() => {
                 if (closing) {
                     onClose();

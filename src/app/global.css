@@ -11,8 +11,8 @@
 
     --animate-slide-in: slide-in var(--duration) var(--ease-emphasized) backwards;
     --animate-fade-in: fade-in var(--duration) var(--ease-emphasized);
-    --animate-slide-out: slide-in var(--duration) var(--ease-emphasized) reverse forwards;
-    --animate-fade-out: fade-in var(--duration) var(--ease-emphasized) reverse forwards;
+    --animate-slide-out: slide-out var(--duration) var(--ease-emphasized) forwards;
+    --animate-fade-out: fade-out var(--duration) var(--ease-emphasized) forwards;
 }
 
 @theme inline {
@@ -92,8 +92,21 @@
     }
 }
 
+@keyframes slide-out {
+    to {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
 @keyframes fade-in {
     from {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-out {
+    to {
         opacity: 0;
     }
 }
