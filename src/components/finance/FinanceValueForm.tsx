@@ -97,7 +97,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
 
     return (
         <form onSubmit={handleSubmit} className="mb-2 shrink-0">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 max-tablet:grid max-tablet:grid-cols-[auto_1fr_1fr] max-phone:grid-cols-[auto_1fr]">
                 <div className="flex shrink-0 gap-1 select-none">
                     <button
                         type="button"
@@ -114,7 +114,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                         Expense
                     </button>
                 </div>
-                <div className="relative w-36 shrink-0 max-tablet-sm:flex-1">
+                <div className="relative w-36 shrink-0 max-tablet:w-auto">
                     <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-(--text-muted) pointer-events-none select-none">
                         Kč
                     </span>
@@ -139,14 +139,14 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                 <input
                     name="description"
                     type="text"
-                    className="min-w-48 flex-1 input-primary"
+                    className="min-w-48 flex-1 input-primary max-tablet:col-span-2 max-tablet:min-w-0"
                     autoComplete="off"
                     placeholder="Description"
                     value={desc}
                     onChange={(e) => setDesc(e.target.value)}
                 />
                 <button
-                    className="primary-btn btn py-1.5 max-phone:w-full"
+                    className="primary-btn btn py-1.5 max-phone:col-span-2"
                     type="submit"
                     disabled={Number(val) === 0 || submitting}
                 >

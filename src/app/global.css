@@ -13,6 +13,7 @@
     --animate-fade-in: fade-in var(--duration) var(--ease-emphasized);
     --animate-slide-out: slide-out var(--duration) var(--ease-emphasized) forwards;
     --animate-fade-out: fade-out var(--duration) var(--ease-emphasized) forwards;
+    --animate-draw: draw var(--duration-slow) var(--ease-emphasized);
 }
 
 @theme inline {
@@ -42,6 +43,13 @@
 
     --color-negative: hsl(0, 100%, 40%);
     --color-positive: hsl(118, 100%, 30%);
+
+    --chart-1: hsl(226, 100%, 65%);
+    --chart-2: hsl(38, 95%, 55%);
+    --chart-3: hsl(170, 70%, 42%);
+    --chart-4: hsl(330, 75%, 62%);
+    --chart-5: hsl(265, 70%, 68%);
+    --chart-6: hsl(0, 0%, 55%);
 
     --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --duration: 0.35s;
@@ -117,6 +125,12 @@
     }
     to {
         width: calc(var(--chars) * (1ch + var(--tracking-tight)));
+    }
+}
+
+@keyframes draw {
+    from {
+        stroke-dasharray: 0 100;
     }
 }
 

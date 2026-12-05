@@ -65,6 +65,14 @@ const DateRangePicker = ({
         setDraftTo(day);
     };
 
+    const clear = () => {
+        const now = new Date();
+        const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+        setDraftFrom(monthStart);
+        setDraftTo(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+        setView(monthStart);
+    };
+
     const apply = () => {
         if (!draftTo) {
             return;
@@ -94,7 +102,7 @@ const DateRangePicker = ({
                 {formatDate(to)}
             </button>
             {open && (
-                <div className="animate-slide-in absolute right-0 top-full z-20 mt-1 w-72 border border-(--border) bg-(--bg) select-none max-phone:left-0 max-phone:right-auto">
+                <div className="animate-slide-in absolute right-0 top-full z-20 mt-1 w-80 border border-(--border) bg-(--bg) select-none max-phone:left-0 max-phone:right-auto">
                     <div className="flex items-center justify-between border-b border-(--border) px-1 py-1">
                         <button
                             type="button"
@@ -147,7 +155,10 @@ const DateRangePicker = ({
                             );
                         })}
                     </div>
-                    <div className="flex justify-end gap-1 border-t border-(--border) px-2 py-1.5">
+                    <div className="flex justify-end gap-1 whitespace-nowrap border-t border-(--border) px-2 py-1.5">
+                        <button type="button" className="btn mr-auto" onClick={clear}>
+                            [ Clear ]
+                        </button>
                         <button type="button" className="btn" onClick={() => setOpen(false)}>
                             [ Cancel ]
                         </button>

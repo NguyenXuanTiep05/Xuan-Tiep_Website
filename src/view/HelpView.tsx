@@ -19,6 +19,7 @@ const sections = [
             { keys: ["j", "k"], label: "Move in category list" },
             { keys: ["1-9"], label: "Pick category by number" },
             { keys: ["Enter"], label: "Save record" },
+            { keys: ["b"], label: "Switch breakdown income / expense" },
         ],
     },
     {

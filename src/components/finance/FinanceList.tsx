@@ -114,6 +114,9 @@ const FinanceList = ({
                                 >
                                     <td className="border-r border-(--border) px-2 py-2 text-(--text)">
                                         {val.description}
+                                        <span className="label hidden lowercase max-tablet-sm:block">
+                                            {val.category ?? "-"}
+                                        </span>
                                     </td>
                                     <td className="border-r border-(--border) px-2 py-2 max-laptop:hidden">
                                         <span

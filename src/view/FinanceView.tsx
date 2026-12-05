@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { apiClient } from "@/api/client";
+import Breakdown from "@/components/finance/Breakdown";
 import FinanceList from "@/components/finance/FinanceList";
 import FinanceValueForm from "@/components/finance/FinanceValueForm";
 import IncomeExpense from "@/components/finance/IncomeExpense";
@@ -15,6 +16,10 @@ const toParam = (date: Date) => {
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
     return `${date.getFullYear()}-${month}-${day}`;
+};
+
+const round = (value: number) => {
+    return Math.round(value * 100) / 100;
 };
 
 const FinanceView = ({ savedRange }: { savedRange?: string }) => {
@@ -68,13 +73,13 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
                 return {
                     ...prev,
                     income: [record, ...prev.income],
-                    summary: { ...prev.summary, totalIncome: prev.summary.totalIncome + record.value },
+                    summary: { ...prev.summary, totalIncome: round(prev.summary.totalIncome + record.value) },
                 };
             }
             return {
                 ...prev,
                 expenses: [record, ...prev.expenses],
-                summary: { ...prev.summary, totalExpenses: prev.summary.totalExpenses + record.value },
+                summary: { ...prev.summary, totalExpenses: round(prev.summary.totalExpenses + record.value) },
             };
         });
     };
@@ -89,14 +94,14 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
                 return {
                     ...prev,
                     income: prev.income.filter((r) => r.recordId !== id),
-                    summary: { ...prev.summary, totalIncome: prev.summary.totalIncome - (removed?.value ?? 0) },
+                    summary: { ...prev.summary, totalIncome: round(prev.summary.totalIncome - (removed?.value ?? 0)) },
                 };
             }
             const removed = prev.expenses.find((r) => r.recordId === id);
             return {
                 ...prev,
                 expenses: prev.expenses.filter((r) => r.recordId !== id),
-                summary: { ...prev.summary, totalExpenses: prev.summary.totalExpenses - (removed?.value ?? 0) },
+                summary: { ...prev.summary, totalExpenses: round(prev.summary.totalExpenses - (removed?.value ?? 0)) },
             };
         });
     };
@@ -108,24 +113,18 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
                 <DateRangePicker from={range.from} to={range.to} onChange={changeRange} />
             </div>
             <ErrorMessage text={error} className="mb-4 shrink-0" />
-            <div className="slide-in flex flex-1 min-h-0 gap-10 max-tablet:flex-col max-tablet:flex-none max-tablet:gap-8">
-                <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-tablet:w-full max-tablet:min-w-0">
+            <div className="slide-in flex flex-1 min-h-0 gap-10 max-laptop:flex-col max-laptop:flex-none max-laptop:gap-8">
+                <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-laptop:w-full max-laptop:min-w-0">
                     <IncomeExpense
                         amounts={[
-                            (data?.summary.totalIncome ?? 0) +
-                                (data?.summary.totalExpenses ?? 0),
+                            round((data?.summary.totalIncome ?? 0) + (data?.summary.totalExpenses ?? 0)),
                             data?.summary.totalIncome ?? 0,
                             data?.summary.totalExpenses ?? 0,
                         ]}
                     />
-                    <section className="flex flex-1 min-h-0 flex-col max-tablet:h-60 max-tablet:flex-none">
-                        <h2 className="heading">Breakdown</h2>
-                        <div className="callout flex flex-1 border border-dashed border-(--border) bg-transparent">
-                            <p className="label m-auto">WIP: Pie chart here</p>
-                        </div>
-                    </section>
+                    <Breakdown income={data?.income ?? []} expenses={data?.expenses ?? []} />
                 </div>
-                <section className="flex min-w-0 flex-1 min-h-0 flex-col max-tablet:h-[75vh] max-tablet:flex-none">
+                <section className="flex min-w-0 flex-1 min-h-0 flex-col max-laptop:h-[75vh] max-laptop:flex-none">
                     <h2 className="heading">History</h2>
                     <FinanceValueForm onAdd={addRecord} />
                     <FinanceList

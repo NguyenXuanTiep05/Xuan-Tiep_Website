@@ -77,11 +77,11 @@ const CategoryPicker = ({
     };
 
     return (
-        <div ref={boxRef} className="relative shrink-0 max-tablet-sm:flex-1">
+        <div ref={boxRef} className="relative shrink-0 max-tablet:min-w-0 max-phone:col-span-2">
             <button
                 type="button"
                 onClick={toggle}
-                className={`input-primary flex w-44 cursor-pointer items-center gap-2 whitespace-nowrap lowercase max-tablet-sm:w-full ${open ? "border-(--input-highlight)" : ""}`}
+                className={`input-primary flex w-44 cursor-pointer items-center gap-2 whitespace-nowrap lowercase max-tablet:w-full ${open ? "border-(--input-highlight)" : ""}`}
             >
                 <span className="text-(--text-muted)">--cat</span>
                 <span className="truncate">{value}</span>
