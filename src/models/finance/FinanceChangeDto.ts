@@ -5,4 +5,5 @@ export default interface FinanceChangeDto {
     description: string;
     date: string;
     type: string;
+    category: string | null;
 }

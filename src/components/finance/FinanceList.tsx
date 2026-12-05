@@ -83,6 +83,9 @@ const FinanceList = ({
                             <th className="w-28 border-r border-(--border) px-2 py-2 font-normal max-laptop:hidden">
                                 Type
                             </th>
+                            <th className="w-36 border-r border-(--border) px-2 py-2 font-normal max-tablet-sm:hidden">
+                                Category
+                            </th>
                             <th className="w-36 border-r border-(--border) px-2 py-2 text-right font-normal">
                                 <span className="mr-1.5 text-xs">#</span>Value
                             </th>
@@ -93,7 +96,7 @@ const FinanceList = ({
                     <tbody>
                         {history == null || history.length === 0 ? (
                             <tr>
-                                <td colSpan={5} className="label px-2 py-10 text-center">
+                                <td colSpan={6} className="label px-2 py-10 text-center">
                                     There is no data to show.
                                 </td>
                             </tr>
@@ -118,6 +121,9 @@ const FinanceList = ({
                                         >
                                             {val.type === "income" ? "Income" : "Expense"}
                                         </span>
+                                    </td>
+                                    <td className="border-r border-(--border) px-2 py-2 lowercase text-(--text-lighter) max-tablet-sm:hidden">
+                                        {val.category ?? <span className="text-(--text-muted)">-</span>}
                                     </td>
                                     <td
                                         className={`num whitespace-nowrap border-r border-(--border) px-2 py-2 text-right ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}

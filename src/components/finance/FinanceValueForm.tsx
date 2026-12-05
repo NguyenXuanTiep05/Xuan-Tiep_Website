@@ -2,16 +2,40 @@
 import { useEffect, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
 import ErrorMessage from "@/components/shared/ErrorMessage";
+import CategoryPicker from "@/components/finance/CategoryPicker";
 import { skipShortcut } from "@/lib/shortcuts";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
+import FinanceCategoryDto from "@/models/finance/FinanceCategoryDto";
 
 const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void }) => {
     const [val, setVal] = useState("");
     const [desc, setDesc] = useState("");
     const [mode, setMode] = useState(true);
+    const [categories, setCategories] = useState<FinanceCategoryDto[]>([]);
+    const [category, setCategory] = useState("Other");
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
     const amountRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        const load = async () => {
+            try {
+                const res = await apiClient.get("finance/categories");
+                setCategories(res.data);
+            } catch {
+                setError("Categories could not be loaded.");
+            }
+        };
+        load();
+    }, []);
+
+    const switchMode = (income: boolean) => {
+        if (income === mode) {
+            return;
+        }
+        setMode(income);
+        setCategory("Other");
+    };
 
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
@@ -24,16 +48,16 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                 amountRef.current?.focus();
             }
             if (key === "i") {
-                setMode(true);
+                switchMode(true);
             }
             if (key === "e") {
-                setMode(false);
+                switchMode(false);
             }
         };
 
         window.addEventListener("keydown", handleKey);
         return () => window.removeEventListener("keydown", handleKey);
-    }, []);
+    });
 
     const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
@@ -49,7 +73,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
 
             const res = await apiClient.post(
                 mode ? "finance/create_income" : "finance/create_expense",
-                { value, description },
+                { value, description, category },
             );
             onAdd({
                 recordId: res.data.message,
@@ -58,10 +82,12 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                 description,
                 date: new Date().toISOString(),
                 currency: "CZK",
+                category,
             });
 
             setVal("");
             setDesc("");
+            setCategory("Other");
             amountRef.current?.focus();
         } catch {
             setError("Record could not be saved.");
@@ -75,14 +101,14 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                 <div className="flex shrink-0 gap-1 select-none">
                     <button
                         type="button"
-                        onClick={() => setMode(true)}
+                        onClick={() => switchMode(true)}
                         className={`tag cursor-pointer py-1! ${mode ? "bg-(--color-positive)/25 text-(--success-text)" : "text-(--text-muted) hover:bg-(--bg-light)"}`}
                     >
                         Income
                     </button>
                     <button
                         type="button"
-                        onClick={() => setMode(false)}
+                        onClick={() => switchMode(false)}
                         className={`tag cursor-pointer py-1! ${!mode ? "bg-(--color-negative)/25 text-(--warning-text)" : "text-(--text-muted) hover:bg-(--bg-light)"}`}
                     >
                         Expense
@@ -103,6 +129,13 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                         onChange={(e) => setVal(e.target.value)}
                     />
                 </div>
+                <CategoryPicker
+                    options={categories
+                        .filter((c) => c.type === (mode ? "income" : "expense"))
+                        .map((c) => c.category)}
+                    value={category}
+                    onChange={setCategory}
+                />
                 <input
                     name="description"
                     type="text"
