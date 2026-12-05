@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 import CategoryPicker from "@/components/finance/CategoryPicker";
@@ -37,27 +37,27 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
         setCategory("Other");
     };
 
-    useEffect(() => {
-        const handleKey = (e: KeyboardEvent) => {
-            if (skipShortcut(e)) {
-                return;
-            }
-            const key = e.key.toLowerCase();
-            if (key === "a") {
-                e.preventDefault();
-                amountRef.current?.focus();
-            }
-            if (key === "i") {
-                switchMode(true);
-            }
-            if (key === "e") {
-                switchMode(false);
-            }
-        };
+    const handleKey = useEffectEvent((e: KeyboardEvent) => {
+        if (skipShortcut(e)) {
+            return;
+        }
+        const key = e.key.toLowerCase();
+        if (key === "a") {
+            e.preventDefault();
+            amountRef.current?.focus();
+        }
+        if (key === "i") {
+            switchMode(true);
+        }
+        if (key === "e") {
+            switchMode(false);
+        }
+    });
 
+    useEffect(() => {
         window.addEventListener("keydown", handleKey);
         return () => window.removeEventListener("keydown", handleKey);
-    });
+    }, []);
 
     const handleSubmit = async (e: React.SubmitEvent) => {
         e.preventDefault();
@@ -102,14 +102,14 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                     <button
                         type="button"
                         onClick={() => switchMode(true)}
-                        className={`tag cursor-pointer py-1! ${mode ? "bg-(--color-positive)/25 text-(--success-text)" : "text-(--text-muted) hover:bg-(--bg-light)"}`}
+                        className={`tag cursor-pointer py-1! ${mode ? "income-tag" :"text-(--text-muted) hover:bg-(--bg-light)"}`}
                     >
                         Income
                     </button>
                     <button
                         type="button"
                         onClick={() => switchMode(false)}
-                        className={`tag cursor-pointer py-1! ${!mode ? "bg-(--color-negative)/25 text-(--warning-text)" : "text-(--text-muted) hover:bg-(--bg-light)"}`}
+                        className={`tag cursor-pointer py-1! ${!mode ? "expense-tag" :"text-(--text-muted) hover:bg-(--bg-light)"}`}
                     >
                         Expense
                     </button>

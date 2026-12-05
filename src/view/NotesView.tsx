@@ -12,7 +12,7 @@ const NotesView = () => {
             <PageHeader title="Notes" />
             <div className="-mx-4 flex-1 min-h-0 overflow-y-auto no-scrollbar max-tablet:h-[70vh] max-tablet:flex-none">
                 <TextEditor
-                    value={body ?? ""}
+                    value={body}
                     onChange={setBody}
                     placeholder="Start writing..."
                 />

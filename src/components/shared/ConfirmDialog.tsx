@@ -4,10 +4,12 @@ import { skipShortcut } from "@/lib/shortcuts";
 
 const ConfirmDialog = ({
     text,
+    action,
     onConfirm,
     onClose,
 }: {
     text: string;
+    action: string;
     onConfirm: () => void;
     onClose: () => void;
 }) => {
@@ -64,7 +66,7 @@ const ConfirmDialog = ({
                         [ Cancel ]
                     </button>
                     <button className="btn warning-btn" onClick={confirm} disabled={closing}>
-                        [ Delete ]
+                        [ {action} ]
                     </button>
                 </div>
             </div>

@@ -2,7 +2,6 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-    --breakpoint-phone: 375px;
     --breakpoint-phone-sm: 320px;
     --breakpoint-laptop: 1340px;
     --breakpoint-tablet: 930px;
@@ -176,6 +175,12 @@
     .tag {
         @apply inline-flex items-center px-1.5 py-0.5 text-xs lowercase leading-none;
     }
+    .income-tag {
+        @apply bg-(--color-positive)/25 text-(--success-text);
+    }
+    .expense-tag {
+        @apply bg-(--color-negative)/25 text-(--warning-text);
+    }
     .cursor {
         @apply ml-1 inline-block h-[0.85em] w-[0.5em] translate-y-[0.08em] bg-(--input-highlight);
 
@@ -211,15 +216,6 @@
     .no-scrollbar {
         -ms-overflow-style: none;
         scrollbar-width: none;
-    }
-
-    .no-spinner::-webkit-outer-spin-button,
-    .no-spinner::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
-    .no-spinner {
-        appearance: textfield; /* Firefox */
     }
 }
 

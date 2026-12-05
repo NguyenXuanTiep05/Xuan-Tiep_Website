@@ -4,12 +4,6 @@ import { useRouter } from "next/navigation";
 import { apiClient } from "@/api/client";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 
-const slidePanels = () => {
-    document.querySelectorAll(".animate").forEach((element) => {
-        element.classList.add("slide");
-    });
-};
-
 const LoginForm = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
@@ -39,7 +33,9 @@ const LoginForm = () => {
             await apiClient.post("/auth/login", { username, password });
             document.cookie = "callbackUrl=; max-age=0; path=/";
 
-            slidePanels();
+            document.querySelectorAll(".animate").forEach((element) => {
+                element.classList.add("slide");
+            });
             setTimeout(() => {
                 router.push(callbackUrl);
             }, 900);

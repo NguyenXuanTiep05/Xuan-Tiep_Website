@@ -6,7 +6,7 @@ const IncomeExpense = ({ amounts }: { amounts: number[] }) => {
                 <div className="flex items-baseline gap-2 px-2 py-1.5 hover:bg-(--bg-light)">
                     <dt className="w-28 shrink-0 text-(--text-muted) max-phone:w-20">Balance</dt>
                     <dd
-                        className={`num min-w-0 break-all text-2xl font-semibold ${amounts[0] > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
+                        className={`num min-w-0 break-all text-2xl font-semibold ${amounts[0] >= 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
                     >
                         {amounts[0]}
                         <span className="ml-1.5 text-sm font-normal text-(--text-muted)">CZK</span>

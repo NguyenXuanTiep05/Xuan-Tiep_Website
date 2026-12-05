@@ -53,14 +53,14 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                     <button
                         type="button"
                         onClick={() => setMode(true)}
-                        className={`tag cursor-pointer py-1! font-normal ${mode ? "bg-(--color-positive)/25 text-(--success-text)" : "text-(--text-muted) hover:bg-(--bg-light)"}`}
+                        className={`tag cursor-pointer py-1! font-normal ${mode ? "income-tag" :"text-(--text-muted) hover:bg-(--bg-light)"}`}
                     >
                         Income
                     </button>
                     <button
                         type="button"
                         onClick={() => setMode(false)}
-                        className={`tag cursor-pointer py-1! font-normal ${!mode ? "bg-(--color-negative)/25 text-(--warning-text)" : "text-(--text-muted) hover:bg-(--bg-light)"}`}
+                        className={`tag cursor-pointer py-1! font-normal ${!mode ? "expense-tag" :"text-(--text-muted) hover:bg-(--bg-light)"}`}
                     >
                         Expense
                     </button>

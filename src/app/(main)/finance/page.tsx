@@ -9,15 +9,5 @@ export const metadata: Metadata = {
 
 export default async function Page() {
     const savedRange = (await cookies()).get("financeRange")?.value;
-
-    // const token = (await cookies()).get("token")?.value;
-
-    // const res = await fetch("https://xuan-tiep.com/api/auth/verify", {
-    //   headers: { cookie: `token=${token}` },
-    //   cache: "no-store",
-    // });
-
-    // if (res.status === 401) redirect("/login");
-
     return <FinanceView savedRange={savedRange} />;
 }

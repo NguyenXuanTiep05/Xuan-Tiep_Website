@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, useEffect, useState } from "react";
+import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
 import { skipShortcut } from "@/lib/shortcuts";
@@ -49,29 +49,25 @@ const Clock = ({
         document.startViewTransition(update);
     };
 
+    const handleKey = useEffectEvent((e: KeyboardEvent) => {
+        if (skipShortcut(e)) {
+            return;
+        }
+        if (e.key.toLowerCase() === "f") {
+            focusMode(!focus);
+        }
+        if (e.key === "Escape" && focus) {
+            focusMode(false);
+        }
+    });
+
     useEffect(() => {
         if (!showFocus) {
             return;
         }
-        const handleKey = (e: KeyboardEvent) => {
-            if (skipShortcut(e)) {
-                return;
-            }
-            if (e.key.toLowerCase() === "f") {
-                focusMode(!focus);
-            }
-            if (e.key === "Escape" && focus) {
-                focusMode(false);
-            }
-        };
-
         window.addEventListener("keydown", handleKey);
         return () => window.removeEventListener("keydown", handleKey);
-    });
-
-    const toggleTime = () => {
-        setTimeVisible((prev) => !prev);
-    };
+    }, [showFocus]);
 
     useEffect(() => {
         let timeoutId: ReturnType<typeof setTimeout>;
@@ -114,7 +110,7 @@ const Clock = ({
                 height={clockSize}
                 className={svgClassName}
                 role="img"
-                onDoubleClick={toggleTime}
+                onDoubleClick={() => setTimeVisible((prev) => !prev)}
             >
                 {Array.from({ length: 60 }, (_, i) => {
                     const isHour = i % 5 === 0;

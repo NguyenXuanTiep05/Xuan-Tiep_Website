@@ -69,6 +69,7 @@ const FinanceList = ({
             {pending && (
                 <ConfirmDialog
                     text={`Delete "${pending.description}"?`}
+                    action="Delete"
                     onConfirm={() => deleteRecord(pending.recordId, pending.type)}
                     onClose={() => setPending(null)}
                 />
@@ -101,58 +102,61 @@ const FinanceList = ({
                                 </td>
                             </tr>
                         ) : (
-                            history.map((val) => (
-                                <tr
-                                    key={`${val.type}-${val.recordId}`}
-                                    ref={(row) => {
-                                        rows.current.set(`${val.type}-${val.recordId}`, row!);
-                                        return () => {
-                                            rows.current.delete(`${val.type}-${val.recordId}`);
-                                        };
-                                    }}
-                                    className={`group border-b border-(--border) hover:bg-(--bg-light) transition-opacity duration-100 ${added === `${val.type}-${val.recordId}` ? "row-added" : ""} ${deleting === `${val.type}-${val.recordId}` ? "opacity-40" : ""}`}
-                                >
-                                    <td className="border-r border-(--border) px-2 py-2 text-(--text)">
-                                        {val.description}
-                                        <span className="label hidden lowercase max-tablet-sm:block">
-                                            {val.category ?? "-"}
-                                        </span>
-                                    </td>
-                                    <td className="border-r border-(--border) px-2 py-2 max-laptop:hidden">
-                                        <span
-                                            className={`tag ${val.type === "income" ? "bg-(--color-positive)/25 text-(--success-text)" : "bg-(--color-negative)/25 text-(--warning-text)"}`}
-                                        >
-                                            {val.type === "income" ? "Income" : "Expense"}
-                                        </span>
-                                    </td>
-                                    <td className="border-r border-(--border) px-2 py-2 lowercase text-(--text-lighter) max-tablet-sm:hidden">
-                                        {val.category ?? <span className="text-(--text-muted)">-</span>}
-                                    </td>
-                                    <td
-                                        className={`num whitespace-nowrap border-r border-(--border) px-2 py-2 text-right ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
+                            history.map((val) => {
+                                const key = `${val.type}-${val.recordId}`;
+                                return (
+                                    <tr
+                                        key={key}
+                                        ref={(row) => {
+                                            rows.current.set(key, row!);
+                                            return () => {
+                                                rows.current.delete(key);
+                                            };
+                                        }}
+                                        className={`group border-b border-(--border) hover:bg-(--bg-light) transition-opacity duration-100 ${added === key ? "row-added" : ""} ${deleting === key ? "opacity-40" : ""}`}
                                     >
-                                        {val.value} {val.currency}
-                                    </td>
-                                    <td className="num whitespace-nowrap px-2 py-2 text-(--text-muted) max-laptop:hidden">
-                                        {new Date(val.date).toLocaleString("en-GB", {
-                                            day: "numeric",
-                                            month: "short",
-                                            year: "numeric",
-                                            hour: "2-digit",
-                                            minute: "2-digit",
-                                        })}
-                                    </td>
-                                    <td className="px-1 text-right">
-                                        <button
-                                            onClick={() => setPending(val)}
-                                            disabled={deleting === `${val.type}-${val.recordId}`}
-                                            className="btn btn-sm px-1.5! text-xs text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
+                                        <td className="border-r border-(--border) px-2 py-2 text-(--text)">
+                                            {val.description}
+                                            <span className="label hidden lowercase max-tablet-sm:block">
+                                                {val.category ?? "-"}
+                                            </span>
+                                        </td>
+                                        <td className="border-r border-(--border) px-2 py-2 max-laptop:hidden">
+                                            <span
+                                                className={`tag ${val.type === "income" ? "income-tag" : "expense-tag"}`}
+                                            >
+                                                {val.type === "income" ? "Income" : "Expense"}
+                                            </span>
+                                        </td>
+                                        <td className="border-r border-(--border) px-2 py-2 lowercase text-(--text-lighter) max-tablet-sm:hidden">
+                                            {val.category ?? <span className="text-(--text-muted)">-</span>}
+                                        </td>
+                                        <td
+                                            className={`num whitespace-nowrap border-r border-(--border) px-2 py-2 text-right ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
                                         >
-                                            Delete
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))
+                                            {val.value} {val.currency}
+                                        </td>
+                                        <td className="num whitespace-nowrap px-2 py-2 text-(--text-muted) max-laptop:hidden">
+                                            {new Date(val.date).toLocaleString("en-GB", {
+                                                day: "numeric",
+                                                month: "short",
+                                                year: "numeric",
+                                                hour: "2-digit",
+                                                minute: "2-digit",
+                                            })}
+                                        </td>
+                                        <td className="px-1 text-right">
+                                            <button
+                                                onClick={() => setPending(val)}
+                                                disabled={deleting === key}
+                                                className="btn btn-sm px-1.5! text-xs text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                );
+                            })
                         )}
                     </tbody>
                 </table>

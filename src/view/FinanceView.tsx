@@ -130,13 +130,8 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
                     <FinanceList
                         history={
                             data
-                                ? [
-                                      ...(data.income ?? []),
-                                      ...(data.expenses ?? []),
-                                  ].sort(
-                                      (a, b) =>
-                                          new Date(b.date).getTime() -
-                                          new Date(a.date).getTime(),
+                                ? [...data.income, ...data.expenses].sort(
+                                      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
                                   )
                                 : null
                         }

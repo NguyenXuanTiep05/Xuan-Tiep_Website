@@ -34,10 +34,9 @@ const FinanceOverview = () => {
     const income = data.totalIncome;
     const expenses = data.totalExpenses;
     const currency = data.currency;
-    const spendBigger = Math.abs(expenses) > income;
-    const percent =
-        (Math.abs(spendBigger ? income : expenses) * 100) /
-        Math.abs(spendBigger ? expenses : income);
+    const larger = Math.max(income, Math.abs(expenses));
+    const incomeWidth = larger === 0 ? 0 : (income * 100) / larger;
+    const expensesWidth = larger === 0 ? 0 : (Math.abs(expenses) * 100) / larger;
 
     return (
         <section className="w-96 min-w-0 shrink max-tablet-sm:w-full">
@@ -56,7 +55,7 @@ const FinanceOverview = () => {
                     <div className="h-1.5 w-full overflow-hidden bg-(--bg-light)">
                         <div
                             className="fill h-full bg-(--color-positive)"
-                            style={{ width: `${!spendBigger ? 100 : percent}%` }}
+                            style={{ width: `${incomeWidth}%` }}
                         ></div>
                     </div>
                 </div>
@@ -70,7 +69,7 @@ const FinanceOverview = () => {
                     <div className="h-1.5 w-full overflow-hidden bg-(--bg-light)">
                         <div
                             className="fill h-full bg-(--color-negative)"
-                            style={{ width: `${spendBigger ? 100 : percent}%` }}
+                            style={{ width: `${expensesWidth}%` }}
                         ></div>
                     </div>
                 </div>
