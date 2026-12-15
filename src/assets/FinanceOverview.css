@@ -4,6 +4,10 @@
         calc(var(--duration) + 0.2s) both;
 }
 
+.intro .fill {
+    animation-delay: 2s;
+}
+
 @keyframes fillTrans {
     from {
         transform: scaleX(0);

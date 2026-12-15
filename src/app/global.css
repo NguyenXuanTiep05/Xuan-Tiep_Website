@@ -16,40 +16,44 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
+    --font-sans: var(--font-garamond), Georgia, serif;
+    --font-display: var(--font-bodoni), Didot, serif;
     --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 :root {
-    --bg-dark: hsl(0, 0%, 0%);
-    --bg: hsl(0, 0%, 4%);
-    --bg-light: hsl(0, 0%, 9%);
-    --bg-hover: hsl(0, 0%, 18%);
+    --bg-dark: #0c120f;
+    --bg: #121b16;
+    --bg-light: #18241e;
+    --bg-hover: #22302a;
 
-    --highlight: hsl(0, 0%, 26%);
-    --border: hsl(0, 0%, 13%);
+    --highlight: #4a4232;
+    --border: #3a3222;
+    --ornament: #8a6d3b;
 
-    --text: hsl(0, 0%, 90%);
-    --text-lighter: hsl(0, 0%, 80%);
-    --text-muted: hsl(0, 0%, 60%);
+    --text: #ece3cf;
+    --text-lighter: #d8cfba;
+    --text-muted: #a89f8a;
 
-    --warning-text: hsl(0, 84%, 60%);
-    --success-text: hsl(142, 60%, 48%);
+    --warning-text: #d07a6f;
+    --success-text: #9cbf7e;
 
-    --input-highlight: hsl(226, 100%, 65%);
+    --input-highlight: #c9a45c;
+    --glint: #f3dc9f;
 
-    --gradient: hsl(257, 25%, 16%);
+    --velvet: #5a2024;
+    --velvet-dark: #2e0f12;
 
-    --color-negative: hsl(0, 100%, 40%);
-    --color-positive: hsl(142, 60%, 38%);
+    --color-negative: #7a2e30;
+    --color-positive: #5f7f4a;
 
-    --chart-1: hsl(226, 100%, 65%);
-    --chart-2: hsl(38, 95%, 55%);
-    --chart-3: hsl(170, 70%, 42%);
-    --chart-4: hsl(330, 75%, 62%);
-    --chart-5: hsl(265, 70%, 68%);
-    --chart-6: hsl(0, 0%, 55%);
-    --chart-7: hsl(55, 75%, 60%);
+    --chart-1: #c9a45c;
+    --chart-2: #8fb573;
+    --chart-3: #c46b6b;
+    --chart-4: #6f93bd;
+    --chart-5: #4f9a8f;
+    --chart-6: #a68bc0;
+    --chart-7: #8f8878;
 
     --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --duration: 0.35s;
@@ -63,7 +67,10 @@
     body {
         width: 100dvw;
         height: 100dvh;
-        @apply bg-(--bg-dark) text-sm overflow-hidden;
+        @apply bg-(--bg-dark) text-base overflow-hidden;
+    }
+    ::selection {
+        @apply bg-(--input-highlight)/30;
     }
     #root {
         @apply flex w-full h-full text-(--text);
@@ -86,6 +93,19 @@
         animation:
             var(--animate-slide-in),
             row-glow var(--duration-slow) var(--ease-emphasized);
+    }
+
+    .intro .slide-in > * {
+        animation-delay: 1.5s;
+    }
+    .intro .slide-in > :nth-child(2) {
+        animation-delay: 1.6s;
+    }
+    .intro .slide-in > :nth-child(3) {
+        animation-delay: 1.7s;
+    }
+    .intro .slide-in > :nth-child(n + 4) {
+        animation-delay: 1.8s;
     }
 }
 
@@ -119,62 +139,180 @@
     }
 }
 
-@keyframes typewriter {
-    from {
-        width: 0;
-    }
-    to {
-        width: calc(var(--chars) * (1ch + var(--tracking-tight)));
-    }
-}
-
 @keyframes draw {
     from {
         stroke-dasharray: 0 100;
     }
 }
 
-@keyframes blink {
-    50% {
+@keyframes row-glow {
+    from {
+        background: color-mix(in srgb, var(--input-highlight) 25%, transparent);
+    }
+}
+
+@keyframes trace {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes grow {
+    from {
+        scale: 0 1;
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: 0.6;
+    }
+}
+
+@keyframes emblem-loop {
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 1;
+    }
+    40% {
+        stroke-dashoffset: 0;
+    }
+    75% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    92%,
+    100% {
+        stroke-dashoffset: 0;
         opacity: 0;
     }
 }
 
-@keyframes row-glow {
-    from {
-        background: var(--bg-hover);
+@keyframes emblem-bud {
+    0%,
+    35% {
+        opacity: 0;
+        scale: 0.5;
+    }
+    50%,
+    75% {
+        opacity: 1;
+        scale: 1;
+    }
+    92%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes emblem-bloom {
+    0% {
+        opacity: 0;
+        scale: 0.3;
+    }
+    30% {
+        opacity: 1;
+        scale: 1.12;
+    }
+    45% {
+        scale: 1;
+    }
+    75% {
+        opacity: 1;
+        translate: 0 -4px;
+    }
+    100% {
+        opacity: 0;
+        translate: 0 -12px;
     }
 }
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1 lowercase text-(--text-lighter) cursor-pointer select-none transition-colors duration-100 hover:bg-(--bg-light) hover:text-(--text) disabled:opacity-40 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-1.5 px-3 py-1 tracking-wide text-(--text-lighter) cursor-pointer select-none transition-colors duration-100 hover:bg-(--bg-light) hover:text-(--text) disabled:opacity-40 disabled:cursor-not-allowed;
+
+        font-variant-caps: small-caps;
     }
     .btn-sm {
         @apply p-1!;
     }
     .primary-btn {
-        @apply bg-(--input-highlight) font-medium text-white hover:bg-(--input-highlight)/85 hover:text-white;
+        @apply bg-(--input-highlight) font-semibold text-(--bg-dark) hover:text-(--bg-dark);
+
+        background-image: linear-gradient(110deg, transparent 40%, var(--glint) 50%, transparent 60%);
+        background-size: 250% 100%;
+        background-position: 100% 0;
+        transition: background-position 0.8s var(--ease-emphasized);
+
+        &:hover:not(:disabled) {
+            background-position: 0% 0;
+        }
     }
     .warning-btn {
         @apply text-(--warning-text) hover:bg-(--warning-text)/10 hover:text-(--warning-text);
     }
 
     .label {
-        @apply text-xs text-(--text-muted);
+        @apply text-sm italic text-(--text-muted);
     }
     .num {
-        @apply tabular-nums;
+        @apply font-mono text-[0.875em] tabular-nums;
     }
 
     .heading {
-        @apply mb-3 flex shrink-0 items-center gap-2 text-base font-semibold lowercase text-(--text) before:font-normal before:text-(--text-muted) before:content-['#'];
+        @apply mb-4 flex shrink-0 items-center gap-2.5 border-b border-(--border) pb-2 font-display text-xl font-medium text-(--text) before:size-1.5 before:shrink-0 before:rotate-45 before:bg-(--input-highlight) before:content-[''];
     }
-    .callout {
-        @apply border border-(--border);
+    .flourish-line {
+        stroke-dasharray: 1;
+        animation: trace var(--duration-slow) var(--ease-emphasized) 0.2s backwards;
+    }
+    .rule-grow {
+        animation: grow var(--duration-slow) var(--ease-emphasized) 0.2s backwards;
+    }
+    .intro .flourish-line,
+    .intro .rule-grow {
+        animation-delay: 1.65s;
+    }
+    .emblem-loading .emblem-stroke {
+        stroke-dasharray: 1;
+        animation: emblem-loop 2.6s ease-in-out infinite;
+    }
+    .emblem-loading .emblem-stem {
+        animation-delay: 0.25s;
+    }
+    .emblem-loading .emblem-petal,
+    .emblem-loading .emblem-leaf {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: emblem-bud 2.6s ease-in-out infinite;
+    }
+    .emblem-empty .emblem-stroke {
+        stroke-dasharray: 1;
+        animation: trace 1.4s ease-out backwards;
+    }
+    .emblem-empty .emblem-stem {
+        animation-delay: 0.4s;
+    }
+    .emblem-empty .emblem-petal,
+    .emblem-empty .emblem-leaf {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: pop 0.7s var(--ease-emphasized) 0.9s backwards;
+    }
+    .emblem-empty .emblem-leaf {
+        animation-delay: 1.05s;
+    }
+    .emblem-bloom {
+        animation: emblem-bloom 1.4s var(--ease-emphasized) forwards;
+    }
+    .plaque {
+        @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-(--ornament) bg-(--bg-dark) px-4.5 py-0.5 font-display text-lg font-medium whitespace-nowrap text-(--text);
     }
     .tag {
-        @apply inline-flex items-center px-1.5 py-0.5 text-xs lowercase leading-none;
+        @apply inline-flex items-center px-2 py-0.5 font-sans text-sm leading-none tracking-wide;
+
+        font-variant-caps: small-caps;
     }
     .income-tag {
         @apply bg-(--color-positive)/25 text-(--success-text);
@@ -182,19 +320,8 @@
     .expense-tag {
         @apply bg-(--color-negative)/25 text-(--warning-text);
     }
-    .cursor {
-        @apply ml-1 inline-block h-[0.85em] w-[0.5em] translate-y-[0.08em] bg-(--input-highlight);
-
-        animation: blink 1.1s steps(1) infinite;
-    }
-    .typewriter {
-        @apply inline-block overflow-hidden whitespace-nowrap align-top;
-
-        animation: typewriter calc(var(--chars) * 70ms) steps(var(--chars)) 0.15s backwards;
-    }
-
     .input-primary {
-        @apply border border-(--border) bg-(--bg) px-2.5 py-1.5 text-(--text) caret-(--input-highlight)
+        @apply border border-(--border) bg-(--bg-dark) px-2.5 py-1.5 text-(--text) caret-(--input-highlight)
             placeholder-(--text-muted) outline-none transition-colors duration-100 focus:border-(--input-highlight);
 
         appearance: textfield;
@@ -207,7 +334,7 @@
     }
 
     .content-wrapper {
-        @apply flex flex-1 min-h-0 min-w-0 flex-col overflow-y-auto px-8 pt-8 pb-6 max-tablet:px-4 max-tablet:pt-6;
+        @apply mx-auto flex w-full max-w-[1440px] flex-1 min-h-0 min-w-0 flex-col overflow-y-auto px-10 pt-6 pb-7 max-tablet:px-4;
     }
 }
 @layer utilities {
@@ -220,6 +347,10 @@
     }
 }
 
+.intro .animate-draw {
+    animation-delay: 1.9s;
+}
+
 @media (prefers-reduced-motion: reduce) {
     :root {
         --duration: 0s;
@@ -228,6 +359,7 @@
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }

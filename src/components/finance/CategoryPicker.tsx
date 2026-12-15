@@ -81,15 +81,15 @@ const CategoryPicker = ({
             <button
                 type="button"
                 onClick={toggle}
-                className={`input-primary flex w-44 cursor-pointer items-center gap-2 whitespace-nowrap lowercase max-tablet:w-full ${open ? "border-(--input-highlight)" : ""}`}
+                className={`input-primary flex w-44 cursor-pointer items-center gap-2 whitespace-nowrap max-tablet:w-full ${open ? "border-(--input-highlight)" : ""}`}
             >
-                <span className="text-(--text-muted)">--cat</span>
-                <span className="truncate">{value}</span>
+                <span className="italic text-(--text-muted)">Category</span>
+                <span className="truncate capitalize">{value}</span>
             </button>
             {open && (
                 <div className="animate-slide-in absolute left-0 top-full z-20 mt-1 w-64 border border-(--border) bg-(--bg) select-none">
-                    <div className="flex justify-between border-b border-(--border) px-3 py-1.5 text-xs text-(--text-muted)">
-                        <span>category</span>
+                    <div className="flex justify-between border-b border-(--border) px-3 py-1.5 text-sm italic text-(--text-muted)">
+                        <span>Category</span>
                         <span className="num">
                             {active + 1}/{options.length}
                         </span>
@@ -102,12 +102,12 @@ const CategoryPicker = ({
                                 aria-selected={index === active}
                                 onMouseEnter={() => setActive(index)}
                                 onClick={() => pick(option)}
-                                className={`flex cursor-pointer items-center gap-2 px-3 py-1 lowercase ${index === active ? "bg-(--bg-hover) text-(--text)" : "text-(--text-lighter)"}`}
+                                className={`flex cursor-pointer items-center gap-2 px-3 py-1 ${index === active ? "bg-(--bg-hover) text-(--text)" : "text-(--text-lighter)"}`}
                             >
-                                <span className="w-2 text-(--input-highlight)">{index === active ? ">" : ""}</span>
+                                <span className={`size-1.5 shrink-0 rotate-45 ${index === active ? "bg-(--input-highlight)" : ""}`}></span>
                                 <span className="num w-3 text-(--text-muted)">{index < 9 ? index + 1 : ""}</span>
-                                <span className="flex-1 truncate">{option}</span>
-                                {option === value && <span className="text-(--success-text)">*</span>}
+                                <span className="flex-1 truncate capitalize">{option}</span>
+                                {option === value && <span className="label">current</span>}
                             </li>
                         ))}
                     </ul>

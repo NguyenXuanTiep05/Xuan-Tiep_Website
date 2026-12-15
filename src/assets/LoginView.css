@@ -3,32 +3,36 @@
   position: relative;
 
   will-change: transform;
-  background: radial-gradient(
-    100% 100% at var(--glow-x) var(--glow-y),
-    var(--gradient) 0%,
-    var(--bg-dark) 100%
-  );
+  background:
+    linear-gradient(to bottom, transparent 60%, rgb(0 0 0 / 0.5)),
+    repeating-linear-gradient(90deg, var(--velvet-dark) 0, var(--velvet) 28px, var(--velvet-dark) 56px);
 }
-.panel-left  { --glow-x: 0%; --glow-y: 0%;}  
-.panel-right { --glow-x: 100%; --glow-y: 100%;}  
+.panel-left  { border-right: 4px double var(--input-highlight); }
+.panel-right { border-left: 4px double var(--input-highlight); }
+
+.panel-left {
+  animation: closeLeft 0.8s var(--ease-emphasized) backwards;
+}
+.panel-right {
+  animation: closeRight 0.8s var(--ease-emphasized) backwards;
+}
 
 .panel-left.slide {
-  border-right: var(--border) 2px solid;
-  transition: border-right var(--duration) var(--ease-emphasized);
   animation: slideLeft var(--duration-slow) var(--ease-emphasized) 0.25s both;
 }
 .panel-right.slide {
-  border-left: var(--border) 2px solid;
-  transition: border-left var(--duration) var(--ease-emphasized);
   animation: slideRight var(--duration-slow) var(--ease-emphasized) 0.25s both;
 }
 #login-form {
   opacity: 0;
   animation: slideDown var(--duration) var(--ease-emphasized) both;
 }
-#login-form.slide {
-  opacity: 100;
-  animation: slideUp var(--duration) var(--ease-emphasized) both;
+#login-form.handoff {
+  opacity: 1;
+  animation: cardOut 0.4s ease-in 0.1s forwards;
+}
+#login-form.handoff :is(h1, p, label, button) {
+  animation: fade-out 0.3s ease-in forwards;
 }
 
 @keyframes slideRight {
@@ -39,9 +43,14 @@
   from { transform: translateX(0); }
   to   { transform: translateX(-150%);}
 }
-@keyframes slideUp {
-  from { transform: translateY(0);}
-  to   { transform: translateY(-20%); opacity: 0;}
+@keyframes closeLeft {
+  from { transform: translateX(-150%); }
+}
+@keyframes closeRight {
+  from { transform: translateX(150%); }
+}
+@keyframes cardOut {
+  to { background-color: transparent; border-color: transparent; box-shadow: none; }
 }
 @keyframes slideDown {
   from { transform: translateY(-20%);}

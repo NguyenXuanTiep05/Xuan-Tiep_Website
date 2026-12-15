@@ -3,8 +3,7 @@ const ErrorMessage = ({ text, className = "" }: { text: string; className?: stri
         return null;
     }
     return (
-        <p role="alert" className={`animate-slide-in text-(--warning-text) ${className}`}>
-            <span className="text-(--text-muted)">error: </span>
+        <p role="alert" className={`animate-slide-in italic text-(--warning-text) ${className}`}>
             {text}
         </p>
     );

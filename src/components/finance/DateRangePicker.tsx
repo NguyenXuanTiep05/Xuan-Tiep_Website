@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-const weekDays = ["mo", "tu", "we", "th", "fr", "sa", "su"];
+const weekDays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
 const formatDate = (date: Date) => {
     return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -90,28 +90,28 @@ const DateRangePicker = ({
     }
 
     return (
-        <div ref={boxRef} className="relative mb-6 shrink-0">
+        <div ref={boxRef} className="relative shrink-0">
             <button
                 type="button"
                 onClick={toggle}
                 className={`num input-primary flex cursor-pointer items-center gap-2 whitespace-nowrap ${open ? "border-(--input-highlight)" : ""}`}
             >
-                <span className="text-(--text-muted)">--from</span>
+                <span className="font-sans text-base italic text-(--text-muted)">from</span>
                 {formatDate(from)}
-                <span className="text-(--text-muted)">--to</span>
+                <span className="font-sans text-base italic text-(--text-muted)">to</span>
                 {formatDate(to)}
             </button>
             {open && (
-                <div className="animate-slide-in absolute right-0 top-full z-20 mt-1 w-80 border border-(--border) bg-(--bg) select-none max-phone:left-0 max-phone:right-auto">
+                <div className="animate-slide-in absolute left-1/2 top-full z-20 mt-1 w-80 -translate-x-1/2 border border-(--border) bg-(--bg) text-left select-none">
                     <div className="flex items-center justify-between border-b border-(--border) px-1 py-1">
                         <button
                             type="button"
                             className="btn btn-sm px-2!"
                             onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
                         >
-                            &lt;
+                            ‹
                         </button>
-                        <span className="lowercase text-(--text-lighter)">
+                        <span className="font-display text-(--text-lighter)">
                             {view.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
                         </span>
                         <button
@@ -119,7 +119,7 @@ const DateRangePicker = ({
                             className="btn btn-sm px-2!"
                             onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
                         >
-                            &gt;
+                            ›
                         </button>
                     </div>
                     <div className="grid grid-cols-7 p-2">
@@ -141,7 +141,7 @@ const DateRangePicker = ({
                                 className = "bg-(--input-highlight)/20 text-(--text) hover:bg-(--input-highlight)/35";
                             }
                             if (time === draftFrom.getTime() || time === draftTo?.getTime()) {
-                                className = "bg-(--input-highlight) font-semibold text-white";
+                                className = "bg-(--input-highlight) font-semibold text-(--bg-dark)";
                             }
                             return (
                                 <button
@@ -157,10 +157,10 @@ const DateRangePicker = ({
                     </div>
                     <div className="flex justify-end gap-1 whitespace-nowrap border-t border-(--border) px-2 py-1.5">
                         <button type="button" className="btn mr-auto" onClick={clear}>
-                            [ Clear ]
+                            Clear
                         </button>
                         <button type="button" className="btn" onClick={() => setOpen(false)}>
-                            [ Cancel ]
+                            Cancel
                         </button>
                         <button
                             type="button"
@@ -168,7 +168,7 @@ const DateRangePicker = ({
                             disabled={!draftTo}
                             onClick={apply}
                         >
-                            [ Apply ]
+                            Apply
                         </button>
                     </div>
                 </div>

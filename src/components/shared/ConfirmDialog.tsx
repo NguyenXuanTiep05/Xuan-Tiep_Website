@@ -50,23 +50,19 @@ const ConfirmDialog = ({
                     onClose();
                 }
             }}
-            className={`m-auto w-96 border border-(--border) bg-(--bg) text-(--text) backdrop:bg-black/60 max-phone:w-[90vw] ${closing ? "animate-slide-out backdrop:animate-fade-out" : "animate-slide-in backdrop:animate-fade-in"}`}
+            className={`m-auto w-96 border-4 border-double border-(--ornament) bg-(--bg) text-(--text) backdrop:bg-black/70 max-phone:w-[90vw] ${closing ? "animate-slide-out backdrop:animate-fade-out" : "animate-slide-in backdrop:animate-fade-in"}`}
         >
-            <div className="border-b border-(--border) px-3 py-1.5 text-xs text-(--text-muted)">
-                confirm
-            </div>
-            <div className="p-4">
-                <p className="mb-5 text-(--text-lighter)">
-                    <span className="mr-2 text-(--success-text)">$</span>
-                    {text} <span className="text-(--text-muted)">[y/N]</span>
-                    <span className="cursor"></span>
+            <div className="p-6 text-center">
+                <h2 className="mb-2 font-display text-2xl">Confirm</h2>
+                <p className="mb-6 text-lg text-(--text-lighter)">
+                    {text} <span className="label">(y / n)</span>
                 </p>
-                <div className="flex justify-end gap-2">
+                <div className="flex justify-center gap-2">
                     <button className="btn" onClick={() => setClosing(true)}>
-                        [ Cancel ]
+                        Cancel
                     </button>
                     <button className="btn warning-btn" onClick={confirm} disabled={closing}>
-                        [ {action} ]
+                        {action}
                     </button>
                 </div>
             </div>

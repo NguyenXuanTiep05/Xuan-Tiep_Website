@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
+import Emblem from "@/components/shared/Emblem";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 import CategoryPicker from "@/components/finance/CategoryPicker";
 import { skipShortcut } from "@/lib/shortcuts";
@@ -15,6 +16,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
     const [category, setCategory] = useState("Other");
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
+    const [bloom, setBloom] = useState(0);
     const amountRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
@@ -85,6 +87,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                 category,
             });
 
+            setBloom((prev) => prev + 1);
             setVal("");
             setDesc("");
             setCategory("Other");
@@ -141,17 +144,25 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                     type="text"
                     className="min-w-48 flex-1 input-primary max-tablet:col-span-2 max-tablet:min-w-0"
                     autoComplete="off"
-                    placeholder="description"
+                    placeholder="Description"
                     value={desc}
                     onChange={(e) => setDesc(e.target.value)}
                 />
-                <button
-                    className="primary-btn btn py-1.5 max-phone:col-span-2"
-                    type="submit"
-                    disabled={Number(val) === 0 || submitting}
-                >
-                    Save
-                </button>
+                <div className="relative max-phone:col-span-2">
+                    <button
+                        className="primary-btn btn w-full py-1.5"
+                        type="submit"
+                        disabled={Number(val) === 0 || submitting}
+                    >
+                        Save
+                    </button>
+                    {bloom > 0 && (
+                        <Emblem
+                            key={bloom}
+                            className="emblem-bloom pointer-events-none absolute -top-8 left-1/2 -ml-3.5 size-7"
+                        />
+                    )}
+                </div>
             </div>
             <ErrorMessage text={error} className="mt-2" />
         </form>

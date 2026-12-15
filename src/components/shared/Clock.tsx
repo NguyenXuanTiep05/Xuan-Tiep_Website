@@ -5,6 +5,21 @@ import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
 import { skipShortcut } from "@/lib/shortcuts";
 
+const numerals = [
+    "XII",
+    "I",
+    "II",
+    "III",
+    "IIII",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX",
+    "X",
+    "XI",
+];
+
 const forward = (prev: number, next: number) => {
     const delta = (((next - prev) % 360) + 360) % 360;
     return prev + delta;
@@ -96,12 +111,12 @@ const Clock = ({
         transform: `rotate(${deg}deg)`,
         transformOrigin: "50px 50px",
         transformBox: "view-box",
-        transition: "transform 50ms cubic-bezier(.07,.2,.26,.92)",
+        transition: "transform 110ms cubic-bezier(.25,2.6,.5,1)",
     });
 
     return (
         <div
-            className={`relative flex flex-col justify-center items-center ${containerClassName} ${focus ? "focused" : ""}`}
+            className={`relative flex flex-col justify-center items-center select-none ${containerClassName} ${focus ? "focused" : ""}`}
             style={{ viewTransitionName: "clock" }}
         >
             <svg
@@ -112,57 +127,147 @@ const Clock = ({
                 role="img"
                 onDoubleClick={() => setTimeVisible((prev) => !prev)}
             >
+                <circle
+                    cx={50}
+                    cy={50}
+                    r={49}
+                    fill="var(--bg)"
+                    stroke="var(--input-highlight)"
+                    strokeWidth={0.8}
+                />
+                <circle
+                    cx={50}
+                    cy={50}
+                    r={47}
+                    fill="none"
+                    stroke="var(--ornament)"
+                    strokeWidth={0.4}
+                />
                 {Array.from({ length: 60 }, (_, i) => {
                     const isHour = i % 5 === 0;
                     return (
                         <line
                             key={i}
                             x1={50}
-                            y1={2}
+                            y1={5}
                             x2={50}
-                            y2={isHour ? 9 : 5}
-                            stroke={isHour ? "var(--text)" : "var(--text-muted)"}
-                            strokeWidth={isHour ? 1.5 : 0.5}
+                            y2={isHour ? 9 : 7}
+                            stroke={
+                                isHour
+                                    ? "var(--input-highlight)"
+                                    : "var(--text-muted)"
+                            }
+                            strokeWidth={isHour ? 1 : 0.4}
                             transform={`rotate(${i * 6} 50 50)`}
                         />
                     );
                 })}
+                <g
+                    className="font-display"
+                    fill="var(--text)"
+                    fontSize={7.5}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                >
+                    {numerals.map((numeral, i) => (
+                        <text
+                            key={numeral}
+                            x={
+                                Math.round(
+                                    (50 + 33 * Math.sin((i * Math.PI) / 6)) *
+                                        100,
+                                ) / 100
+                            }
+                            y={
+                                Math.round(
+                                    (50 - 33 * Math.cos((i * Math.PI) / 6)) *
+                                        100,
+                                ) / 100
+                            }
+                        >
+                            {numeral}
+                        </text>
+                    ))}
+                </g>
                 {isLoaded && (
                     <g>
-                        <line
-                            x1={50}
-                            y1={26}
-                            x2={50}
-                            y2={56}
+                        <g
                             stroke="var(--text)"
-                            strokeWidth={3.5}
+                            fill="none"
                             style={handStyle(angles.hour)}
-                        ></line>
-                        <line
-                            x1={50}
-                            y1={11}
-                            x2={50}
-                            y2={56}
+                        >
+                            <line
+                                x1={50}
+                                y1={34}
+                                x2={50}
+                                y2={56}
+                                strokeWidth={2}
+                            />
+                            <circle
+                                cx={50}
+                                cy={31.2}
+                                r={2.8}
+                                strokeWidth={1.2}
+                            />
+                            <line
+                                x1={50}
+                                y1={28.4}
+                                x2={50}
+                                y2={24}
+                                strokeWidth={1.4}
+                            />
+                        </g>
+                        <g
                             stroke="var(--text-lighter)"
-                            strokeWidth={2}
+                            fill="none"
                             style={handStyle(angles.minute)}
-                        ></line>
-                        <line
-                            x1={50}
-                            y1={4}
-                            x2={50}
-                            y2={62}
-                            stroke="var(--warning-text)"
-                            strokeWidth={0.6}
-                            style={handStyle(angles.second)}
-                        ></line>
+                        >
+                            <line
+                                x1={50}
+                                y1={19}
+                                x2={50}
+                                y2={56}
+                                strokeWidth={1.2}
+                            />
+                            <circle
+                                cx={50}
+                                cy={16.5}
+                                r={2.2}
+                                strokeWidth={0.9}
+                            />
+                            <line
+                                x1={50}
+                                y1={14.3}
+                                x2={50}
+                                y2={8}
+                                strokeWidth={0.9}
+                            />
+                        </g>
+                        <g style={handStyle(angles.second)}>
+                            <line
+                                x1={50}
+                                y1={6}
+                                x2={50}
+                                y2={62}
+                                stroke="var(--warning-text)"
+                                strokeWidth={0.5}
+                            />
+                            <circle
+                                cx={50}
+                                cy={60}
+                                r={1.6}
+                                fill="var(--warning-text)"
+                            />
+                        </g>
                     </g>
                 )}
-                <rect x={48} y={48} width={4} height={4} fill="var(--warning-text)"></rect>
+                <circle cx={50} cy={50} r={1.8} fill="var(--input-highlight)" />
             </svg>
             {timeVisible && (
-                <div className={`text-center w-full mt-4 select-none ${dTimeClassName}`}>
-                    {time.toLocaleTimeString()}
+                <div
+                    className={`text-center w-full min-h-[1lh] mt-4 select-none ${dTimeClassName}`}
+                >
+                    {isLoaded && time.toLocaleTimeString()}
                 </div>
             )}
             {showFocus && (

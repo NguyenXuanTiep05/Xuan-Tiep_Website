@@ -10,7 +10,7 @@ const NotesView = () => {
     return (
         <div className="slide-in content-wrapper">
             <PageHeader title="Notes" />
-            <div className="-mx-4 flex-1 min-h-0 overflow-y-auto no-scrollbar max-tablet:h-[70vh] max-tablet:flex-none">
+            <div className="mx-auto w-full max-w-3xl flex-1 min-h-0 overflow-y-auto no-scrollbar max-tablet:h-[70vh] max-tablet:flex-none">
                 <TextEditor
                     value={body}
                     onChange={setBody}

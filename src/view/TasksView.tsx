@@ -5,10 +5,10 @@ const TasksView = () => {
     return (
         <div className="slide-in content-wrapper">
             <PageHeader title="Tasks" />
-            <div className="callout flex aspect-square w-72 max-w-full shrink-0">
+            <div className="m-auto flex aspect-square w-96 max-w-full shrink-0">
                 <Clock
                     dTimeClassName="num text-lg text-(--text-lighter)"
-                    containerClassName="flex-1 min-h-0 w-full py-6"
+                    containerClassName="flex-1 min-h-0 w-full"
                 />
             </div>
         </div>

@@ -47,7 +47,7 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
     const active = slices.find((slice) => slice.category === hovered);
 
     return (
-        <section className="flex flex-1 min-h-0 flex-col max-laptop:order-1 max-laptop:flex-none">
+        <section className="flex flex-1 min-h-0 flex-col max-laptop:flex-none">
             <h2 className="heading">
                 Breakdown
                 <span className="ml-auto flex gap-1 select-none">
@@ -67,12 +67,12 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                     </button>
                 </span>
             </h2>
-            <div className="callout flex flex-1 min-h-0 flex-col gap-4 p-4">
+            <div className="flex min-h-0 items-center gap-6 max-phone:flex-col">
                 {total === 0 ? (
-                    <p className="label m-auto">There is no data to show.</p>
+                    <p className="label m-auto py-8">There is no data to show.</p>
                 ) : (
                     <>
-                        <div className="relative mx-auto aspect-square w-full max-w-64 shrink-0">
+                        <div className="relative aspect-square w-40 shrink-0">
                             <svg viewBox="0 0 100 100" className="size-full -rotate-90">
                                 <mask id="breakdown-mask">
                                     <circle
@@ -109,12 +109,12 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                                 </g>
                             </svg>
                             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                                <span className="label lowercase">{active ? active.category : mode ? "income" : "expenses"}</span>
-                                <span className="num text-xl font-semibold">{formatMoney(active ? active.amount : total)}</span>
+                                <span className="label capitalize">{active ? active.category : mode ? "Income" : "Expenses"}</span>
+                                <span className="num text-base font-semibold">{formatMoney(active ? active.amount : total)}</span>
                                 <span className="label num">{active ? `${Math.round(active.percent)}%` : "CZK"}</span>
                             </div>
                         </div>
-                        <ul className="no-scrollbar mx-auto flex min-h-0 w-full max-w-md flex-col overflow-y-auto">
+                        <ul className="no-scrollbar flex max-h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto max-phone:w-full">
                             {slices.map((slice, index) => (
                                 <li
                                     key={slice.category}
@@ -123,12 +123,12 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                                     className={`flex items-center gap-2 px-2 py-1 ${slice.category === hovered ? "bg-(--bg-light)" : ""}`}
                                 >
                                     <span
-                                        className="size-2.5 shrink-0"
+                                        className="size-2 shrink-0 rotate-45"
                                         style={{ background: `var(${colors[index % colors.length]})` }}
                                     />
-                                    <span className="flex-1 truncate lowercase text-(--text-lighter)">{slice.category}</span>
+                                    <span className="flex-1 truncate capitalize text-(--text-lighter)">{slice.category}</span>
                                     <span className="num w-10 text-right text-(--text-muted)">{Math.round(slice.percent)}%</span>
-                                    <span className="num w-32 whitespace-nowrap text-right">{formatMoney(slice.amount)} CZK</span>
+                                    <span className="num w-22 whitespace-nowrap text-right">{formatMoney(slice.amount)}</span>
                                 </li>
                             ))}
                         </ul>

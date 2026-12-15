@@ -2,10 +2,204 @@
 
 @layer components {
     .header_link {
-        @apply flex shrink-0 items-center gap-2 px-2 py-1.5 whitespace-nowrap lowercase text-(--text-muted) cursor-pointer transition-colors duration-100 hover:bg-(--bg-light) hover:text-(--text) focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--input-highlight) before:text-transparent before:content-['>'] before:-translate-x-1 before:transition-[color,translate] before:duration-(--duration) before:ease-(--ease-emphasized) max-tablet:before:hidden max-phone:px-1 max-phone:text-[13px];
+        @apply relative flex shrink-0 items-center px-3 py-1.5 whitespace-nowrap text-lg tracking-wide text-(--text-muted) cursor-pointer transition-colors duration-100 hover:text-(--text) focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--input-highlight) after:absolute after:inset-x-3 after:bottom-0 after:h-px after:scale-x-0 after:bg-(--input-highlight) after:transition-transform after:duration-(--duration) after:ease-(--ease-emphasized) after:content-[''] hover:after:scale-x-100 max-phone:justify-self-center max-phone:px-1.5 max-phone:text-base;
+
+        font-variant-caps: small-caps;
     }
 
     .header_link.active {
-        @apply bg-(--bg-light) text-(--text) before:text-(--input-highlight) before:translate-x-0;
+        @apply text-(--input-highlight) after:scale-x-100;
+    }
+
+    .masthead::after {
+        @apply absolute inset-x-0 bottom-0 h-1 border-y border-(--ornament) content-[''];
+    }
+}
+
+.masthead-home .emblem-petal,
+.masthead-home .emblem-fall-left,
+.masthead-home .emblem-fall-right {
+    transform-origin: 24px 21px;
+    transition: transform var(--duration) var(--ease-emphasized);
+}
+
+.masthead-home .emblem-leaf {
+    transform-origin: 22px 33px;
+    transition: transform var(--duration) var(--ease-emphasized);
+}
+
+.masthead-home:hover .emblem-petal {
+    transform: translateY(-1.5px) scale(1.14);
+}
+
+.masthead-home:hover .emblem-fall-left {
+    transform: rotate(-10deg);
+}
+
+.masthead-home:hover .emblem-fall-right {
+    transform: rotate(10deg);
+}
+
+.masthead-home:hover .emblem-leaf {
+    transform: rotate(-7deg);
+}
+
+.masthead-home:hover .emblem-glint {
+    animation: glint-up 0.9s ease-out 0.1s;
+}
+
+.intro .masthead {
+    animation: fade-in-bg 0.5s ease-out 0.95s backwards;
+}
+
+.intro .masthead::after {
+    animation: grow var(--duration-slow) var(--ease-emphasized) 1s backwards;
+}
+
+.intro .masthead-glint {
+    background-image: linear-gradient(90deg, transparent 45%, var(--glint) 50%, transparent 55%);
+    background-size: 300% 100%;
+    animation: glint 1.3s ease-in-out 2.2s both;
+}
+
+.intro .intro-emblem {
+    animation: emblem-rise 1.5s var(--ease-emphasized) backwards;
+}
+
+.intro .emblem-stroke {
+    stroke-dasharray: 1;
+    animation: trace 0.6s ease-out 0.05s backwards;
+}
+
+.intro .emblem-stem {
+    animation-delay: 0.3s;
+}
+
+.intro .emblem-petal,
+.intro .emblem-leaf {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: pop 0.45s var(--ease-emphasized) 0.55s backwards;
+}
+
+.intro .emblem-leaf {
+    transform-origin: 0% 50%;
+    animation-delay: 0.65s;
+}
+
+.intro .intro-name {
+    animation: fade-in 0.45s ease-out 1.35s backwards;
+}
+
+.intro .header_link {
+    animation: fade-in 0.45s ease-out var(--delay) backwards;
+}
+
+.handoff .emblem-stroke,
+.handoff .emblem-petal,
+.handoff .emblem-leaf {
+    animation: none;
+}
+
+.outro .masthead {
+    animation: fade-out-bg 0.5s ease-in 0.2s forwards;
+}
+
+.outro .masthead::after {
+    animation: shrink 0.5s cubic-bezier(0.4, 0, 1, 1) 0.3s forwards;
+}
+
+.outro .header_link,
+.outro .intro-name,
+.outro .content-wrapper {
+    animation: fade-out 0.3s ease-in forwards;
+}
+
+.outro .intro-emblem {
+    animation: emblem-sink 0.8s var(--ease-emphasized) 0.4s forwards;
+}
+
+.outro .emblem-stroke {
+    stroke-dasharray: 1;
+    animation: undraw 0.5s ease-in 1.25s forwards;
+}
+
+.outro .emblem-stem {
+    animation-delay: 1.35s;
+}
+
+.outro .emblem-petal,
+.outro .emblem-leaf {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: wilt 0.4s ease-in 1.15s forwards;
+}
+
+@keyframes emblem-rise {
+    0%,
+    55% {
+        translate: 0 calc(50dvh - 2rem);
+        scale: 4;
+    }
+}
+
+@keyframes fade-in-bg {
+    from {
+        background-color: transparent;
+    }
+}
+
+@keyframes glint {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: 0% 0;
+    }
+}
+
+@keyframes fade-out-bg {
+    to {
+        background-color: transparent;
+    }
+}
+
+@keyframes shrink {
+    to {
+        scale: 0 1;
+    }
+}
+
+@keyframes emblem-sink {
+    to {
+        translate: 0 calc(50dvh - 2rem);
+        scale: 4;
+    }
+}
+
+@keyframes undraw {
+    to {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes wilt {
+    to {
+        opacity: 0;
+        scale: 0.4;
+    }
+}
+
+@keyframes glint-up {
+    0% {
+        stroke-dashoffset: -1;
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0.22;
+        opacity: 0;
     }
 }

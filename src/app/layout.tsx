@@ -12,6 +12,22 @@ const jetbrainsMono = localFont({
     variable: "--font-jetbrains-mono",
 });
 
+const bodoni = localFont({
+    src: "../assets/fonts/BodoniModa-Variable.woff2",
+    weight: "400 700",
+    display: "swap",
+    variable: "--font-bodoni",
+});
+
+const garamond = localFont({
+    src: [
+        { path: "../assets/fonts/EBGaramond-Variable.woff2", weight: "400 800", style: "normal" },
+        { path: "../assets/fonts/EBGaramond-Italic-Variable.woff2", weight: "400 800", style: "italic" },
+    ],
+    display: "swap",
+    variable: "--font-garamond",
+});
+
 export const metadata: Metadata = {
     title: "Xuan Tiep Website",
     icons: {
@@ -34,7 +50,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={jetbrainsMono.variable}>
+        <html lang="en" className={`${jetbrainsMono.variable} ${bodoni.variable} ${garamond.variable}`}>
             <body>{children}</body>
         </html>
     );

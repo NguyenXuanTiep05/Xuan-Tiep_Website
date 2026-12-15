@@ -7,6 +7,7 @@ import FinanceList from "@/components/finance/FinanceList";
 import FinanceValueForm from "@/components/finance/FinanceValueForm";
 import IncomeExpense from "@/components/finance/IncomeExpense";
 import ErrorMessage from "@/components/shared/ErrorMessage";
+import Frame from "@/components/shared/Frame";
 import PageHeader from "@/components/shared/PageHeader";
 import FinanceOverviewDto from "@/models/finance/FinanceOverviewDto";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
@@ -106,15 +107,24 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
         });
     };
 
+    let history: FinanceChangeDto[] | null = null;
+    if (data) {
+        history = [...data.income, ...data.expenses].sort(
+            (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+        );
+    } else if (error) {
+        history = [];
+    }
+
     return (
         <div className="slide-in content-wrapper">
-            <div className="flex flex-wrap items-start justify-between gap-x-4">
-                <PageHeader title="Finance" />
+            <PageHeader title="Finance">
                 <DateRangePicker from={range.from} to={range.to} onChange={changeRange} />
-            </div>
-            <ErrorMessage text={error} className="mb-4 shrink-0" />
-            <div className="slide-in flex flex-1 min-h-0 gap-10 max-laptop:flex-col max-laptop:flex-none max-laptop:gap-8">
-                <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-laptop:contents">
+            </PageHeader>
+            <ErrorMessage text={error} className="mb-6 shrink-0 text-center" />
+            <Frame className="grid flex-1 min-h-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] max-laptop:flex-none max-laptop:grid-cols-1">
+                <div className="relative flex min-h-0 flex-col gap-6 border-r-4 border-double border-(--ornament) px-9 pt-9 pb-6 max-laptop:border-r-0 max-laptop:border-b-4 max-phone:px-4">
+                    <h2 className="plaque">Overview</h2>
                     <IncomeExpense
                         amounts={[
                             round((data?.summary.totalIncome ?? 0) + (data?.summary.totalExpenses ?? 0)),
@@ -124,22 +134,16 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
                     />
                     <Breakdown income={data?.income ?? []} expenses={data?.expenses ?? []} />
                 </div>
-                <section className="flex min-w-0 flex-1 min-h-0 flex-col max-laptop:h-[75vh] max-laptop:flex-none">
-                    <h2 className="heading">History</h2>
+                <div className="relative flex min-w-0 min-h-0 flex-col px-9 pt-9 pb-6 max-laptop:h-[75vh] max-phone:px-4">
+                    <h2 className="plaque">Ledger</h2>
                     <FinanceValueForm onAdd={addRecord} />
                     <FinanceList
-                        history={
-                            data
-                                ? [...data.income, ...data.expenses].sort(
-                                      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-                                  )
-                                : null
-                        }
+                        history={history}
                         onDelete={removeRecord}
                         added={added}
                     />
-                </section>
-            </div>
+                </div>
+            </Frame>
         </div>
     );
 };

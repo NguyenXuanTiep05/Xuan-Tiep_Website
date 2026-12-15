@@ -1,4 +1,5 @@
 import { tabs } from "@/lib/shortcuts";
+import Frame from "@/components/shared/Frame";
 import PageHeader from "@/components/shared/PageHeader";
 
 const sections = [
@@ -42,22 +43,23 @@ const HelpView = () => {
                 title="Help"
                 description="Shortcuts work anywhere outside a text field. For two-key shortcuts, press the keys one after the other."
             />
-            <div className="slide-in grid flex-1 min-h-0 grid-cols-2 grid-rows-2 gap-x-10 gap-y-8 max-laptop:flex-none max-laptop:grid-cols-1 max-laptop:grid-rows-none">
+            <div className="slide-in grid grid-cols-2 gap-x-10 gap-y-12 pt-3 max-laptop:gap-x-6 max-tablet:grid-cols-1">
                 {sections.map((section) => (
-                    <section key={section.title} className="flex min-h-0 flex-col">
-                        <h2 className="heading">{section.title}</h2>
+                    <Frame key={section.title} className="flex min-h-0 flex-col px-8 pt-8 pb-5 max-phone:px-4">
+                        <h2 className="plaque">{section.title}</h2>
                         <ul className="min-h-0 overflow-y-auto no-scrollbar">
                             {section.shortcuts.map((shortcut) => (
                                 <li
                                     key={shortcut.label}
-                                    className="flex items-center gap-4 px-2 py-1.5 text-(--text-lighter) hover:bg-(--bg-light)"
+                                    className="flex items-center gap-2 px-2 py-1.5 text-(--text-lighter) hover:bg-(--bg-light)"
                                 >
                                     {shortcut.label}
-                                    <span className="ml-auto flex items-center gap-1">
+                                    <span className="h-px min-w-4 flex-1 translate-y-1.5 border-b border-dotted border-(--highlight)"></span>
+                                    <span className="flex items-center gap-1">
                                         {shortcut.keys.map((key) => (
                                             <kbd
                                                 key={key}
-                                                className="min-w-6 border border-(--border) bg-(--bg-light) px-1.5 py-0.5 text-center font-mono text-xs text-(--text)"
+                                                className="min-w-6 border border-(--ornament) bg-(--bg-dark) px-1.5 py-0.5 text-center font-mono text-xs text-(--text)"
                                             >
                                                 {key}
                                             </kbd>
@@ -66,7 +68,7 @@ const HelpView = () => {
                                 </li>
                             ))}
                         </ul>
-                    </section>
+                    </Frame>
                 ))}
             </div>
         </div>

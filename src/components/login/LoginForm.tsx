@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/api/client";
+import Emblem from "@/components/shared/Emblem";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 
 const LoginForm = () => {
@@ -32,13 +33,24 @@ const LoginForm = () => {
         try {
             await apiClient.post("/auth/login", { username, password });
             document.cookie = "callbackUrl=; max-age=0; path=/";
+            document.cookie = "handoff=1; path=/";
 
-            document.querySelectorAll(".animate").forEach((element) => {
+            const emblem = document.querySelector(".login-emblem")!;
+            const rect = emblem.getBoundingClientRect();
+            const x = window.innerWidth / 2 - rect.left - rect.width / 2;
+            const y = window.innerHeight / 2 - 6 - rect.top - rect.height / 2;
+            const scale = 144 / rect.width;
+            emblem.animate(
+                [{ transform: "none" }, { transform: `translate(${x}px, ${y}px) scale(${scale})` }],
+                { duration: 700, delay: 250, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "forwards" },
+            );
+            document.getElementById("login-form")?.classList.add("handoff");
+            document.querySelectorAll(".panel-left, .panel-right").forEach((element) => {
                 element.classList.add("slide");
             });
             setTimeout(() => {
                 router.push(callbackUrl);
-            }, 900);
+            }, 1000);
         } catch {
             setError("Invalid credentials");
             setSubmitting(false);
@@ -48,17 +60,15 @@ const LoginForm = () => {
     return (
         <article
             id="login-form"
-            className="animate z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit border border-(--border) bg-(--bg) text-(--text) shadow-2xl max-[492px]:w-11/12"
+            className="z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit border-4 border-double border-(--ornament) bg-(--bg) text-(--text) shadow-2xl shadow-black/60 max-[492px]:w-11/12"
         >
             <form onSubmit={handleLogin} className="flex flex-col gap-4 p-8 max-[492px]:p-6">
-                <span className="flex size-10 items-center justify-center bg-(--text) font-semibold text-(--bg-dark)">
-                    XT
-                </span>
-                <div className="mb-2">
-                    <h1 className="text-2xl font-semibold tracking-tight">
+                <div className="mb-2 flex flex-col items-center text-center">
+                    <Emblem className="login-emblem mb-4 size-14" />
+                    <h1 className="font-display text-3xl font-medium tracking-tight">
                         Welcome<span className="max-[492px]:hidden"> back</span>
                     </h1>
-                    <p className="mt-1 text-(--text-muted)">
+                    <p className="mt-1 italic text-(--text-muted)">
                         Sign in to continue
                     </p>
                 </div>

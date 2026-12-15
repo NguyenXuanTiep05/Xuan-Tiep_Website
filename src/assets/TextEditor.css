@@ -16,7 +16,7 @@
 
     border: 0;
     background: transparent;
-    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-family: var(--font-garamond), Georgia, serif;
 }
 
 .notes-editor .vditor-toolbar,
@@ -31,16 +31,12 @@
     min-height: 300px;
     padding: 0.5rem 1rem 4rem 2.5rem !important;
     font-family: inherit;
-    font-size: 14px;
-    line-height: 1.75;
+    font-size: 18px;
+    line-height: 1.7;
     color: var(--text-lighter);
     caret-color: var(--input-highlight);
     scrollbar-width: thin;
     scrollbar-color: var(--highlight) transparent;
-}
-
-.notes-editor .vditor-reset > * {
-    max-width: 52rem;
 }
 
 .notes-editor .vditor-reset:focus {
@@ -54,14 +50,16 @@
     margin: 2em 0 0.75em;
     padding: 0;
     border: 0;
-    font-weight: 600;
+    font-family: var(--font-bodoni), Didot, serif;
+    font-weight: 500;
     line-height: 1.3;
     color: var(--text);
 }
 
 .notes-editor .vditor-reset h1 {
     margin-top: 0.5em;
-    font-size: 1.6em;
+    font-size: 2em;
+    text-align: center;
 }
 
 .notes-editor .vditor-reset h2 {
@@ -113,7 +111,8 @@
 
 .notes-editor .vditor-reset blockquote:not(.callout) {
     padding-left: 1em;
-    border-left: 2px solid var(--highlight);
+    border-left: 1px solid var(--ornament);
+    font-style: italic;
     color: var(--text-muted);
 }
 
@@ -122,9 +121,10 @@
 }
 
 .notes-editor .vditor-reset hr {
+    width: 30%;
     height: 1px;
-    margin: 2em 0;
-    background-color: var(--border);
+    margin: 2.5em auto;
+    background-color: var(--ornament);
 }
 
 .notes-editor .vditor-reset code:not(.hljs):not(.highlight-chroma) {
@@ -132,7 +132,7 @@
     border: 1px solid var(--border);
     border-radius: 0;
     background-color: var(--bg-light);
-    font-family: inherit;
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
     font-size: 0.9em;
     color: var(--text);
 }
@@ -150,4 +150,16 @@
 .notes-editor .vditor-reset table td,
 .notes-editor .vditor-reset table th {
     border: 1px solid var(--border);
+}
+
+@media (width < 470px) {
+    .notes-editor pre.vditor-reset,
+    .notes-editor .vditor-sv {
+        padding: 0.5rem 0.5rem 4rem 1.5rem !important;
+        font-size: 17px;
+    }
+
+    .notes-editor .vditor-reset h1 {
+        font-size: 1.6em;
+    }
 }
