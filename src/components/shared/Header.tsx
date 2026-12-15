@@ -68,7 +68,7 @@ const Header = () => {
     }, [router]);
 
     return (
-        <nav className="z-50 flex w-60 shrink-0 flex-col gap-0.5 border-r border-(--border) bg-(--bg) px-2 py-3 select-none max-tablet:w-full max-tablet:border-r-0 max-tablet:border-b max-tablet:flex-row max-tablet:items-center max-tablet:py-2 max-phone:flex-wrap max-phone:px-1">
+        <nav className="z-50 flex w-48 shrink-0 flex-col gap-0.5 border-r border-(--border) bg-(--bg) px-2 py-3 select-none max-tablet:w-full max-tablet:border-r-0 max-tablet:border-b max-tablet:flex-row max-tablet:items-center max-tablet:py-2 max-phone:flex-wrap max-phone:px-1">
             <Link href="/" className="header_link mb-4 max-tablet:mb-0 max-phone:hidden">
                 <Image src="/dashboardWhite.png" alt="" width={20} height={20} className="shrink-0" />
                 <h1 className="font-semibold lowercase text-(--text) max-tablet-sm:hidden">xuan tiep</h1>

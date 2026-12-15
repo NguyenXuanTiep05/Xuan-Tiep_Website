@@ -114,7 +114,7 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
             </div>
             <ErrorMessage text={error} className="mb-4 shrink-0" />
             <div className="slide-in flex flex-1 min-h-0 gap-10 max-laptop:flex-col max-laptop:flex-none max-laptop:gap-8">
-                <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-laptop:w-full max-laptop:min-w-0">
+                <div className="flex w-[30%] min-w-72 min-h-0 shrink-0 flex-col gap-8 max-laptop:contents">
                     <IncomeExpense
                         amounts={[
                             round((data?.summary.totalIncome ?? 0) + (data?.summary.totalExpenses ?? 0)),

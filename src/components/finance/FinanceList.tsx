@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import ErrorMessage from "@/components/shared/ErrorMessage";
+import { formatMoney } from "@/lib/format";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
 const FinanceList = ({
@@ -78,16 +79,16 @@ const FinanceList = ({
                 <table className="w-full border-collapse">
                     <thead className="sticky top-0 z-10 bg-(--bg-dark) lowercase">
                         <tr className="border-b border-(--border) text-left text-(--text-muted)">
-                            <th className="border-r border-(--border) px-2 py-2 font-normal">
+                            <th className="px-2 py-2 font-normal">
                                 <span className="mr-1.5 text-xs">Aa</span>Description
                             </th>
-                            <th className="w-28 border-r border-(--border) px-2 py-2 font-normal max-laptop:hidden">
+                            <th className="w-28 px-2 py-2 font-normal max-laptop:hidden">
                                 Type
                             </th>
-                            <th className="w-36 border-r border-(--border) px-2 py-2 font-normal max-tablet-sm:hidden">
+                            <th className="w-36 px-2 py-2 font-normal max-tablet-sm:hidden">
                                 Category
                             </th>
-                            <th className="w-36 border-r border-(--border) px-2 py-2 text-right font-normal">
+                            <th className="w-36 px-2 py-2 text-right font-normal">
                                 <span className="mr-1.5 text-xs">#</span>Value
                             </th>
                             <th className="w-48 px-2 py-2 font-normal max-laptop:hidden">Date</th>
@@ -104,6 +105,13 @@ const FinanceList = ({
                         ) : (
                             history.map((val) => {
                                 const key = `${val.type}-${val.recordId}`;
+                                const date = new Date(val.date).toLocaleString("en-GB", {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                });
                                 return (
                                     <tr
                                         key={key}
@@ -115,35 +123,32 @@ const FinanceList = ({
                                         }}
                                         className={`group border-b border-(--border) hover:bg-(--bg-light) transition-opacity duration-100 ${added === key ? "row-added" : ""} ${deleting === key ? "opacity-40" : ""}`}
                                     >
-                                        <td className="border-r border-(--border) px-2 py-2 text-(--text)">
+                                        <td className="px-2 py-2 text-(--text)">
                                             {val.description}
-                                            <span className="label hidden lowercase max-tablet-sm:block">
-                                                {val.category ?? "-"}
-                                            </span>
+                                            {val.category && (
+                                                <span className="label hidden lowercase max-tablet-sm:block">
+                                                    {val.category}
+                                                </span>
+                                            )}
+                                            <span className="label hidden max-laptop:block">{date}</span>
                                         </td>
-                                        <td className="border-r border-(--border) px-2 py-2 max-laptop:hidden">
+                                        <td className="px-2 py-2 max-laptop:hidden">
                                             <span
                                                 className={`tag ${val.type === "income" ? "income-tag" : "expense-tag"}`}
                                             >
                                                 {val.type === "income" ? "Income" : "Expense"}
                                             </span>
                                         </td>
-                                        <td className="border-r border-(--border) px-2 py-2 lowercase text-(--text-lighter) max-tablet-sm:hidden">
+                                        <td className="px-2 py-2 lowercase text-(--text-lighter) max-tablet-sm:hidden">
                                             {val.category ?? <span className="text-(--text-muted)">-</span>}
                                         </td>
                                         <td
-                                            className={`num whitespace-nowrap border-r border-(--border) px-2 py-2 text-right ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
+                                            className={`num whitespace-nowrap px-2 py-2 text-right ${val.value > 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}
                                         >
-                                            {val.value} {val.currency}
+                                            {formatMoney(val.value)} {val.currency}
                                         </td>
                                         <td className="num whitespace-nowrap px-2 py-2 text-(--text-muted) max-laptop:hidden">
-                                            {new Date(val.date).toLocaleString("en-GB", {
-                                                day: "numeric",
-                                                month: "short",
-                                                year: "numeric",
-                                                hour: "2-digit",
-                                                minute: "2-digit",
-                                            })}
+                                            {date}
                                         </td>
                                         <td className="px-1 text-right">
                                             <button

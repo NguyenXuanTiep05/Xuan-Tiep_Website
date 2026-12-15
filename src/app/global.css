@@ -34,14 +34,14 @@
     --text-muted: hsl(0, 0%, 60%);
 
     --warning-text: hsl(0, 84%, 60%);
-    --success-text: hsl(118, 100%, 30%);
+    --success-text: hsl(142, 60%, 48%);
 
     --input-highlight: hsl(226, 100%, 65%);
 
     --gradient: hsl(257, 25%, 16%);
 
     --color-negative: hsl(0, 100%, 40%);
-    --color-positive: hsl(118, 100%, 30%);
+    --color-positive: hsl(142, 60%, 38%);
 
     --chart-1: hsl(226, 100%, 65%);
     --chart-2: hsl(38, 95%, 55%);
@@ -49,6 +49,7 @@
     --chart-4: hsl(330, 75%, 62%);
     --chart-5: hsl(265, 70%, 68%);
     --chart-6: hsl(0, 0%, 55%);
+    --chart-7: hsl(55, 75%, 60%);
 
     --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --duration: 0.35s;

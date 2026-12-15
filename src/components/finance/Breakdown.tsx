@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { formatMoney } from "@/lib/format";
 import { skipShortcut } from "@/lib/shortcuts";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
-const colors = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6"];
+const colors = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6", "--chart-7"];
 
 const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses: FinanceChangeDto[] }) => {
     const [mode, setMode] = useState(false);
@@ -46,7 +47,7 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
     const active = slices.find((slice) => slice.category === hovered);
 
     return (
-        <section className="flex flex-1 min-h-0 flex-col max-laptop:flex-none">
+        <section className="flex flex-1 min-h-0 flex-col max-laptop:order-1 max-laptop:flex-none">
             <h2 className="heading">
                 Breakdown
                 <span className="ml-auto flex gap-1 select-none">
@@ -109,7 +110,7 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                             </svg>
                             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
                                 <span className="label lowercase">{active ? active.category : mode ? "income" : "expenses"}</span>
-                                <span className="num text-xl font-semibold">{active ? active.amount : total}</span>
+                                <span className="num text-xl font-semibold">{formatMoney(active ? active.amount : total)}</span>
                                 <span className="label num">{active ? `${Math.round(active.percent)}%` : "CZK"}</span>
                             </div>
                         </div>
@@ -127,7 +128,7 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                                     />
                                     <span className="flex-1 truncate lowercase text-(--text-lighter)">{slice.category}</span>
                                     <span className="num w-10 text-right text-(--text-muted)">{Math.round(slice.percent)}%</span>
-                                    <span className="num w-28 whitespace-nowrap text-right">{slice.amount} CZK</span>
+                                    <span className="num w-32 whitespace-nowrap text-right">{formatMoney(slice.amount)} CZK</span>
                                 </li>
                             ))}
                         </ul>

@@ -116,13 +116,13 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                 </div>
                 <div className="relative w-36 shrink-0 max-tablet:w-auto">
                     <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-(--text-muted) pointer-events-none select-none">
-                        Kč
+                        CZK
                     </span>
                     <input
                         ref={amountRef}
                         name="value"
                         type="number"
-                        className="num w-full input-primary pl-8"
+                        className="num w-full input-primary pl-11"
                         autoComplete="off"
                         placeholder="0"
                         value={val}
@@ -141,7 +141,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
                     type="text"
                     className="min-w-48 flex-1 input-primary max-tablet:col-span-2 max-tablet:min-w-0"
                     autoComplete="off"
-                    placeholder="Description"
+                    placeholder="description"
                     value={desc}
                     onChange={(e) => setDesc(e.target.value)}
                 />
