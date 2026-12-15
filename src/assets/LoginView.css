@@ -1,58 +1,88 @@
 .panel-left,
 .panel-right {
-  position: relative;
-
-  will-change: transform;
-  background:
-    linear-gradient(to bottom, transparent 60%, rgb(0 0 0 / 0.5)),
-    repeating-linear-gradient(90deg, var(--velvet-dark) 0, var(--velvet) 28px, var(--velvet-dark) 56px);
+    position: relative;
+    will-change: transform;
+    background:
+        linear-gradient(to bottom, transparent 60%, rgb(0 0 0 / 0.5)),
+        repeating-linear-gradient(90deg, var(--velvet-dark) 0, var(--velvet) 28px, var(--velvet-dark) 56px);
 }
-.panel-left  { border-right: 4px double var(--input-highlight); }
-.panel-right { border-left: 4px double var(--input-highlight); }
 
 .panel-left {
-  animation: closeLeft 0.8s var(--ease-emphasized) backwards;
+    border-right: 4px double var(--input-highlight);
+    animation: close-left 0.8s var(--ease-emphasized) backwards;
 }
+
 .panel-right {
-  animation: closeRight 0.8s var(--ease-emphasized) backwards;
+    border-left: 4px double var(--input-highlight);
+    animation: close-right 0.8s var(--ease-emphasized) backwards;
 }
 
 .panel-left.slide {
-  animation: slideLeft var(--duration-slow) var(--ease-emphasized) 0.25s both;
-}
-.panel-right.slide {
-  animation: slideRight var(--duration-slow) var(--ease-emphasized) 0.25s both;
-}
-#login-form {
-  opacity: 0;
-  animation: slideDown var(--duration) var(--ease-emphasized) both;
-}
-#login-form.handoff {
-  opacity: 1;
-  animation: cardOut 0.4s ease-in 0.1s forwards;
-}
-#login-form.handoff :is(h1, p, label, button) {
-  animation: fade-out 0.3s ease-in forwards;
+    animation: slide-left var(--duration-slow) var(--ease-emphasized) 0.25s both;
 }
 
-@keyframes slideRight {
-  from { transform: translateX(0); }
-  to   { transform: translateX(150%);}
+.panel-right.slide {
+    animation: slide-right var(--duration-slow) var(--ease-emphasized) 0.25s both;
 }
-@keyframes slideLeft {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-150%);}
+
+#login-form {
+    opacity: 0;
+    animation: slide-down var(--duration) var(--ease-emphasized) both;
 }
-@keyframes closeLeft {
-  from { transform: translateX(-150%); }
+
+#login-form.handoff {
+    opacity: 1;
+    animation: card-out 0.4s ease-in 0.1s forwards;
 }
-@keyframes closeRight {
-  from { transform: translateX(150%); }
+
+#login-form.handoff :is(h1, p, label, button) {
+    animation: fade-out 0.3s ease-in forwards;
 }
-@keyframes cardOut {
-  to { background-color: transparent; border-color: transparent; box-shadow: none; }
+
+@keyframes slide-right {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(150%);
+    }
 }
-@keyframes slideDown {
-  from { transform: translateY(-20%);}
-  to   { transform: translateY(0%); opacity: 100;}
+
+@keyframes slide-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-150%);
+    }
+}
+
+@keyframes close-left {
+    from {
+        transform: translateX(-150%);
+    }
+}
+
+@keyframes close-right {
+    from {
+        transform: translateX(150%);
+    }
+}
+
+@keyframes card-out {
+    to {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+}
+
+@keyframes slide-down {
+    from {
+        transform: translateY(-20%);
+    }
+    to {
+        transform: translateY(0%);
+        opacity: 1;
+    }
 }

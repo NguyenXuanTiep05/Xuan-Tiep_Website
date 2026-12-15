@@ -12,16 +12,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import FinanceOverviewDto from "@/models/finance/FinanceOverviewDto";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 import DateRangePicker from "@/components/finance/DateRangePicker";
-
-const toParam = (date: Date) => {
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${date.getFullYear()}-${month}-${day}`;
-};
-
-const round = (value: number) => {
-    return Math.round(value * 100) / 100;
-};
+import { round, toParam } from "@/lib/format";
 
 const FinanceView = ({ savedRange }: { savedRange?: string }) => {
     const [data, setData] = useState<FinanceOverviewDto>();
@@ -66,43 +57,32 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
 
     const addRecord = (record: FinanceChangeDto) => {
         setAdded(`${record.type}-${record.recordId}`);
+        const list = record.type === "income" ? "income" : "expenses";
+        const total = record.type === "income" ? "totalIncome" : "totalExpenses";
         setData((prev) => {
             if (!prev) {
                 return prev;
             }
-            if (record.type === "income") {
-                return {
-                    ...prev,
-                    income: [record, ...prev.income],
-                    summary: { ...prev.summary, totalIncome: round(prev.summary.totalIncome + record.value) },
-                };
-            }
             return {
                 ...prev,
-                expenses: [record, ...prev.expenses],
-                summary: { ...prev.summary, totalExpenses: round(prev.summary.totalExpenses + record.value) },
+                [list]: [record, ...prev[list]],
+                summary: { ...prev.summary, [total]: round(prev.summary[total] + record.value) },
             };
         });
     };
 
     const removeRecord = (id: string, type: string) => {
+        const list = type === "income" ? "income" : "expenses";
+        const total = type === "income" ? "totalIncome" : "totalExpenses";
         setData((prev) => {
             if (!prev) {
                 return prev;
             }
-            if (type === "income") {
-                const removed = prev.income.find((r) => r.recordId === id);
-                return {
-                    ...prev,
-                    income: prev.income.filter((r) => r.recordId !== id),
-                    summary: { ...prev.summary, totalIncome: round(prev.summary.totalIncome - (removed?.value ?? 0)) },
-                };
-            }
-            const removed = prev.expenses.find((r) => r.recordId === id);
+            const removed = prev[list].find((r) => r.recordId === id);
             return {
                 ...prev,
-                expenses: prev.expenses.filter((r) => r.recordId !== id),
-                summary: { ...prev.summary, totalExpenses: round(prev.summary.totalExpenses - (removed?.value ?? 0)) },
+                [list]: prev[list].filter((r) => r.recordId !== id),
+                summary: { ...prev.summary, [total]: round(prev.summary[total] - (removed?.value ?? 0)) },
             };
         });
     };
@@ -125,13 +105,7 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
             <Frame className="grid flex-1 min-h-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] max-laptop:flex-none max-laptop:grid-cols-1">
                 <div className="relative flex min-h-0 flex-col gap-6 border-r-4 border-double border-(--ornament) px-9 pt-9 pb-6 max-laptop:border-r-0 max-laptop:border-b-4 max-phone:px-4">
                     <h2 className="plaque">Overview</h2>
-                    <IncomeExpense
-                        amounts={[
-                            round((data?.summary.totalIncome ?? 0) + (data?.summary.totalExpenses ?? 0)),
-                            data?.summary.totalIncome ?? 0,
-                            data?.summary.totalExpenses ?? 0,
-                        ]}
-                    />
+                    <IncomeExpense income={data?.summary.totalIncome ?? 0} expenses={data?.summary.totalExpenses ?? 0} />
                     <Breakdown income={data?.income ?? []} expenses={data?.expenses ?? []} />
                 </div>
                 <div className="relative flex min-w-0 min-h-0 flex-col px-9 pt-9 pb-6 max-laptop:h-[75vh] max-phone:px-4">

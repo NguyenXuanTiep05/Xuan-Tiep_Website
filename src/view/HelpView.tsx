@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from "react";
 import { tabs } from "@/lib/shortcuts";
 import Frame from "@/components/shared/Frame";
 import PageHeader from "@/components/shared/PageHeader";
@@ -37,6 +39,32 @@ const sections = [
 ];
 
 const HelpView = () => {
+    const [pressed, setPressed] = useState("");
+
+    useEffect(() => {
+        const handleDown = (e: KeyboardEvent) => {
+            let key = e.key.toLowerCase();
+            if (e.key === "Escape") {
+                key = "Esc";
+            }
+            if (e.key === "Enter") {
+                key = "Enter";
+            }
+            if (/^[1-9]$/.test(key)) {
+                key = "1-9";
+            }
+            setPressed(key);
+        };
+        const handleUp = () => setPressed("");
+
+        window.addEventListener("keydown", handleDown);
+        window.addEventListener("keyup", handleUp);
+        return () => {
+            window.removeEventListener("keydown", handleDown);
+            window.removeEventListener("keyup", handleUp);
+        };
+    }, []);
+
     return (
         <div className="slide-in content-wrapper">
             <PageHeader
@@ -57,10 +85,7 @@ const HelpView = () => {
                                     <span className="h-px min-w-4 flex-1 translate-y-1.5 border-b border-dotted border-(--highlight)"></span>
                                     <span className="flex items-center gap-1">
                                         {shortcut.keys.map((key) => (
-                                            <kbd
-                                                key={key}
-                                                className="min-w-6 border border-(--ornament) bg-(--bg-dark) px-1.5 py-0.5 text-center font-mono text-xs text-(--text)"
-                                            >
+                                            <kbd key={key} className={pressed === key ? "key pressed" : "key"}>
                                                 {key}
                                             </kbd>
                                         ))}

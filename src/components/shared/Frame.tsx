@@ -8,11 +8,12 @@ const corners = [
 const Frame = ({ className = "", children }: { className?: string; children: React.ReactNode }) => {
     return (
         <section className={`group/frame relative border border-(--ornament) bg-(--bg) ${className}`}>
+            <span className="frame-glint" aria-hidden="true"></span>
             {corners.map((corner) => (
                 <svg
                     key={corner}
                     viewBox="0 0 22 22"
-                    className={`pointer-events-none absolute size-5.5 transition-[width,height] duration-(--duration) ease-(--ease-emphasized) group-hover/frame:size-8 ${corner}`}
+                    className={`pointer-events-none absolute size-5.5 transition-[width,height] duration-400 ease-(--ease-punch) group-hover/frame:size-8 ${corner}`}
                     aria-hidden="true"
                 >
                     <path

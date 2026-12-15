@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
+import { CSSProperties, Fragment, useLayoutEffect, useRef, useState } from "react";
 import { apiClient } from "@/api/client";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import Emblem from "@/components/shared/Emblem";
@@ -43,6 +43,8 @@ const FinanceList = ({
         positions.current.clear();
     }, [history]);
 
+    let lastMonth = "";
+
     const deleteRecord = async (id: string, type: string) => {
         const key = `${type}-${id}`;
         setDeleting(key);
@@ -52,6 +54,8 @@ const FinanceList = ({
 
             const row = rows.current.get(key);
             if (row) {
+                row.classList.add("row-strike");
+                await Promise.all(row.getAnimations({ subtree: true }).map((animation) => animation.finished));
                 row.classList.add("animate-fade-out");
                 await Promise.all(row.getAnimations().map((animation) => animation.finished));
             }
@@ -76,9 +80,9 @@ const FinanceList = ({
                     onClose={() => setPending(null)}
                 />
             )}
-            <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
+            <div className="scroll-fade-end flex-1 min-h-0 overflow-y-auto no-scrollbar">
                 <table className="w-full border-collapse">
-                    <thead className="sticky top-0 z-10 bg-(--bg)">
+                    <thead className="scroll-shadow sticky top-0 z-10 bg-(--bg)">
                         <tr className="border-b border-(--ornament) text-left italic text-(--text-muted)">
                             <th className="w-44 px-2 py-2 font-normal max-laptop:hidden">Date</th>
                             <th className="px-2 py-2 font-normal">
@@ -118,9 +122,13 @@ const FinanceList = ({
                                 </td>
                             </tr>
                         )}
-                        {history?.map((val) => {
+                        {history?.map((val, index) => {
                             const key = `${val.type}-${val.recordId}`;
-                            const date = new Date(val.date).toLocaleString("en-GB", {
+                            const day = new Date(val.date);
+                            const month = day.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+                            const newMonth = month !== lastMonth;
+                            lastMonth = month;
+                            const date = day.toLocaleString("en-GB", {
                                 day: "numeric",
                                 month: "short",
                                 year: "numeric",
@@ -128,47 +136,60 @@ const FinanceList = ({
                                 minute: "2-digit",
                             });
                             return (
-                                <tr
-                                    key={key}
-                                    ref={(row) => {
-                                        rows.current.set(key, row!);
-                                        return () => {
-                                            rows.current.delete(key);
-                                        };
-                                    }}
-                                    className={`group border-b border-(--border) hover:bg-(--bg-light) transition-opacity duration-100 ${added === key ? "row-added" : ""} ${deleting === key ? "opacity-40" : ""}`}
-                                >
-                                    <td className="num whitespace-nowrap px-2 py-2 text-(--text-muted) max-laptop:hidden">
-                                        {date}
-                                    </td>
-                                    <td className="px-2 py-2 text-(--text)">
-                                        {val.description}
-                                        {val.category && (
-                                            <span className="label hidden capitalize max-tablet-sm:block">
-                                                {val.category}
-                                            </span>
-                                        )}
-                                        <span className="label hidden max-laptop:block">{date}</span>
-                                    </td>
-                                    <td className="px-2 py-2 capitalize text-(--text-lighter) max-tablet-sm:hidden">
-                                        {val.category ?? <span className="text-(--text-muted)">-</span>}
-                                    </td>
-                                    <td className={`num whitespace-nowrap px-2 py-2 text-right text-(--success-text) ${val.type === "income" ? "" : "max-phone:hidden"}`}>
-                                        {val.type === "income" && formatMoney(val.value)}
-                                    </td>
-                                    <td className={`num whitespace-nowrap px-2 py-2 text-right text-(--warning-text) ${val.type === "expense" ? "" : "max-phone:hidden"}`}>
-                                        {val.type === "expense" && formatMoney(val.value)}
-                                    </td>
-                                    <td className="px-1 text-right">
-                                        <button
-                                            onClick={() => setPending(val)}
-                                            disabled={deleting === key}
-                                            className="btn btn-sm px-1.5! text-sm text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
-                                        >
-                                            Delete
-                                        </button>
-                                    </td>
-                                </tr>
+                                <Fragment key={key}>
+                                    {newMonth && (
+                                        <tr className="row-in" style={{ "--i": index } as CSSProperties}>
+                                            <td colSpan={6} className="px-2 pt-5 pb-1.5">
+                                                <div className="flex items-center gap-2.5">
+                                                    <span className="size-1.5 shrink-0 rotate-45 bg-(--input-highlight)"></span>
+                                                    <span className="font-display text-(--text-lighter)">{month}</span>
+                                                    <span className="h-px flex-1 bg-linear-to-r from-(--ornament) to-transparent"></span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    )}
+                                    <tr
+                                        ref={(row) => {
+                                            rows.current.set(key, row!);
+                                            return () => {
+                                                rows.current.delete(key);
+                                            };
+                                        }}
+                                        className={`group border-b border-(--border) transition-[opacity,background-color,box-shadow] duration-150 hover:bg-(--bg-light) hover:shadow-[inset_2px_0_0_var(--input-highlight)] ${added === key ? "row-added" : "row-in"} ${deleting === key ? "opacity-40" : ""}`}
+                                        style={{ "--i": index } as CSSProperties}
+                                    >
+                                        <td className="num whitespace-nowrap px-2 py-2 text-(--text-muted) max-laptop:hidden">
+                                            {date}
+                                        </td>
+                                        <td className="px-2 py-2 text-(--text)">
+                                            {val.description}
+                                            {val.category && (
+                                                <span className="label hidden capitalize max-tablet-sm:block">
+                                                    {val.category}
+                                                </span>
+                                            )}
+                                            <span className="label hidden max-laptop:block">{date}</span>
+                                        </td>
+                                        <td className="px-2 py-2 capitalize text-(--text-lighter) max-tablet-sm:hidden">
+                                            {val.category ?? <span className="text-(--text-muted)">-</span>}
+                                        </td>
+                                        <td className={`num whitespace-nowrap px-2 py-2 text-right text-(--success-text) ${val.type === "income" ? "" : "max-phone:hidden"}`}>
+                                            {val.type === "income" && formatMoney(val.value)}
+                                        </td>
+                                        <td className={`num whitespace-nowrap px-2 py-2 text-right text-(--warning-text) ${val.type === "expense" ? "" : "max-phone:hidden"}`}>
+                                            {val.type === "expense" && formatMoney(val.value)}
+                                        </td>
+                                        <td className="px-1 text-right">
+                                            <button
+                                                onClick={() => setPending(val)}
+                                                disabled={deleting === key}
+                                                className="btn btn-sm px-1.5! text-sm text-(--text-muted) opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-(--bg-hover) hover:text-(--warning-text) max-tablet:opacity-100"
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </Fragment>
                             );
                         })}
                     </tbody>

@@ -1,5 +1,5 @@
 "use client";
-import { CSSProperties, useEffect, useState } from "react";
+import { CSSProperties, useEffect, useState, ViewTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { apiClient } from "@/api/client";
@@ -7,6 +7,15 @@ import Emblem from "@/components/shared/Emblem";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 import { isTextField, skipShortcut, tabs } from "@/lib/shortcuts";
 import "@/assets/Header.css";
+
+const directionTo = (pathname: string, href: string) => {
+    if (href === "/help") {
+        return ["nav-back"];
+    }
+    const current = tabs.findIndex((tab) => tab.href === pathname);
+    const next = tabs.findIndex((tab) => tab.href === href);
+    return [next > current ? "nav-forward" : "nav-back"];
+};
 
 const Header = () => {
     const [error, setError] = useState("");
@@ -56,7 +65,7 @@ const Header = () => {
                 clearTimeout(timer);
                 const tab = tabs.find((t) => t.key === key);
                 if (tab) {
-                    router.push(tab.href);
+                    router.push(tab.href, { transitionTypes: directionTo(pathname, tab.href) });
                 }
                 return;
             }
@@ -69,7 +78,7 @@ const Header = () => {
                 return;
             }
             if (e.key === "?") {
-                router.push("/help");
+                router.push("/help", { transitionTypes: directionTo(pathname, "/help") });
             }
         };
 
@@ -78,17 +87,25 @@ const Header = () => {
             window.removeEventListener("keydown", handleKey, true);
             clearTimeout(timer);
         };
-    }, [router]);
+    }, [router, pathname]);
+
+    const underline = (
+        <ViewTransition name="nav-underline" share="nav-underline" default="none">
+            <span className="absolute inset-x-3 bottom-0 h-px bg-(--input-highlight)"></span>
+        </ViewTransition>
+    );
 
     const tabLink = (tab: (typeof tabs)[number], delay: string) => {
         return (
             <Link
                 key={tab.href}
                 href={tab.href}
-                className={pathname === tab.href ? "header_link active" : "header_link"}
+                transitionTypes={directionTo(pathname, tab.href)}
+                className={pathname === tab.href ? "masthead__link masthead__link--active" : "masthead__link"}
                 style={{ "--delay": delay } as CSSProperties}
             >
                 {tab.label}
+                {pathname === tab.href && underline}
             </Link>
         );
     };
@@ -98,19 +115,21 @@ const Header = () => {
             <div className="flex items-center max-tablet:contents">
                 <Link
                     href="/help"
-                    className={`${pathname === "/help" ? "header_link active" : "header_link"} text-base italic [font-variant-caps:normal] max-phone:row-start-1 max-phone:justify-self-start`}
+                    transitionTypes={directionTo(pathname, "/help")}
+                    className={`${pathname === "/help" ? "masthead__link masthead__link--active" : "masthead__link"} text-base italic [font-variant-caps:normal] max-phone:row-start-1 max-phone:justify-self-start`}
                     style={{ "--delay": "1.45s" } as CSSProperties}
                 >
                     Help
+                    {pathname === "/help" && underline}
                 </Link>
                 <div className="ml-auto flex gap-4 max-tablet:contents">
                     {tabLink(tabs[0], "1.35s")}
                     {tabLink(tabs[1], "1.25s")}
                 </div>
             </div>
-            <Link href="/" className="masthead-home flex flex-col items-center px-8 max-tablet:px-2 max-phone:col-span-2 max-phone:row-start-1">
-                <Emblem className="intro-emblem size-9" />
-                <h1 className="intro-name font-display text-[17px] text-(--text) max-tablet:hidden">Xuan Tiep</h1>
+            <Link href="/" transitionTypes={directionTo(pathname, "/")} className="masthead__home flex flex-col items-center px-8 max-tablet:px-2 max-phone:col-span-2 max-phone:row-start-1">
+                <Emblem className="masthead__emblem size-9" />
+                <h1 className="masthead__name font-display text-[17px] text-(--text) max-tablet:hidden">Xuan Tiep</h1>
             </Link>
             <div className="flex items-center max-tablet:contents">
                 <div className="flex gap-4 max-tablet:contents">
@@ -120,13 +139,13 @@ const Header = () => {
                 <ErrorMessage text={error} className="ml-auto px-2 text-sm max-tablet:hidden" />
                 <button
                     onClick={logOut}
-                    className={`header_link text-base italic [font-variant-caps:normal] hover:text-(--warning-text)! ${error ? "" : "ml-auto"} max-tablet:ml-0 max-phone:row-start-1 max-phone:justify-self-end`}
+                    className={`masthead__link text-base italic [font-variant-caps:normal] hover:text-(--warning-text)! ${error ? "" : "ml-auto"} max-tablet:ml-0 max-phone:row-start-1 max-phone:justify-self-end`}
                     style={{ "--delay": "1.45s" } as CSSProperties}
                 >
                     Log out
                 </button>
             </div>
-            <span className="masthead-glint pointer-events-none absolute inset-x-0 bottom-0 h-1" aria-hidden="true"></span>
+            <span className="masthead__glint pointer-events-none absolute inset-x-0 bottom-0 h-1" aria-hidden="true"></span>
         </nav>
     );
 };

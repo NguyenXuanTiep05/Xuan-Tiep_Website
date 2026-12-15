@@ -35,8 +35,9 @@
     line-height: 1.7;
     color: var(--text-lighter);
     caret-color: var(--input-highlight);
-    scrollbar-width: thin;
-    scrollbar-color: var(--highlight) transparent;
+    mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    animation: scroll-fade linear both;
+    animation-timeline: scroll(self);
 }
 
 .notes-editor .vditor-reset:focus {
@@ -74,7 +75,16 @@
     font-size: 1em;
 }
 
-.notes-editor .vditor-ir__node .vditor-ir__marker--heading {
+.notes-editor .vditor-reset > :is(h1, h2, h3, h4, h5, h6)::before {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.notes-editor .vditor-reset > .vditor-ir__node--expand::before {
+    opacity: 1;
+}
+
+.notes-editor .vditor-ir__node--expand .vditor-ir__marker--heading {
     display: inline;
     width: auto;
     height: auto;
@@ -83,6 +93,15 @@
 
 .notes-editor .vditor-reset p {
     margin-bottom: 1em;
+}
+
+.notes-editor .vditor-reset > h1 + p::first-letter {
+    float: left;
+    margin: 0.06em 0.12em 0 0;
+    font-family: var(--font-bodoni), Didot, serif;
+    font-size: 3.5em;
+    line-height: 0.8;
+    color: var(--input-highlight);
 }
 
 .notes-editor .vditor-reset strong {
@@ -121,10 +140,24 @@
 }
 
 .notes-editor .vditor-reset hr {
-    width: 30%;
+    position: relative;
+    display: block;
+    width: 40%;
     height: 1px;
     margin: 2.5em auto;
-    background-color: var(--ornament);
+    overflow: visible;
+    background: linear-gradient(90deg, transparent, var(--ornament) 25%, var(--ornament) 44%, transparent 44% 56%, var(--ornament) 56%, var(--ornament) 75%, transparent);
+}
+
+.notes-editor .vditor-reset hr::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background-color: var(--input-highlight);
+    content: "";
+    transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .notes-editor .vditor-reset code:not(.hljs):not(.highlight-chroma) {

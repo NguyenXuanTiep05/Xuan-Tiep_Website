@@ -1,13 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
-import { formatMoney } from "@/lib/format";
+import { CSSProperties, useEffect, useState } from "react";
+import ModeToggle from "@/components/finance/ModeToggle";
+import Emblem from "@/components/shared/Emblem";
+import { formatMoney, round } from "@/lib/format";
 import { skipShortcut } from "@/lib/shortcuts";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
 const colors = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6", "--chart-7"];
 
 const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses: FinanceChangeDto[] }) => {
-    const [mode, setMode] = useState(false);
+    const [isIncome, setIsIncome] = useState(false);
     const [hovered, setHovered] = useState<string | null>(null);
 
     useEffect(() => {
@@ -16,7 +18,7 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                 return;
             }
             if (e.key.toLowerCase() === "b") {
-                setMode((prev) => !prev);
+                setIsIncome((prev) => !prev);
             }
         };
 
@@ -24,15 +26,16 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
         return () => window.removeEventListener("keydown", handleKey);
     }, []);
 
+    const type = isIncome ? "income" : "expense";
     const totals = new Map<string, number>();
-    for (const record of mode ? income : expenses) {
+    for (const record of isIncome ? income : expenses) {
         const category = record.category ?? "none";
-        totals.set(category, Math.round(((totals.get(category) ?? 0) + Math.abs(record.value)) * 100) / 100);
+        totals.set(category, round((totals.get(category) ?? 0) + Math.abs(record.value)));
     }
     const sorted = [...totals].sort((a, b) => b[1] - a[1]);
     let total = 0;
     for (const [, amount] of sorted) {
-        total = Math.round((total + amount) * 100) / 100;
+        total = round(total + amount);
     }
 
     const gap = sorted.length > 1 ? 0.6 : 0;
@@ -50,33 +53,21 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
         <section className="flex flex-1 min-h-0 flex-col max-laptop:flex-none">
             <h2 className="heading">
                 Breakdown
-                <span className="ml-auto flex gap-1 select-none">
-                    <button
-                        type="button"
-                        onClick={() => setMode(true)}
-                        className={`tag cursor-pointer py-1! font-normal ${mode ? "income-tag" :"text-(--text-muted) hover:bg-(--bg-light)"}`}
-                    >
-                        Income
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setMode(false)}
-                        className={`tag cursor-pointer py-1! font-normal ${!mode ? "expense-tag" :"text-(--text-muted) hover:bg-(--bg-light)"}`}
-                    >
-                        Expense
-                    </button>
-                </span>
+                <ModeToggle income={isIncome} onChange={setIsIncome} className="ml-auto" />
             </h2>
             <div className="flex min-h-0 items-center gap-6 max-phone:flex-col">
                 {total === 0 ? (
-                    <p className="label m-auto py-8">There is no data to show.</p>
+                    <div className="m-auto flex flex-col items-center gap-2.5 py-8">
+                        <Emblem className="emblem-empty size-12 opacity-40" />
+                        <span className="label">There is no data to show.</span>
+                    </div>
                 ) : (
                     <>
                         <div className="relative aspect-square w-40 shrink-0">
                             <svg viewBox="0 0 100 100" className="size-full -rotate-90">
                                 <mask id="breakdown-mask">
                                     <circle
-                                        key={mode ? "income" : "expense"}
+                                        key={type}
                                         cx="50"
                                         cy="50"
                                         r="40"
@@ -103,24 +94,27 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                                             strokeDashoffset={-slice.start}
                                             onMouseEnter={() => setHovered(slice.category)}
                                             onMouseLeave={() => setHovered(null)}
-                                            className={`cursor-pointer transition-all duration-200 ${hovered && slice.category !== hovered ? "opacity-30" : ""}`}
+                                            className={`cursor-pointer transition-all duration-400 ease-(--ease-punch) ${hovered && slice.category !== hovered ? "opacity-30" : ""}`}
                                         />
                                     ))}
                                 </g>
+                                <circle cx="50" cy="50" r="49.6" fill="none" stroke="var(--input-highlight)" strokeWidth="0.5" />
+                                <circle cx="50" cy="50" r="30.4" fill="none" stroke="var(--ornament)" strokeWidth="0.4" />
                             </svg>
                             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                                <span className="label capitalize">{active ? active.category : mode ? "Income" : "Expenses"}</span>
+                                <span className="label capitalize">{active ? active.category : isIncome ? "Income" : "Expenses"}</span>
                                 <span className="num text-base font-semibold">{formatMoney(active ? active.amount : total)}</span>
                                 <span className="label num">{active ? `${Math.round(active.percent)}%` : "CZK"}</span>
                             </div>
                         </div>
-                        <ul className="no-scrollbar flex max-h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto max-phone:w-full">
+                        <ul key={type} className="no-scrollbar flex max-h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto max-phone:w-full">
                             {slices.map((slice, index) => (
                                 <li
                                     key={slice.category}
                                     onMouseEnter={() => setHovered(slice.category)}
                                     onMouseLeave={() => setHovered(null)}
-                                    className={`flex items-center gap-2 px-2 py-1 ${slice.category === hovered ? "bg-(--bg-light)" : ""}`}
+                                    className={`row-in flex items-center gap-2 px-2 py-1 ${slice.category === hovered ? "bg-(--bg-light)" : ""}`}
+                                    style={{ "--i": index } as CSSProperties}
                                 >
                                     <span
                                         className="size-2 shrink-0 rotate-45"

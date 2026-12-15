@@ -3,10 +3,16 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { apiClient } from "@/api/client";
 import ErrorMessage from "@/components/shared/ErrorMessage";
-import Frame from "@/components/shared/Frame";
-import { formatMoney } from "@/lib/format";
+import SummaryCard from "@/components/dashboard/SummaryCard";
+import CountUp from "@/components/shared/CountUp";
+import { amountColor, round, toParam } from "@/lib/format";
+import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
+import FinanceOverviewDto from "@/models/finance/FinanceOverviewDto";
 import FinanceSummaryDto from "@/models/finance/FinanceSummaryDto";
-import "@/assets/FinanceOverview.css";
+
+const latest = (records: FinanceChangeDto[]) => {
+    return [...records].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 3);
+};
 
 const FinanceOverview = ({ children }: { children: React.ReactNode }) => {
     const [data, setData] = useState<FinanceSummaryDto>({
@@ -14,14 +20,24 @@ const FinanceOverview = ({ children }: { children: React.ReactNode }) => {
         totalExpenses: 0,
         currency: "CZK",
     });
+    const [recent, setRecent] = useState<FinanceOverviewDto>();
     const [error, setError] = useState("");
 
     useEffect(() => {
         const controller = new AbortController();
         const load = async () => {
             try {
-                const res = await apiClient.get("/finance/summary", { signal: controller.signal });
-                setData(res.data);
+                const today = new Date();
+                const from = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 90);
+                const [summary, overview] = await Promise.all([
+                    apiClient.get("/finance/summary", { signal: controller.signal }),
+                    apiClient.get("/finance/overview", {
+                        params: { dateFrom: toParam(from), dateTo: toParam(today) },
+                        signal: controller.signal,
+                    }),
+                ]);
+                setData(summary.data);
+                setRecent(overview.data);
             } catch (e) {
                 if (axios.isCancel(e)) {
                     return;
@@ -35,51 +51,38 @@ const FinanceOverview = ({ children }: { children: React.ReactNode }) => {
 
     const income = data.totalIncome;
     const expenses = data.totalExpenses;
-    const currency = data.currency;
-    const balance = Math.round((income + expenses) * 100) / 100;
+    const balance = round(income + expenses);
     const larger = Math.max(income, Math.abs(expenses));
     const incomeWidth = larger === 0 ? 0 : (income * 100) / larger;
     const expensesWidth = larger === 0 ? 0 : (Math.abs(expenses) * 100) / larger;
 
     return (
         <div className="slide-in grid flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] content-center items-center gap-12 max-tablet:grid-cols-2 max-tablet:gap-x-6 max-tablet:gap-y-12 max-phone:grid-cols-1">
-            <Frame className="flex flex-col items-end gap-3.5 px-8 pt-9 pb-7 text-right max-phone:px-6">
-                <h2 className="plaque">Income</h2>
-                <p className="num text-2xl font-semibold text-(--success-text)">
-                    {formatMoney(income)}
-                    <span className="ml-2 font-sans text-base font-normal text-(--text-muted)">{currency}</span>
-                </p>
-                <div className="flex h-1.5 w-full justify-end overflow-hidden bg-(--bg-light)">
-                    <div
-                        className="fill h-full bg-(--color-positive)"
-                        style={{ width: `${incomeWidth}%`, transformOrigin: "right" }}
-                    ></div>
-                </div>
-            </Frame>
+            <SummaryCard
+                income
+                total={income}
+                currency={data.currency}
+                width={incomeWidth}
+                records={recent && latest(recent.income)}
+            />
             <section className="flex flex-col items-center gap-3 max-tablet:order-first max-tablet:col-span-2 max-phone:col-span-1">
                 {children}
                 <ErrorMessage text={error} />
                 <div className="flex min-w-64 flex-col items-center gap-0.5 border-t border-(--border) pt-3">
                     <span className="label text-base">Balance</span>
-                    <p className={`num text-3xl font-semibold ${balance >= 0 ? "text-(--success-text)" : "text-(--warning-text)"}`}>
-                        {formatMoney(balance)}
-                        <span className="ml-2 font-sans text-base font-normal text-(--text-muted)">{currency}</span>
+                    <p className={`num text-3xl font-semibold ${amountColor(balance)}`}>
+                        <CountUp value={balance} />
+                        <span className="ml-2 font-sans text-base font-normal text-(--text-muted)">{data.currency}</span>
                     </p>
                 </div>
             </section>
-            <Frame className="flex flex-col items-start gap-3.5 px-8 pt-9 pb-7 max-phone:px-6">
-                <h2 className="plaque">Expenses</h2>
-                <p className="num text-2xl font-semibold text-(--warning-text)">
-                    {formatMoney(expenses)}
-                    <span className="ml-2 font-sans text-base font-normal text-(--text-muted)">{currency}</span>
-                </p>
-                <div className="h-1.5 w-full overflow-hidden bg-(--bg-light)">
-                    <div
-                        className="fill h-full bg-(--color-negative)"
-                        style={{ width: `${expensesWidth}%` }}
-                    ></div>
-                </div>
-            </Frame>
+            <SummaryCard
+                income={false}
+                total={expenses}
+                currency={data.currency}
+                width={expensesWidth}
+                records={recent && latest(recent.expenses)}
+            />
         </div>
     );
 };

@@ -1,14 +1,14 @@
 @reference "../app/global.css";
 
 @layer components {
-    .header_link {
-        @apply relative flex shrink-0 items-center px-3 py-1.5 whitespace-nowrap text-lg tracking-wide text-(--text-muted) cursor-pointer transition-colors duration-100 hover:text-(--text) focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--input-highlight) after:absolute after:inset-x-3 after:bottom-0 after:h-px after:scale-x-0 after:bg-(--input-highlight) after:transition-transform after:duration-(--duration) after:ease-(--ease-emphasized) after:content-[''] hover:after:scale-x-100 max-phone:justify-self-center max-phone:px-1.5 max-phone:text-base;
+    .masthead__link {
+        @apply relative flex shrink-0 items-center px-3 py-1.5 whitespace-nowrap text-lg tracking-wide text-(--text-muted) cursor-pointer transition-colors duration-100 hover:text-(--text) focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--input-highlight) after:absolute after:inset-x-3 after:bottom-0 after:h-px after:scale-x-0 after:bg-(--input-highlight) after:transition-transform after:duration-400 after:ease-(--ease-punch) after:content-[''] hover:after:scale-x-100 max-phone:justify-self-center max-phone:px-1.5 max-phone:text-base;
 
         font-variant-caps: small-caps;
     }
 
-    .header_link.active {
-        @apply text-(--input-highlight) after:scale-x-100;
+    .masthead__link--active {
+        @apply text-(--input-highlight) hover:text-(--input-highlight);
     }
 
     .masthead::after {
@@ -16,35 +16,38 @@
     }
 }
 
-.masthead-home .emblem-petal,
-.masthead-home .emblem-fall-left,
-.masthead-home .emblem-fall-right {
+.masthead__home .emblem-petal,
+.masthead__home .emblem-fall-left,
+.masthead__home .emblem-fall-right {
     transform-origin: 24px 21px;
-    transition: transform var(--duration) var(--ease-emphasized);
+    transition: transform 0.45s var(--ease-punch);
 }
 
-.masthead-home .emblem-leaf {
+.masthead__home .emblem-leaf {
     transform-origin: 22px 33px;
-    transition: transform var(--duration) var(--ease-emphasized);
+    transition: transform 0.45s var(--ease-punch);
 }
 
-.masthead-home:hover .emblem-petal {
+.masthead__home:hover .emblem-petal {
     transform: translateY(-1.5px) scale(1.14);
 }
 
-.masthead-home:hover .emblem-fall-left {
+.masthead__home:hover .emblem-fall-left {
     transform: rotate(-10deg);
+    transition-delay: 40ms;
 }
 
-.masthead-home:hover .emblem-fall-right {
+.masthead__home:hover .emblem-fall-right {
     transform: rotate(10deg);
+    transition-delay: 40ms;
 }
 
-.masthead-home:hover .emblem-leaf {
+.masthead__home:hover .emblem-leaf {
     transform: rotate(-7deg);
+    transition-delay: 90ms;
 }
 
-.masthead-home:hover .emblem-glint {
+.masthead__home:hover .emblem-glint {
     animation: glint-up 0.9s ease-out 0.1s;
 }
 
@@ -56,13 +59,13 @@
     animation: grow var(--duration-slow) var(--ease-emphasized) 1s backwards;
 }
 
-.intro .masthead-glint {
+.intro .masthead__glint {
     background-image: linear-gradient(90deg, transparent 45%, var(--glint) 50%, transparent 55%);
     background-size: 300% 100%;
     animation: glint 1.3s ease-in-out 2.2s both;
 }
 
-.intro .intro-emblem {
+.intro .masthead__emblem {
     animation: emblem-rise 1.5s var(--ease-emphasized) backwards;
 }
 
@@ -79,7 +82,7 @@
 .intro .emblem-leaf {
     transform-box: fill-box;
     transform-origin: 50% 100%;
-    animation: pop 0.45s var(--ease-emphasized) 0.55s backwards;
+    animation: pop 0.5s var(--ease-punch) 0.55s backwards;
 }
 
 .intro .emblem-leaf {
@@ -87,11 +90,11 @@
     animation-delay: 0.65s;
 }
 
-.intro .intro-name {
+.intro .masthead__name {
     animation: fade-in 0.45s ease-out 1.35s backwards;
 }
 
-.intro .header_link {
+.intro .masthead__link {
     animation: fade-in 0.45s ease-out var(--delay) backwards;
 }
 
@@ -109,13 +112,13 @@
     animation: shrink 0.5s cubic-bezier(0.4, 0, 1, 1) 0.3s forwards;
 }
 
-.outro .header_link,
-.outro .intro-name,
+.outro .masthead__link,
+.outro .masthead__name,
 .outro .content-wrapper {
     animation: fade-out 0.3s ease-in forwards;
 }
 
-.outro .intro-emblem {
+.outro .masthead__emblem {
     animation: emblem-sink 0.8s var(--ease-emphasized) 0.4s forwards;
 }
 

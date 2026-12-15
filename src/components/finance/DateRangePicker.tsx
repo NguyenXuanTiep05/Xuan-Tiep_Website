@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Popover from "@/components/shared/Popover";
 
 const weekDays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
@@ -17,6 +18,8 @@ const DateRangePicker = ({
     onChange: (from: Date, to: Date) => void;
 }) => {
     const [open, setOpen] = useState(false);
+    const [closing, setClosing] = useState(false);
+    const [direction, setDirection] = useState("");
     const [draftFrom, setDraftFrom] = useState(from);
     const [draftTo, setDraftTo] = useState<Date | null>(to);
     const [view, setView] = useState(from);
@@ -28,12 +31,12 @@ const DateRangePicker = ({
         }
         const handleClick = (e: MouseEvent) => {
             if (!boxRef.current?.contains(e.target as Node)) {
-                setOpen(false);
+                setClosing(true);
             }
         };
         const handleKey = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
-                setOpen(false);
+                setClosing(true);
             }
         };
 
@@ -47,12 +50,13 @@ const DateRangePicker = ({
 
     const toggle = () => {
         if (open) {
-            setOpen(false);
+            setClosing(true);
             return;
         }
         setDraftFrom(from);
         setDraftTo(to);
         setView(new Date(from.getFullYear(), from.getMonth(), 1));
+        setDirection("");
         setOpen(true);
     };
 
@@ -78,8 +82,21 @@ const DateRangePicker = ({
             return;
         }
         onChange(draftFrom, draftTo);
-        setOpen(false);
+        setClosing(true);
     };
+
+    const changeMonth = (step: number) => {
+        setDirection(step > 0 ? "next" : "prev");
+        setView(new Date(view.getFullYear(), view.getMonth() + step, 1));
+    };
+
+    let slide = "";
+    if (direction === "next") {
+        slide = "animate-[month-next_0.3s_var(--ease-punch)]";
+    }
+    if (direction === "prev") {
+        slide = "animate-[month-prev_0.3s_var(--ease-punch)]";
+    }
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -102,12 +119,19 @@ const DateRangePicker = ({
                 {formatDate(to)}
             </button>
             {open && (
-                <div className="animate-slide-in absolute left-1/2 top-full z-20 mt-1 w-80 -translate-x-1/2 border border-(--border) bg-(--bg) text-left select-none">
+                <Popover
+                    closing={closing}
+                    onClosed={() => {
+                        setOpen(false);
+                        setClosing(false);
+                    }}
+                    className="left-1/2 w-80 -translate-x-1/2 text-left [--arrow:50%]"
+                >
                     <div className="flex items-center justify-between border-b border-(--border) px-1 py-1">
                         <button
                             type="button"
                             className="btn btn-sm px-2!"
-                            onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
+                            onClick={() => changeMonth(-1)}
                         >
                             ‹
                         </button>
@@ -117,17 +141,19 @@ const DateRangePicker = ({
                         <button
                             type="button"
                             className="btn btn-sm px-2!"
-                            onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
+                            onClick={() => changeMonth(1)}
                         >
                             ›
                         </button>
                     </div>
-                    <div className="grid grid-cols-7 p-2">
+                    <div className="grid grid-cols-7 px-2 pt-2">
                         {weekDays.map((day) => (
                             <span key={day} className="label py-1.5 text-center">
                                 {day}
                             </span>
                         ))}
+                    </div>
+                    <div key={view.getTime()} className={`grid grid-cols-7 px-2 pb-2 ${slide}`}>
                         {days.map((day) => {
                             const time = day.getTime();
                             let className = "text-(--text-lighter) hover:bg-(--bg-hover)";
@@ -138,7 +164,7 @@ const DateRangePicker = ({
                                 className = "text-(--input-highlight) hover:bg-(--bg-hover)";
                             }
                             if (draftTo && time > draftFrom.getTime() && time < draftTo.getTime()) {
-                                className = "bg-(--input-highlight)/20 text-(--text) hover:bg-(--input-highlight)/35";
+                                className = "bg-(--input-highlight)/10 text-(--text) hover:bg-(--input-highlight)/20";
                             }
                             if (time === draftFrom.getTime() || time === draftTo?.getTime()) {
                                 className = "bg-(--input-highlight) font-semibold text-(--bg-dark)";
@@ -159,7 +185,7 @@ const DateRangePicker = ({
                         <button type="button" className="btn mr-auto" onClick={clear}>
                             Clear
                         </button>
-                        <button type="button" className="btn" onClick={() => setOpen(false)}>
+                        <button type="button" className="btn" onClick={() => setClosing(true)}>
                             Cancel
                         </button>
                         <button
@@ -171,7 +197,7 @@ const DateRangePicker = ({
                             Apply
                         </button>
                     </div>
-                </div>
+                </Popover>
             )}
         </div>
     );

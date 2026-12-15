@@ -3,22 +3,43 @@
 import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
+import { round } from "@/lib/format";
 import { skipShortcut } from "@/lib/shortcuts";
 
-const numerals = [
-    "XII",
-    "I",
-    "II",
-    "III",
-    "IIII",
-    "V",
-    "VI",
-    "VII",
-    "VIII",
-    "IX",
-    "X",
-    "XI",
-];
+const numerals = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+
+const face = (
+    <>
+        <circle cx={50} cy={50} r={49} fill="var(--bg)" stroke="var(--input-highlight)" strokeWidth={0.8} />
+        <circle cx={50} cy={50} r={47} fill="none" stroke="var(--ornament)" strokeWidth={0.4} />
+        {Array.from({ length: 60 }, (_, i) => {
+            const isHour = i % 5 === 0;
+            return (
+                <line
+                    key={i}
+                    x1={50}
+                    y1={5}
+                    x2={50}
+                    y2={isHour ? 9 : 7}
+                    stroke={isHour ? "var(--input-highlight)" : "var(--text-muted)"}
+                    strokeWidth={isHour ? 1 : 0.4}
+                    transform={`rotate(${i * 6} 50 50)`}
+                />
+            );
+        })}
+        <g className="font-display" fill="var(--text)" fontSize={7.5} textAnchor="middle" dominantBaseline="central">
+            {numerals.map((numeral, i) => (
+                <text
+                    key={numeral}
+                    x={round(50 + 33 * Math.sin((i * Math.PI) / 6))}
+                    y={round(50 - 33 * Math.cos((i * Math.PI) / 6))}
+                >
+                    {numeral}
+                </text>
+            ))}
+        </g>
+    </>
+);
 
 const forward = (prev: number, next: number) => {
     const delta = (((next - prev) % 360) + 360) % 360;
@@ -49,12 +70,21 @@ const Clock = ({
     });
     const [isLoaded, setIsLoaded] = useState(false);
     const [time, setTime] = useState(new Date());
+    const [focusStart, setFocusStart] = useState(0);
 
-    const focusMode = (next: boolean) => {
+    const focusMode = async (next: boolean) => {
+        if (!next && document.fullscreenElement) {
+            document.exitFullscreen();
+            return;
+        }
+        if (next) {
+            await document.documentElement.requestFullscreen().catch(() => undefined);
+        }
         const update = () => {
             flushSync(() => {
                 setFocus(next);
                 setTimeVisible(!next);
+                setFocusStart(time.getTime());
             });
         };
         if (!("startViewTransition" in document)) {
@@ -76,13 +106,47 @@ const Clock = ({
         }
     });
 
+    const handleFullscreen = useEffectEvent(() => {
+        if (!document.fullscreenElement && focus) {
+            focusMode(false);
+        }
+    });
+
     useEffect(() => {
         if (!showFocus) {
             return;
         }
         window.addEventListener("keydown", handleKey);
-        return () => window.removeEventListener("keydown", handleKey);
+        document.addEventListener("fullscreenchange", handleFullscreen);
+        return () => {
+            window.removeEventListener("keydown", handleKey);
+            document.removeEventListener("fullscreenchange", handleFullscreen);
+        };
     }, [showFocus]);
+
+    const seconds = Math.floor((time.getTime() - focusStart) / 1000);
+    const hours = Math.floor(seconds / 3600);
+    const minutesAndSeconds = `${String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+    const focusTime = hours > 0 ? `${hours}:${minutesAndSeconds}` : minutesAndSeconds;
+
+    useEffect(() => {
+        if (!focus) {
+            return;
+        }
+        const title = document.title;
+        return () => {
+            document.title = title;
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+        };
+    }, [focus]);
+
+    useEffect(() => {
+        if (focus) {
+            document.title = `${focusTime} · Focus`;
+        }
+    }, [focus, focusTime]);
 
     useEffect(() => {
         let timeoutId: ReturnType<typeof setTimeout>;
@@ -127,71 +191,11 @@ const Clock = ({
                 role="img"
                 onDoubleClick={() => setTimeVisible((prev) => !prev)}
             >
-                <circle
-                    cx={50}
-                    cy={50}
-                    r={49}
-                    fill="var(--bg)"
-                    stroke="var(--input-highlight)"
-                    strokeWidth={0.8}
-                />
-                <circle
-                    cx={50}
-                    cy={50}
-                    r={47}
-                    fill="none"
-                    stroke="var(--ornament)"
-                    strokeWidth={0.4}
-                />
-                {Array.from({ length: 60 }, (_, i) => {
-                    const isHour = i % 5 === 0;
-                    return (
-                        <line
-                            key={i}
-                            x1={50}
-                            y1={5}
-                            x2={50}
-                            y2={isHour ? 9 : 7}
-                            stroke={
-                                isHour
-                                    ? "var(--input-highlight)"
-                                    : "var(--text-muted)"
-                            }
-                            strokeWidth={isHour ? 1 : 0.4}
-                            transform={`rotate(${i * 6} 50 50)`}
-                        />
-                    );
-                })}
-                <g
-                    className="font-display"
-                    fill="var(--text)"
-                    fontSize={7.5}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                >
-                    {numerals.map((numeral, i) => (
-                        <text
-                            key={numeral}
-                            x={
-                                Math.round(
-                                    (50 + 33 * Math.sin((i * Math.PI) / 6)) *
-                                        100,
-                                ) / 100
-                            }
-                            y={
-                                Math.round(
-                                    (50 - 33 * Math.cos((i * Math.PI) / 6)) *
-                                        100,
-                                ) / 100
-                            }
-                        >
-                            {numeral}
-                        </text>
-                    ))}
-                </g>
+                {face}
                 {isLoaded && (
                     <g>
                         <g
+                            className="clock-hand"
                             stroke="var(--text)"
                             fill="none"
                             style={handStyle(angles.hour)}
@@ -218,6 +222,7 @@ const Clock = ({
                             />
                         </g>
                         <g
+                            className="clock-hand"
                             stroke="var(--text-lighter)"
                             fill="none"
                             style={handStyle(angles.minute)}
@@ -243,7 +248,7 @@ const Clock = ({
                                 strokeWidth={0.9}
                             />
                         </g>
-                        <g style={handStyle(angles.second)}>
+                        <g className="clock-hand" style={handStyle(angles.second)}>
                             <line
                                 x1={50}
                                 y1={6}
@@ -270,9 +275,15 @@ const Clock = ({
                     {isLoaded && time.toLocaleTimeString()}
                 </div>
             )}
+            {focus && (
+                <div className="mt-4 flex flex-col items-center gap-1">
+                    <span className="label text-base">Focused for</span>
+                    <span className="num text-4xl text-(--text-lighter)">{focusTime}</span>
+                </div>
+            )}
             {showFocus && (
                 <button
-                    className="btn btn-sm absolute top-3 right-3 bg-transparent text-(--text-muted)"
+                    className={`btn btn-sm bg-transparent text-(--text-muted) ${focus ? "absolute top-3 right-3" : "mt-2"}`}
                     onClick={() => focusMode(!focus)}
                     title={focus ? "Leave focus mode" : "Focus mode"}
                 >

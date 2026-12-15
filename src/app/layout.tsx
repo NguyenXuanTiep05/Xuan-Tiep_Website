@@ -29,7 +29,7 @@ const garamond = localFont({
 });
 
 export const metadata: Metadata = {
-    title: "Xuan Tiep Website",
+    title: { default: "Xuan Tiep", template: "%s · Xuan Tiep" },
     icons: {
         icon: [
             {

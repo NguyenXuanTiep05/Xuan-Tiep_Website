@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+    <defs>
+        <g id="lily">
+            <path d="M24 5C28.5 10 28.5 17 24 21C19.5 17 19.5 10 24 5Z" fill="#c9a45c" />
+            <g fill="none" stroke="#c9a45c" stroke-width="1.2">
+                <path d="M24 21C19 17 11 17 7 22C12 24 19 24 24 21Z" />
+                <path d="M24 21C29 17 37 17 41 22C36 24 29 24 24 21Z" />
+                <path d="M24 21C24 29 19 33 21 39C22.5 43 27 44 29 42" />
+            </g>
+            <path d="M22 33C27 30 33 31 37 27C33 34 27 35 22 33Z" fill="#8a6d3b" />
+        </g>
+    </defs>
+    <g opacity="0.022">
+        <use href="#lily" x="6" y="6" />
+        <use href="#lily" x="86" y="86" />
+    </g>
+</svg>

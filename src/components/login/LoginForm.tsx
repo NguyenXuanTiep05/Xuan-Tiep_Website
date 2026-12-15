@@ -40,9 +40,10 @@ const LoginForm = () => {
             const x = window.innerWidth / 2 - rect.left - rect.width / 2;
             const y = window.innerHeight / 2 - 6 - rect.top - rect.height / 2;
             const scale = 144 / rect.width;
+            const easing = getComputedStyle(document.documentElement).getPropertyValue("--ease-emphasized");
             emblem.animate(
                 [{ transform: "none" }, { transform: `translate(${x}px, ${y}px) scale(${scale})` }],
-                { duration: 700, delay: 250, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "forwards" },
+                { duration: 700, delay: 250, easing, fill: "forwards" },
             );
             document.getElementById("login-form")?.classList.add("handoff");
             document.querySelectorAll(".panel-left, .panel-right").forEach((element) => {
@@ -98,7 +99,7 @@ const LoginForm = () => {
                 <button
                     type="submit"
                     id="login-btn"
-                    className="primary-btn btn mt-2 py-2"
+                    className={`primary-btn btn mt-2 py-2 ${submitting ? "saving" : ""}`}
                     disabled={submitting}
                 >
                     {submitting ? "Verifying..." : "Continue"}
