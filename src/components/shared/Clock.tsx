@@ -14,19 +14,21 @@ const layers = [
 ];
 
 const gears = [
-    { teeth: 20, size: 1, spokes: 6, x: 50, y: 50, phase: 0, duration: 50, reverse: false, layer: 0 },
-    { teeth: 18, size: 1, spokes: 5, x: 58.03, y: 32.78, phase: 132.78, duration: 45, reverse: true, layer: 0 },
-    { teeth: 14, size: 1, spokes: 5, x: 33.26, y: 47.05, phase: 11.43, duration: 35, reverse: true, layer: 0 },
-    { teeth: 16, size: 1, spokes: 5, x: 63.79, y: 61.57, phase: 236.25, duration: 40, reverse: true, layer: 0 },
-    { teeth: 12, size: 1, spokes: 4, x: 28.81, y: 59.26, phase: 300, duration: 30, reverse: false, layer: 0 },
-    { teeth: 12, size: 1, spokes: 4, x: 51.66, y: 68.57, phase: 350, duration: 30, reverse: false, layer: 0 },
-    { teeth: 10, size: 0.7, spokes: 3, x: 58.03, y: 32.78, phase: 0, duration: 45, reverse: true, layer: 1 },
-    { teeth: 16, size: 0.7, spokes: 4, x: 48.93, y: 32.78, phase: 11.25, duration: 72, reverse: false, layer: 1 },
-    { teeth: 10, size: 0.7, spokes: 3, x: 63.79, y: 61.57, phase: 0, duration: 40, reverse: true, layer: 1 },
+    { teeth: 60, size: 0.2652, spokes: 5, x: 41.26, y: 50.44, phase: 0, speed: -0.6, layer: 0 },
+    { teeth: 30, size: 0.625, spokes: 5, x: 59.5, y: 58.12, phase: 0, speed: -1 / 30, layer: 0 },
+    { teeth: 20, size: 0.9, spokes: 5, x: 52.96, y: 43.66, phase: 0, speed: -9, layer: 0 },
+    { teeth: 10, size: 0.625, spokes: 3, x: 50, y: 50, phase: 324.16, speed: 0.1, layer: 1 },
+    { teeth: 6, size: 0.2652, spokes: 0, x: 50, y: 50, phase: 118.51, speed: 6, layer: 1 },
+    { teeth: 32, size: 0.625, spokes: 4, x: 50, y: 50, phase: 0, speed: 1 / 120, layer: 0 },
+    { teeth: 36, size: 0.4167, spokes: 3, x: 50, y: 50, phase: 0, speed: 0.1, layer: 1 },
+    { teeth: 12, size: 0.7, spokes: 4, x: 50, y: 50, phase: 0, speed: 6, layer: 0 },
+    { teeth: 6, size: 0.4167, spokes: 0, x: 41.26, y: 50.44, phase: 309.96, speed: -0.6, layer: 1 },
+    { teeth: 8, size: 0.625, spokes: 3, x: 59.5, y: 58.12, phase: 0.2, speed: -1 / 30, layer: 1 },
+    { teeth: 8, size: 0.7, spokes: 3, x: 52.96, y: 43.66, phase: 355, speed: -9, layer: 1 },
 ];
 
 const tear =
-    "M61.9 49.3 L63.9 50.2 L65.8 51.7 L67 52.8 L68.4 53.5 L69.9 56 L70.8 59.1 L72.3 60.8 L73.5 61.7 L73.3 62.8 L72.9 63.6 L73 64.6 L72.8 65.8 L73.5 66.5 L74.5 67.2 L75.3 68.1 L75.9 68.8 L75.1 68.6 L74.3 68.4 L73.3 67.6 L72 66.9 L71.2 67.4 L70 68.6 L69 69.1 L68.3 69.3 L66.3 69.5 L64.9 69.6 L62.8 70.2 L60.9 70.1 L60 71 L59.6 71.8 L58.8 73.1 L58.1 73.8 L57.3 74.2 L56.1 74.8 L54.4 75.1 L52.8 76.1 L52.5 74.9 L52.3 74.1 L52 72.9 L51.4 71.2 L50.7 72.5 L50.6 73.7 L50.8 74.8 L50.6 76.2 L50.4 75.8 L50 75.5 L49.1 75.2 L48.6 74.8 L48.4 70.3 L47.5 66.2 L46.5 63.5 L45.8 61.7 L45.3 61.5 L44.8 61.1 L44.3 60.6 L43.9 60.4 L43.7 60 L43.3 59.4 L43.2 59.1 L42.9 58.8 L41.9 60.4 L40.9 61.1 L39.6 62 L38.6 63.1 L39.8 61.7 L40.4 60.6 L41.1 59.6 L42.5 58.5 L42.2 57.9 L41.9 57.5 L41.8 57.2 L41.6 56.9 L40.2 56.4 L39.3 56 L38.8 55.6 L38.1 55.2 L35.3 55.5 L31.2 54.8 L26 55.9 L21.3 57.9 L22.2 54.9 L22.7 53.3 L24 51.2 L24.3 49.9 L26 49.9 L27.9 49.3 L29.1 49.2 L30.3 49.1 L28.3 48.4 L26.7 48.3 L25.8 47.9 L24.4 47.7 L24.3 47.4 L24.1 46.8 L24 46.1 L23.9 45.8 L25.6 44.6 L26.4 43.7 L27.1 41.9 L29.5 39.5 L31.7 38.9 L34 39.2 L35.5 39.4 L36.9 39.5 L38.1 39.6 L39.3 39.7 L40.1 39.8 L41.1 40.1 L38.9 37.7 L37.8 35.7 L37.3 34.4 L35.9 32.7 L37 33.8 L38.5 34.6 L40 36.8 L41.6 39.6 L42.2 39.9 L42.6 40.1 L43.5 40.4 L44.4 40.8 L45 40.1 L45.4 39.1 L45.7 37.7 L46.2 36.6 L46.9 34.2 L47.3 31.8 L47.3 28.4 L48.1 25.7 L49.2 24.7 L51.1 23.7 L51.8 23.4 L52.7 22.7 L53.3 24.3 L53.3 25.6 L53.3 26.7 L53.1 27.8 L53.9 26.5 L54.1 25.2 L54.6 24.4 L55 23 L55.9 22.6 L56.4 22.1 L57.4 21.5 L58.4 21.2 L59.8 21.6 L61.3 21.5 L63 21.7 L64.3 21.6 L65.6 23.9 L66.4 25.9 L66.7 28.2 L68 30.6 L69.3 29.8 L70.4 29.1 L71.6 28.3 L72.8 27.5 L71.9 28.4 L71.2 29 L70 30.1 L68.9 31.6 L69 32.1 L69.2 33 L69.3 33.6 L69.4 34 L67.3 37.2 L65.9 40.4 L64 42.8 L61.5 45.6 L61.8 46.4 L61.8 46.8 L61.8 47.2 L61.9 47.7 L61.9 48 L61.9 48.3 L61.9 48.8Z";
+    "M62.2 49.3 L62.5 49.9 L62.5 50.5 L63.2 51.3 L63.3 52.2 L64.1 53.3 L64.9 54.5 L65.8 56 L66.6 57.2 L66.8 58.1 L66.5 58.6 L66.6 59.5 L66.3 60.2 L65.5 60.9 L65 61.5 L64.1 61.6 L63.6 62.3 L63.6 63.2 L63.5 64.2 L63.1 65 L67.5 69.1 L63.6 64.5 L62.9 66 L61.9 65.8 L60.8 65.6 L59.3 65.2 L63.6 70.4 L61 66 L58.4 65.3 L57.4 65.7 L56.7 66.1 L55.7 66.3 L54.6 66.8 L53.6 65.1 L52.9 63.4 L51.9 61.8 L51.1 60.1 L50.8 60.4 L50.2 60.6 L49.9 61 L50.3 66.4 L50.5 61.1 L49.3 61.4 L48.7 61.3 L48.1 60.5 L47.8 60.5 L47.1 59.9 L46.7 59.4 L46.7 59.1 L46.3 58.5 L46 58.1 L45 58.6 L44.7 58.6 L44 59.2 L43.1 59.6 L43.4 59.1 L43.1 58 L43.2 57.5 L43.3 56.8 L41.6 57.1 L40.3 57.5 L38.7 57.3 L37.3 57.7 L37.1 57.2 L37.5 56.9 L37.5 56.1 L37.5 55.6 L36.6 54.8 L36 54 L35.6 52.8 L34.7 52.2 L34.6 51.6 L34.2 51.6 L34.3 50.9 L34 50.7 L34.6 49.7 L35.2 48.5 L36 47.9 L36.7 46.8 L37.7 46.4 L38.5 46.2 L39.2 46 L40 45.6 L39.2 44.6 L39.2 44 L38.7 43.1 L36.3 42.8 L39.3 44.2 L38 42.1 L39.4 42.5 L40.8 42.8 L42.1 43 L43.6 43.5 L43.5 42.8 L43.3 42.1 L42.7 41.7 L42.5 40.8 L43 40.3 L43.7 39.2 L44.2 38.7 L44.7 37.9 L45 37.1 L45.9 36.8 L46 36.2 L46.7 35.6 L47.1 36.3 L47.9 36.9 L48.3 37.1 L48.8 37.9 L49.5 38.1 L49.9 38.1 L50.8 38.4 L51.2 38.4 L53.3 34.6 L55 31.2 L56.8 27.3 L58.9 23.7 L60 23.6 L60.7 24 L61.4 23.7 L62.5 23.9 L62.9 25.1 L63.5 26.4 L64 27.2 L64.3 28.6 L63.4 31.5 L62.9 34.5 L62 37.8 L61.1 40.9 L61.4 41.4 L61.1 41.9 L61.4 42.4 L61.5 43.2 L61.5 44.1 L61.4 44.6 L61.3 45.7 L61.1 46.2 L61.5 46.5 L62.1 47 L63.2 47.7 L63.6 48.1 L63 48.7 L62.8 48.9 L62.7 49.2Z";
 
 const drawGear = (gear: (typeof gears)[number], index: number) => {
     const step = (2 * Math.PI) / gear.teeth;
@@ -54,8 +56,7 @@ const drawGear = (gear: (typeof gears)[number], index: number) => {
                 stroke={layer.stroke}
                 strokeWidth={0.3}
                 style={{
-                    animationDuration: `${gear.duration}s`,
-                    animationDirection: gear.reverse ? "reverse" : "normal",
+                    transform: `rotate(calc(var(--tick) * ${gear.speed}deg))`,
                 }}
             >
                 {Array.from({ length: gear.spokes }, (_, i) => (
@@ -78,7 +79,7 @@ const drawGear = (gear: (typeof gears)[number], index: number) => {
     );
 };
 
-const face = (
+const back = (
     <>
         <defs>
             <mask id="clock-window" maskUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
@@ -97,7 +98,39 @@ const face = (
             </filter>
         </defs>
         <circle cx={50} cy={50} r={49} fill="var(--bg-dark)" stroke="var(--input-highlight)" strokeWidth={0.8} />
+    </>
+);
+
+const movement = (
+    <>
         {gears.map(drawGear)}
+        <g transform="translate(58.03 32.78) rotate(25)">
+            <g className="clock-gear" style={{ transform: "rotate(calc(var(--beat) * -5deg))" }}>
+                <path
+                    d="M-3.9 3 L0 0 L3.9 3 M0 0 L0 -5 M-0.7 -5.8 L-0.5 -5 L0.5 -5 L0.7 -5.8"
+                    fill="none"
+                    stroke="var(--glint)"
+                    strokeWidth={0.6}
+                />
+                <path d="M-3.9 3 L-3.7 3.8 M3.9 3 L3.7 3.8" stroke="var(--warning-text)" strokeWidth={0.8} />
+                <circle r={0.7} fill="var(--glint)" />
+            </g>
+        </g>
+        <g transform="translate(60.9 26.62) rotate(115)">
+            <g className="clock-balance" fill="none" stroke="var(--input-highlight)">
+                <circle r={4.5} strokeWidth={0.8} />
+                {[60, 180, 300].map((angle) => (
+                    <line key={angle} x2={4.5} strokeWidth={0.5} transform={`rotate(${angle})`} />
+                ))}
+                <circle r={1} fill="var(--input-highlight)" strokeWidth={0.3} />
+                <circle cx={1.4} r={0.3} fill="var(--warning-text)" stroke="none" />
+            </g>
+        </g>
+    </>
+);
+
+const dial = (
+    <>
         <g filter="url(#clock-shadow)">
             <g mask="url(#clock-window)">
                 <circle cx={50} cy={50} r={48.6} fill="var(--bg-light)" />
@@ -137,7 +170,7 @@ const face = (
 );
 
 const forward = (prev: number, next: number) => {
-    const delta = (((next - prev) % 360) + 360) % 360;
+    const delta = (((next - prev) % 43200) + 43200) % 43200;
     return prev + delta;
 };
 
@@ -158,13 +191,9 @@ const Clock = ({
 }) => {
     const [focus, setFocus] = useState(false);
     const [timeVisible, setTimeVisible] = useState(showDTime);
-    const [angles, setAngles] = useState({
-        hour: 0,
-        minute: 0,
-        second: 0,
-    });
     const [isLoaded, setIsLoaded] = useState(false);
     const [time, setTime] = useState(new Date());
+    const [ticks, setTicks] = useState(0);
     const [focusStart, setFocusStart] = useState(0);
 
     const focusMode = async (next: boolean) => {
@@ -249,15 +278,8 @@ const Clock = ({
         const tick = () => {
             const date = new Date();
             setTime(date);
-            const seconds = date.getSeconds();
-            const minutes = date.getMinutes();
-            const hours = (date.getHours() % 12) + minutes / 60;
-
-            setAngles((prev) => ({
-                second: forward(prev.second, seconds * 6),
-                minute: forward(prev.minute, minutes * 6),
-                hour: forward(prev.hour, hours * 30),
-            }));
+            const next = (date.getHours() % 12) * 3600 + date.getMinutes() * 60 + date.getSeconds();
+            setTicks((prev) => forward(prev, next));
             setIsLoaded(true);
             timeoutId = setTimeout(tick, 1000 - date.getMilliseconds());
         };
@@ -270,8 +292,10 @@ const Clock = ({
         transform: `rotate(${deg}deg)`,
         transformOrigin: "50px 50px",
         transformBox: "view-box",
-        transition: "transform 110ms cubic-bezier(.25,2.6,.5,1)",
+        transition: "transform 110ms var(--ease-punch)",
     });
+
+    const beat = ticks % 2 === 0 ? 1 : -1;
 
     return (
         <div
@@ -283,10 +307,13 @@ const Clock = ({
                 width={clockSize}
                 height={clockSize}
                 className={svgClassName}
+                style={{ "--tick": ticks, "--beat": beat, "--swing": beat === 1 ? "swing-right" : "swing-left" } as CSSProperties}
                 role="img"
                 onDoubleClick={() => setTimeVisible((prev) => !prev)}
             >
-                {face}
+                {back}
+                {isLoaded && movement}
+                {dial}
                 {isLoaded && (
                     <g>
                         <g
@@ -294,7 +321,7 @@ const Clock = ({
                             fill="var(--text)"
                             stroke="var(--bg-dark)"
                             strokeWidth={0.3}
-                            style={handStyle(angles.hour)}
+                            style={handStyle(ticks / 120)}
                         >
                             <path
                                 d="M50 23 L50.2 26.6 L51.9 33.9 C51.1 34.7 50.7 35.9 50.6 38 L50.6 50 L50.3 55 L49.7 55 L49.4 50 L49.4 38 C49.3 35.9 48.9 34.7 48.1 33.9 L49.8 26.6 Z"
@@ -305,13 +332,13 @@ const Clock = ({
                             fill="var(--text-lighter)"
                             stroke="var(--bg-dark)"
                             strokeWidth={0.3}
-                            style={handStyle(angles.minute)}
+                            style={handStyle(ticks / 10)}
                         >
                             <path
                                 d="M50 6 L50.15 11.6 L51.5 22.5 C50.9 23.4 50.55 24.9 50.45 27.5 L50.45 50 L50.25 57 L49.75 57 L49.55 50 L49.55 27.5 C49.45 24.9 49.1 23.4 48.5 22.5 L49.85 11.6 Z"
                             />
                         </g>
-                        <g className="clock-hand" style={handStyle(angles.second)}>
+                        <g className="clock-hand" style={handStyle(ticks * 6)}>
                             <line
                                 x1={50}
                                 y1={6}

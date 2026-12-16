@@ -23,12 +23,24 @@
 }
 
 .clock-gear {
-    animation: gear-spin linear infinite;
+    transition: transform 110ms var(--ease-punch);
 }
 
-@keyframes gear-spin {
-    to {
-        transform: rotate(360deg);
+.clock-balance {
+    animation: var(--swing) 1s ease-out;
+}
+
+@keyframes swing-right {
+    50% {
+        transform: rotate(150deg);
+        animation-timing-function: ease-in;
+    }
+}
+
+@keyframes swing-left {
+    50% {
+        transform: rotate(-150deg);
+        animation-timing-function: ease-in;
     }
 }
 
