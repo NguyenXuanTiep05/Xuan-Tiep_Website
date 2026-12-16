@@ -22,6 +22,16 @@
     }
 }
 
+.clock-gear {
+    animation: gear-spin linear infinite;
+}
+
+@keyframes gear-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 ::view-transition-group(clock) {
     animation-duration: var(--duration);
     animation-timing-function: var(--ease-emphasized);
