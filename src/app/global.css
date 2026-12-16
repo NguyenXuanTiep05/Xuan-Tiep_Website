@@ -224,54 +224,44 @@
     }
 }
 
-@keyframes emblem-loop {
-    0% {
-        stroke-dashoffset: 1;
-        opacity: 1;
+@keyframes sway {
+    from {
+        rotate: -5deg;
     }
-    40% {
-        stroke-dashoffset: 0;
-    }
-    75% {
-        stroke-dashoffset: 0;
-        opacity: 1;
-    }
-    92%,
-    100% {
-        stroke-dashoffset: 0;
-        opacity: 0;
+    to {
+        rotate: 5deg;
     }
 }
 
-@keyframes emblem-bud {
-    0%,
-    35% {
-        opacity: 0;
-        scale: 0.5;
-        animation-timing-function: var(--ease-punch);
+@keyframes nod {
+    from {
+        rotate: -9deg;
     }
-    50%,
-    75% {
-        opacity: 1;
-        scale: 1;
+    to {
+        rotate: 7deg;
     }
-    92%,
+}
+
+@keyframes hang {
+    70% {
+        rotate: -28deg;
+    }
+    85% {
+        rotate: -22deg;
+    }
     100% {
-        opacity: 0;
+        rotate: -24deg;
     }
 }
 
 @keyframes emblem-bloom {
     0% {
         opacity: 0;
-        scale: 0.3;
+        translate: 0 4px;
     }
     30% {
         opacity: 1;
-        scale: 1.12;
-    }
-    45% {
-        scale: 1;
+        translate: 0 0;
     }
     75% {
         opacity: 1;
@@ -348,34 +338,35 @@
     .intro .fill {
         animation-delay: 2s;
     }
-    .emblem-loading .emblem-stroke {
-        stroke-dasharray: 1;
-        animation: emblem-loop 2.6s ease-in-out infinite;
+    .emblem {
+        @apply relative inline-block shrink-0;
     }
-    .emblem-loading .emblem-stem {
-        animation-delay: 0.25s;
+    .emblem__stem,
+    .emblem__head {
+        @apply absolute inset-0 bg-(--input-highlight);
+
+        mask: url("../assets/iris.png") center / contain no-repeat;
     }
-    .emblem-loading .emblem-petal,
-    .emblem-loading .emblem-leaf {
-        transform-box: fill-box;
+    .emblem__stem {
         transform-origin: 50% 100%;
-        animation: emblem-bud 2.6s ease-in-out infinite;
+        clip-path: polygon(0% 37.31%, 21.46% 40.3%, 25.19% 47.76%, 42.72% 47.76%, 44.59% 33.58%, 54.29% 32.84%, 58.77% 31.34%, 76.31% 31.34%, 100% 28.36%, 100% 100%, 0% 100%);
     }
-    .emblem-empty .emblem-stroke {
-        stroke-dasharray: 1;
-        animation: trace 1.4s ease-out backwards;
+    .emblem__head {
+        transform-origin: 55.78% 31.34%;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 28.36%, 76.31% 31.34%, 58.77% 31.34%, 54.29% 32.84%, 44.59% 33.58%, 42.72% 47.76%, 25.19% 47.76%, 21.46% 40.3%, 0% 37.31%);
     }
-    .emblem-empty .emblem-stem {
-        animation-delay: 0.4s;
-    }
-    .emblem-empty .emblem-petal,
-    .emblem-empty .emblem-leaf {
-        transform-box: fill-box;
+    .emblem-loading {
         transform-origin: 50% 100%;
-        animation: pop 0.6s var(--ease-punch) 0.9s backwards;
+        animation: sway 1.4s ease-in-out infinite alternate;
     }
-    .emblem-empty .emblem-leaf {
-        animation-delay: 1.05s;
+    .emblem-loading .emblem__head {
+        animation: nod 1.4s ease-in-out 0.2s infinite alternate;
+    }
+    .emblem-empty {
+        animation: fade-in 0.6s ease-out backwards;
+    }
+    .emblem-empty .emblem__head {
+        animation: hang 2.4s var(--ease-emphasized) 0.6s forwards;
     }
     .emblem-bloom {
         animation: emblem-bloom 1.4s var(--ease-emphasized) forwards;
