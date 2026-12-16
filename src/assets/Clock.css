@@ -32,14 +32,14 @@
 
 @keyframes swing-right {
     50% {
-        transform: rotate(150deg);
+        transform: rotate(calc(var(--reach, 1) * 150deg));
         animation-timing-function: ease-in;
     }
 }
 
 @keyframes swing-left {
     50% {
-        transform: rotate(-150deg);
+        transform: rotate(calc(var(--reach, 1) * -150deg));
         animation-timing-function: ease-in;
     }
 }

@@ -3,32 +3,34 @@
 import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
+import Escapement from "@/components/shared/Escapement";
 import { round } from "@/lib/format";
 import { skipShortcut } from "@/lib/shortcuts";
 
 const numerals = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 
 const layers = [
-    { fill: "var(--ornament)", stroke: "var(--input-highlight)" },
-    { fill: "var(--input-highlight)", stroke: "var(--glint)" },
+    { fill: "url(#clock-brass-dark)", stroke: "var(--input-highlight)" },
+    { fill: "url(#clock-brass)", stroke: "var(--glint)" },
 ];
 
 const gears = [
-    { teeth: 60, size: 0.2652, spokes: 5, x: 41.26, y: 50.44, phase: 0, speed: -0.6, layer: 0 },
-    { teeth: 30, size: 0.625, spokes: 5, x: 59.5, y: 58.12, phase: 0, speed: -1 / 30, layer: 0 },
-    { teeth: 20, size: 0.9, spokes: 5, x: 52.96, y: 43.66, phase: 0, speed: -9, layer: 0 },
-    { teeth: 10, size: 0.625, spokes: 3, x: 50, y: 50, phase: 324.16, speed: 0.1, layer: 1 },
-    { teeth: 6, size: 0.2652, spokes: 0, x: 50, y: 50, phase: 118.51, speed: 6, layer: 1 },
-    { teeth: 32, size: 0.625, spokes: 4, x: 50, y: 50, phase: 0, speed: 1 / 120, layer: 0 },
-    { teeth: 36, size: 0.4167, spokes: 3, x: 50, y: 50, phase: 0, speed: 0.1, layer: 1 },
+    { teeth: 64, size: 0.4167, spokes: 6, x: 37.17, y: 66.42, phase: 309.69, speed: -0.05625, layer: 0 },
+    { teeth: 30, size: 0.35, spokes: 0, x: 37.17, y: 66.42, phase: 0, speed: -0.05625, layer: 1 },
+    { teeth: 60, size: 0.2652, spokes: 6, x: 58.72, y: 49.24, phase: 177.5, speed: -0.6, layer: 0 },
+    { teeth: 32, size: 0.45, spokes: 4, x: 50, y: 50, phase: 0, speed: 1 / 120, layer: 0 },
+    { teeth: 30, size: 0.45, spokes: 5, x: 52.33, y: 58.69, phase: 250, speed: -1 / 30, layer: 0 },
+    { teeth: 36, size: 0.4167, spokes: 4, x: 50, y: 50, phase: 0, speed: 0.1, layer: 1 },
     { teeth: 12, size: 0.7, spokes: 4, x: 50, y: 50, phase: 0, speed: 6, layer: 0 },
-    { teeth: 6, size: 0.4167, spokes: 0, x: 41.26, y: 50.44, phase: 309.96, speed: -0.6, layer: 1 },
-    { teeth: 8, size: 0.625, spokes: 3, x: 59.5, y: 58.12, phase: 0.2, speed: -1 / 30, layer: 1 },
-    { teeth: 8, size: 0.7, spokes: 3, x: 52.96, y: 43.66, phase: 355, speed: -9, layer: 1 },
+    { teeth: 10, size: 0.45, spokes: 3, x: 50, y: 50, phase: 0, speed: 0.1, layer: 1 },
+    { teeth: 8, size: 0.45, spokes: 0, x: 52.33, y: 58.69, phase: 262.5, speed: -1 / 30, layer: 1 },
+    { teeth: 6, size: 0.2652, spokes: 0, x: 50, y: 50, phase: 0, speed: 6, layer: 1 },
+    { teeth: 6, size: 0.4167, spokes: 0, x: 58.72, y: 49.24, phase: 175, speed: -0.6, layer: 1 },
+    { teeth: 8, size: 0.7, spokes: 3, x: 53.29, y: 43.82, phase: 137.5, speed: -9, layer: 1 },
 ];
 
 const tear =
-    "M62.2 49.3 L62.5 49.9 L62.5 50.5 L63.2 51.3 L63.3 52.2 L64.1 53.3 L64.9 54.5 L65.8 56 L66.6 57.2 L66.8 58.1 L66.5 58.6 L66.6 59.5 L66.3 60.2 L65.5 60.9 L65 61.5 L64.1 61.6 L63.6 62.3 L63.6 63.2 L63.5 64.2 L63.1 65 L67.5 69.1 L63.6 64.5 L62.9 66 L61.9 65.8 L60.8 65.6 L59.3 65.2 L63.6 70.4 L61 66 L58.4 65.3 L57.4 65.7 L56.7 66.1 L55.7 66.3 L54.6 66.8 L53.6 65.1 L52.9 63.4 L51.9 61.8 L51.1 60.1 L50.8 60.4 L50.2 60.6 L49.9 61 L50.3 66.4 L50.5 61.1 L49.3 61.4 L48.7 61.3 L48.1 60.5 L47.8 60.5 L47.1 59.9 L46.7 59.4 L46.7 59.1 L46.3 58.5 L46 58.1 L45 58.6 L44.7 58.6 L44 59.2 L43.1 59.6 L43.4 59.1 L43.1 58 L43.2 57.5 L43.3 56.8 L41.6 57.1 L40.3 57.5 L38.7 57.3 L37.3 57.7 L37.1 57.2 L37.5 56.9 L37.5 56.1 L37.5 55.6 L36.6 54.8 L36 54 L35.6 52.8 L34.7 52.2 L34.6 51.6 L34.2 51.6 L34.3 50.9 L34 50.7 L34.6 49.7 L35.2 48.5 L36 47.9 L36.7 46.8 L37.7 46.4 L38.5 46.2 L39.2 46 L40 45.6 L39.2 44.6 L39.2 44 L38.7 43.1 L36.3 42.8 L39.3 44.2 L38 42.1 L39.4 42.5 L40.8 42.8 L42.1 43 L43.6 43.5 L43.5 42.8 L43.3 42.1 L42.7 41.7 L42.5 40.8 L43 40.3 L43.7 39.2 L44.2 38.7 L44.7 37.9 L45 37.1 L45.9 36.8 L46 36.2 L46.7 35.6 L47.1 36.3 L47.9 36.9 L48.3 37.1 L48.8 37.9 L49.5 38.1 L49.9 38.1 L50.8 38.4 L51.2 38.4 L53.3 34.6 L55 31.2 L56.8 27.3 L58.9 23.7 L60 23.6 L60.7 24 L61.4 23.7 L62.5 23.9 L62.9 25.1 L63.5 26.4 L64 27.2 L64.3 28.6 L63.4 31.5 L62.9 34.5 L62 37.8 L61.1 40.9 L61.4 41.4 L61.1 41.9 L61.4 42.4 L61.5 43.2 L61.5 44.1 L61.4 44.6 L61.3 45.7 L61.1 46.2 L61.5 46.5 L62.1 47 L63.2 47.7 L63.6 48.1 L63 48.7 L62.8 48.9 L62.7 49.2Z";
+    "M58 20.1 L58.8 19.9 L59.7 20.5 L60.7 20.7 L61.7 21 L62.6 21.3 L63.5 21.5 L64.1 22.4 L64.9 22.9 L65.5 23.7 L65.9 24.6 L66.3 25.4 L66.5 26.3 L66.9 27.3 L66.5 28.3 L66.7 29.3 L66 30.2 L66 31.1 L65.4 31.9 L64.8 32.7 L64.1 33.4 L63.6 34.2 L63.6 35.1 L63.4 36.1 L63.4 37.1 L64.2 37.7 L64.9 38.4 L65.2 39.4 L66 39.9 L67 40.3 L67.1 41.2 L67.5 42 L67.7 42.9 L67.8 43.8 L68.4 44.5 L68.9 45.3 L69.5 46.1 L69.3 47 L69.3 47.8 L69.3 48.8 L69.4 49.8 L69.2 50.8 L68.6 51.7 L68.4 52.7 L67.5 53.3 L67 54 L66.2 54.5 L65.6 55.2 L64.9 55.7 L63.9 55.9 L63.1 56.3 L62.4 56.9 L61.6 57.3 L60.8 57.5 L59.9 57.5 L59.2 57.9 L58.4 58.3 L57.5 58.2 L56.6 58.2 L55.7 58.1 L55 58.9 L54.2 59.5 L53.3 59.9 L52.6 60.3 L51.6 60.3 L50.7 60.8 L49.8 61.3 L49.4 62 L48.8 62.6 L48.4 63.4 L47.8 64.1 L47.5 65 L46.7 65.6 L46.1 66.3 L45.3 66.9 L45 67.7 L44.6 68.5 L43.8 69 L43.4 69.9 L42.5 70.3 L41.8 70.9 L41.4 71.6 L40.7 72.1 L40 72.4 L39.2 72.8 L38.3 73.1 L37.5 73.6 L36.5 73.6 L35.6 73.3 L34.7 73.3 L33.9 72.7 L33.2 72.4 L32.3 72.5 L31.5 72 L30.8 71.5 L29.8 71.2 L29.3 70.4 L28.3 70 L27.9 69.2 L27.6 68.5 L27.4 67.6 L27.4 66.7 L27.1 65.8 L27.5 64.8 L27.2 63.8 L27.2 62.9 L27.6 62.1 L28.2 61.4 L28.8 60.7 L29.1 59.7 L30 59.2 L30.5 58.2 L31.4 57.7 L32 57 L32.6 56.2 L33.6 55.9 L34.6 55.8 L35.7 55.7 L36.4 55.1 L37.1 54.4 L37.9 53.8 L38 52.8 L37.7 51.7 L38.5 50.9 L38.9 49.9 L38.4 48.8 L38.6 47.9 L39 47 L39.4 46.1 L39.6 45.2 L40.3 44.5 L40.6 43.5 L41.2 42.8 L41.6 41.9 L42.5 41.5 L43.1 40.9 L43.8 40.3 L44.5 39.8 L45.3 39.5 L46.1 39.1 L46.6 38.3 L47.2 37.7 L48 37.1 L48.7 36.6 L49.6 36.1 L50.1 35.1 L51 34.6 L51.5 33.8 L52.1 33 L52.5 32.3 L52.8 31.5 L53.1 30.7 L53.3 29.8 L53.5 28.9 L53.8 28.1 L54 27.3 L53.8 26.4 L54.2 25.5 L54.6 24.6 L54.6 23.6 L55.1 22.9 L55.1 22 L55.5 21.5 L56.1 20.7 L57 20.6Z M46.5 31.5 L46.1 31.8 L45.6 32.2 L45.2 32.6 L44.7 32.9 L44 32.6 L43.4 32.3 L43.4 31.5 L44 31 L44.3 30.6 L44.8 30.7 L45.1 30.6 L45.7 30.5 L46.4 30.8Z M34.8 46.5 L34.8 46.9 L34.7 47.1 L34.6 47.5 L34.2 47.2 L33.6 47.4 L33.4 46.9 L33.6 46.6 L33.8 46.3 L33.9 45.8 L34.1 45.7 L34.4 45.8 L34.5 46.2 L35 46.2Z M69.7 61.5 L69.7 62.1 L69.4 62.7 L68.8 62.7 L68.3 62.4 L67.9 62.1 L67.3 62.1 L66.9 61.5 L67.4 61 L67.7 60.7 L68.3 60.6 L68.9 60.3 L69.3 60.5 L69.2 60.9Z";
 
 const drawGear = (gear: (typeof gears)[number], index: number) => {
     const step = (2 * Math.PI) / gear.teeth;
@@ -73,7 +75,8 @@ const drawGear = (gear: (typeof gears)[number], index: number) => {
                 ))}
                 <path d={outline} fillRule="evenodd" />
                 <circle r={radius / 5 + 0.6} />
-                <circle r={0.6} fill="var(--bg-dark)" />
+                <circle r={0.6} fill="url(#clock-ruby)" stroke="none" />
+                <circle r={0.17} fill="var(--velvet-dark)" stroke="none" />
             </g>
         </g>
     );
@@ -87,15 +90,43 @@ const back = (
                 <path d={tear} fill="black" filter="url(#clock-rough)" />
             </mask>
             <filter id="clock-rough" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
-                <feTurbulence type="fractalNoise" baseFrequency={0.9} numOctaves={3} seed={4} />
-                <feDisplacementMap in="SourceGraphic" scale={1.2} xChannelSelector="R" yChannelSelector="G" />
+                <feTurbulence type="fractalNoise" baseFrequency={0.5} numOctaves={3} seed={4} />
+                <feDisplacementMap in="SourceGraphic" scale={1.8} xChannelSelector="R" yChannelSelector="G" />
             </filter>
             <filter id="clock-burn" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
-                <feGaussianBlur stdDeviation={1} />
+                <feGaussianBlur stdDeviation={1.6} />
+            </filter>
+            <filter id="clock-glow" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
+                <feTurbulence type="fractalNoise" baseFrequency={0.5} numOctaves={3} seed={4} />
+                <feDisplacementMap in="SourceGraphic" scale={1.8} xChannelSelector="R" yChannelSelector="G" />
+                <feGaussianBlur stdDeviation={0.6} />
             </filter>
             <filter id="clock-shadow" x="-10%" y="-10%" width="120%" height="120%">
                 <feDropShadow dx={0} dy={0.8} stdDeviation={1.2} floodColor="black" floodOpacity={0.9} />
             </filter>
+            <filter id="clock-lift" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
+                <feDropShadow dx={0.4} dy={0.8} stdDeviation={0.5} floodColor="black" floodOpacity={0.8} />
+            </filter>
+            <linearGradient id="clock-brass" gradientUnits="userSpaceOnUse" x1={-8} y1={-8} x2={8} y2={8}>
+                <stop offset={0} stopColor="var(--glint)" />
+                <stop offset={0.5} stopColor="var(--ornament)" />
+                <stop offset={1} stopColor="var(--input-highlight)" />
+            </linearGradient>
+            <linearGradient id="clock-brass-dark" gradientUnits="userSpaceOnUse" x1={-8} y1={-8} x2={8} y2={8}>
+                <stop offset={0} stopColor="var(--input-highlight)" />
+                <stop offset={0.5} stopColor="var(--highlight)" />
+                <stop offset={1} stopColor="var(--ornament)" />
+            </linearGradient>
+            <linearGradient id="clock-steel" gradientUnits="userSpaceOnUse" x1={-8} y1={-8} x2={8} y2={8}>
+                <stop offset={0} stopColor="var(--steel)" />
+                <stop offset={0.55} stopColor="var(--steel-dark)" />
+                <stop offset={1} stopColor="var(--steel)" />
+            </linearGradient>
+            <radialGradient id="clock-ruby" cx={0.35} cy={0.35} r={0.8}>
+                <stop offset={0} stopColor="var(--warning-text)" />
+                <stop offset={0.6} stopColor="var(--ruby)" />
+                <stop offset={1} stopColor="var(--velvet-dark)" />
+            </radialGradient>
         </defs>
         <circle cx={50} cy={50} r={49} fill="var(--bg-dark)" stroke="var(--input-highlight)" strokeWidth={0.8} />
     </>
@@ -104,27 +135,8 @@ const back = (
 const movement = (
     <>
         {gears.map(drawGear)}
-        <g transform="translate(58.03 32.78) rotate(25)">
-            <g className="clock-gear" style={{ transform: "rotate(calc(var(--beat) * -5deg))" }}>
-                <path
-                    d="M-3.9 3 L0 0 L3.9 3 M0 0 L0 -5 M-0.7 -5.8 L-0.5 -5 L0.5 -5 L0.7 -5.8"
-                    fill="none"
-                    stroke="var(--glint)"
-                    strokeWidth={0.6}
-                />
-                <path d="M-3.9 3 L-3.7 3.8 M3.9 3 L3.7 3.8" stroke="var(--warning-text)" strokeWidth={0.8} />
-                <circle r={0.7} fill="var(--glint)" />
-            </g>
-        </g>
-        <g transform="translate(60.9 26.62) rotate(115)">
-            <g className="clock-balance" fill="none" stroke="var(--input-highlight)">
-                <circle r={4.5} strokeWidth={0.8} />
-                {[60, 180, 300].map((angle) => (
-                    <line key={angle} x2={4.5} strokeWidth={0.5} transform={`rotate(${angle})`} />
-                ))}
-                <circle r={1} fill="var(--input-highlight)" strokeWidth={0.3} />
-                <circle cx={1.4} r={0.3} fill="var(--warning-text)" stroke="none" />
-            </g>
+        <g transform="translate(53.29 43.82) rotate(28) scale(0.55) translate(0 -13)">
+            <Escapement />
         </g>
     </>
 );
@@ -134,11 +146,12 @@ const dial = (
         <g filter="url(#clock-shadow)">
             <g mask="url(#clock-window)">
                 <circle cx={50} cy={50} r={48.6} fill="var(--bg-light)" />
-                <path d={tear} fill="none" stroke="var(--bg-dark)" strokeWidth={5} opacity={0.6} filter="url(#clock-burn)" />
-                <path d={tear} fill="none" stroke="var(--bg-hover)" strokeWidth={1.6} filter="url(#clock-rough)" />
-                <path d={tear} fill="none" stroke="var(--ornament)" strokeWidth={0.5} filter="url(#clock-rough)" />
+                <path d={tear} fill="none" stroke="var(--scorch)" strokeWidth={8} opacity={0.8} filter="url(#clock-burn)" />
+                <path d={tear} fill="none" stroke="var(--char)" strokeWidth={2.6} filter="url(#clock-rough)" />
+                <path d={tear} fill="none" stroke="var(--ember)" strokeWidth={0.4} filter="url(#clock-rough)" />
             </g>
         </g>
+        <path d={tear} fill="none" stroke="var(--ember)" strokeWidth={1.2} opacity={0.45} filter="url(#clock-glow)" />
         <circle cx={50} cy={50} r={47} fill="none" stroke="var(--ornament)" strokeWidth={0.4} />
         {Array.from({ length: 60 }, (_, i) => {
             const isHour = i % 5 === 0;
@@ -155,13 +168,17 @@ const dial = (
                 />
             );
         })}
-        <g className="font-display" fill="var(--text)" fontSize={7.5} textAnchor="middle" dominantBaseline="central">
+        <g
+            className="font-display"
+            fill="var(--text)"
+            fontSize={10.5}
+            fontWeight={600}
+            letterSpacing={-0.4}
+            textAnchor="middle"
+            dominantBaseline="central"
+        >
             {numerals.map((numeral, i) => (
-                <text
-                    key={numeral}
-                    x={round(50 + 33 * Math.sin((i * Math.PI) / 6))}
-                    y={round(50 - 33 * Math.cos((i * Math.PI) / 6))}
-                >
+                <text key={numeral} transform={`rotate(${i * 30} 50 50) translate(50 15) scale(0.42 1)`}>
                     {numeral}
                 </text>
             ))}
@@ -194,16 +211,10 @@ const Clock = ({
     const [isLoaded, setIsLoaded] = useState(false);
     const [time, setTime] = useState(new Date());
     const [ticks, setTicks] = useState(0);
+    const [start, setStart] = useState(0);
     const [focusStart, setFocusStart] = useState(0);
 
-    const focusMode = async (next: boolean) => {
-        if (!next && document.fullscreenElement) {
-            document.exitFullscreen();
-            return;
-        }
-        if (next) {
-            await document.documentElement.requestFullscreen().catch(() => undefined);
-        }
+    const focusMode = (next: boolean) => {
         const update = () => {
             flushSync(() => {
                 setFocus(next);
@@ -230,21 +241,13 @@ const Clock = ({
         }
     });
 
-    const handleFullscreen = useEffectEvent(() => {
-        if (!document.fullscreenElement && focus) {
-            focusMode(false);
-        }
-    });
-
     useEffect(() => {
         if (!showFocus) {
             return;
         }
         window.addEventListener("keydown", handleKey);
-        document.addEventListener("fullscreenchange", handleFullscreen);
         return () => {
             window.removeEventListener("keydown", handleKey);
-            document.removeEventListener("fullscreenchange", handleFullscreen);
         };
     }, [showFocus]);
 
@@ -260,9 +263,6 @@ const Clock = ({
         const title = document.title;
         return () => {
             document.title = title;
-            if (document.fullscreenElement) {
-                document.exitFullscreen();
-            }
         };
     }, [focus]);
 
@@ -280,6 +280,7 @@ const Clock = ({
             setTime(date);
             const next = (date.getHours() % 12) * 3600 + date.getMinutes() * 60 + date.getSeconds();
             setTicks((prev) => forward(prev, next));
+            setStart((prev) => (prev === 0 ? next : prev));
             setIsLoaded(true);
             timeoutId = setTimeout(tick, 1000 - date.getMilliseconds());
         };
@@ -315,7 +316,7 @@ const Clock = ({
                 {isLoaded && movement}
                 {dial}
                 {isLoaded && (
-                    <g>
+                    <g filter="url(#clock-lift)">
                         <g
                             className="clock-hand"
                             fill="var(--text)"
@@ -323,36 +324,26 @@ const Clock = ({
                             strokeWidth={0.3}
                             style={handStyle(ticks / 120)}
                         >
-                            <path
-                                d="M50 23 L50.2 26.6 L51.9 33.9 C51.1 34.7 50.7 35.9 50.6 38 L50.6 50 L50.3 55 L49.7 55 L49.4 50 L49.4 38 C49.3 35.9 48.9 34.7 48.1 33.9 L49.8 26.6 Z"
-                            />
+                            <path d="M49.3 56 L50.7 56 L50.6 33 L52 30 L50 22.5 L48 30 L49.4 33 Z" />
                         </g>
                         <g
                             className="clock-hand"
-                            fill="var(--text-lighter)"
+                            fill="var(--text)"
                             stroke="var(--bg-dark)"
                             strokeWidth={0.3}
-                            style={handStyle(ticks / 10)}
+                            style={handStyle((ticks - Math.floor(start / 3600) * 3600) / 10)}
                         >
-                            <path
-                                d="M50 6 L50.15 11.6 L51.5 22.5 C50.9 23.4 50.55 24.9 50.45 27.5 L50.45 50 L50.25 57 L49.75 57 L49.55 50 L49.55 27.5 C49.45 24.9 49.1 23.4 48.5 22.5 L49.85 11.6 Z"
-                            />
+                            <path d="M49.3 58 L50.7 58 L50.4 14 L50 6.5 L49.6 14 Z" />
                         </g>
-                        <g className="clock-hand" style={handStyle(ticks * 6)}>
-                            <line
-                                x1={50}
-                                y1={6}
-                                x2={50}
-                                y2={62}
-                                stroke="var(--warning-text)"
-                                strokeWidth={0.5}
-                            />
-                            <circle
-                                cx={50}
-                                cy={60}
-                                r={1.6}
-                                fill="var(--warning-text)"
-                            />
+                        <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
+                        <g
+                            className="clock-hand"
+                            fill="none"
+                            stroke="var(--warning-text)"
+                            style={handStyle((ticks - Math.floor(start / 60) * 60) * 6)}
+                        >
+                            <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
+                            <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
                         </g>
                     </g>
                 )}
