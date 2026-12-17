@@ -68,6 +68,7 @@
 
     --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --ease-punch: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-recoil: linear(0, 0.835, 1.218, 1.117, 0.979, 0.961, 0.993, 1.008, 1.005, 0.999, 0.998, 1);
     --duration: 0.35s;
     --duration-slow: 1s;
 }
@@ -284,9 +285,17 @@
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center gap-1.5 px-3 py-1 tracking-wide text-(--text-lighter) cursor-pointer select-none transition-[color,background-color,scale] duration-100 hover:bg-(--bg-light) hover:text-(--text) active:not-disabled:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed;
+        @apply inline-flex items-center justify-center gap-1.5 px-3 py-1 tracking-wide text-(--text-lighter) cursor-pointer select-none hover:bg-(--bg-light) hover:text-(--text) active:not-disabled:scale-[0.95] disabled:opacity-40 disabled:cursor-not-allowed;
 
         font-variant-caps: small-caps;
+        transition:
+            color 0.1s,
+            background-color 0.1s,
+            scale 0.32s var(--ease-recoil);
+
+        &:active:not(:disabled) {
+            transition: scale 0.08s ease-out;
+        }
     }
     .btn-sm {
         @apply p-1!;
@@ -299,7 +308,7 @@
         background-position: 100% 0;
         transition:
             background-position 0.8s var(--ease-emphasized),
-            scale 0.1s;
+            scale 0.32s var(--ease-recoil);
 
         &:hover:not(:disabled) {
             background-position: 0% 0;
@@ -422,7 +431,16 @@
             linear-gradient(#000 0 0) border-box;
         transition: background-position 1.2s var(--ease-emphasized);
     }
-    .group\/frame:hover > .frame-glint {
+    .frame-sweep {
+        @apply pointer-events-none absolute inset-2;
+
+        background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.03) 44%, rgb(255 236 190 / 0.13) 49%, rgb(255 255 255 / 0.03) 54%, transparent 58%);
+        background-size: 300% 100%;
+        background-position: 100% 0;
+        transition: background-position 1.2s var(--ease-emphasized);
+    }
+    .group\/frame:hover > .frame-glint,
+    .group\/frame:hover > .frame-sweep {
         background-position: 0% 0;
     }
     .plaque {

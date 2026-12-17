@@ -3,7 +3,9 @@
 import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
+import Embers from "@/components/shared/Embers";
 import Escapement from "@/components/shared/Escapement";
+import MoonPhase from "@/components/shared/MoonPhase";
 import { round } from "@/lib/format";
 import { skipShortcut } from "@/lib/shortcuts";
 
@@ -93,7 +95,14 @@ const back = (
                 <feDisplacementMap in="SourceGraphic" scale={1.8} xChannelSelector="R" yChannelSelector="G" />
             </filter>
             <filter id="clock-burn" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
-                <feGaussianBlur stdDeviation={1.6} />
+                <feGaussianBlur stdDeviation={1.2} />
+            </filter>
+            <filter id="clock-scorch" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
+                <feTurbulence type="fractalNoise" baseFrequency={0.09} numOctaves={3} seed={11} result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale={7} xChannelSelector="R" yChannelSelector="G" result="spread" />
+                <feGaussianBlur in="spread" stdDeviation={1.8} result="soft" />
+                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 3.2 0 -1.1" result="patches" />
+                <feComposite in="soft" in2="patches" operator="in" />
             </filter>
             <filter id="clock-glow" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
                 <feTurbulence type="fractalNoise" baseFrequency={0.5} numOctaves={3} seed={4} />
@@ -145,12 +154,22 @@ const dial = (
         <g filter="url(#clock-shadow)">
             <g mask="url(#clock-window)">
                 <circle cx={50} cy={50} r={48.6} fill="var(--bg-light)" />
-                <path d={tear} fill="none" stroke="var(--scorch)" strokeWidth={8} opacity={0.8} filter="url(#clock-burn)" />
+                <path d={tear} fill="none" stroke="var(--scorch)" strokeWidth={16} opacity={0.85} filter="url(#clock-scorch)" />
+                <path d={tear} fill="none" stroke="var(--scorch)" strokeWidth={5} opacity={0.9} filter="url(#clock-burn)" />
                 <path d={tear} fill="none" stroke="var(--char)" strokeWidth={2.6} filter="url(#clock-rough)" />
                 <path d={tear} fill="none" stroke="var(--ember)" strokeWidth={0.4} filter="url(#clock-rough)" />
             </g>
         </g>
-        <path d={tear} fill="none" stroke="var(--ember)" strokeWidth={1.2} opacity={0.45} filter="url(#clock-glow)" />
+        <path
+            className="clock-creep"
+            d={tear}
+            fill="none"
+            stroke="var(--glint)"
+            strokeWidth={0.9}
+            strokeDasharray="3 22 1.5 30"
+            strokeLinecap="round"
+            filter="url(#clock-glow)"
+        />
         <circle cx={50} cy={50} r={47} fill="none" stroke="var(--ornament)" strokeWidth={0.4} />
         {Array.from({ length: 60 }, (_, i) => {
             const isHour = i % 5 === 0;
@@ -292,10 +311,12 @@ const Clock = ({
         transform: `rotate(${deg}deg)`,
         transformOrigin: "50px 50px",
         transformBox: "view-box",
-        transition: "transform 110ms var(--ease-punch)",
+        transition: "transform 275ms var(--ease-recoil)",
     });
 
     const beat = ticks % 2 === 0 ? 1 : -1;
+    const hour = Math.floor(ticks / 3600);
+    const flare = hour > Math.floor(start / 3600) ? hour : 0;
 
     return (
         <div
@@ -314,6 +335,17 @@ const Clock = ({
                 {back}
                 {isLoaded && movement}
                 {dial}
+                <path
+                    key={flare}
+                    className={flare ? "clock-flare" : "clock-flicker"}
+                    d={tear}
+                    fill="none"
+                    stroke="var(--ember)"
+                    strokeWidth={1.2}
+                    filter="url(#clock-glow)"
+                />
+                <Embers path={tear} flare={flare} />
+                {isLoaded && <MoonPhase date={time} />}
                 {isLoaded && (
                     <g filter="url(#clock-lift)">
                         <g

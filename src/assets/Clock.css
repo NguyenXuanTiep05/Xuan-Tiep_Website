@@ -36,8 +36,67 @@
 
 .clock-movement {
     transition:
-        --tick 110ms var(--ease-punch),
-        --beat 110ms var(--ease-punch);
+        --tick 275ms var(--ease-recoil),
+        --beat 275ms var(--ease-recoil);
+}
+
+.clock-flicker {
+    animation: flicker 3.7s ease-in-out infinite;
+}
+
+.clock-flare {
+    animation:
+        flare 2.2s ease-out,
+        flicker 3.7s ease-in-out 2.2s infinite;
+}
+
+.clock-creep {
+    animation:
+        creep 23.5s linear infinite,
+        flicker 2.9s ease-in-out infinite;
+}
+
+@keyframes flicker {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    18% {
+        opacity: 0.3;
+    }
+    32% {
+        opacity: 0.62;
+    }
+    47% {
+        opacity: 0.38;
+    }
+    63% {
+        opacity: 0.72;
+    }
+    81% {
+        opacity: 0.34;
+    }
+}
+
+@keyframes flare {
+    from {
+        opacity: 0.45;
+        stroke-width: 1.2;
+    }
+    12% {
+        opacity: 1;
+        stroke-width: 3.2;
+    }
+    to {
+        opacity: 0.45;
+        stroke-width: 1.2;
+    }
+}
+
+@keyframes creep {
+    to {
+        stroke-dashoffset: -56.5;
+    }
 }
 
 .clock-balance {

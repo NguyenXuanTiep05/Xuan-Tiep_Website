@@ -8,9 +8,23 @@ import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 
 const colors = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6", "--chart-7"];
 
+const ticks = Array.from({ length: 100 }, (_, i) => (
+    <line
+        key={i}
+        x1={i % 10 === 0 ? 94 : 95.5}
+        y1={50}
+        x2={98.5}
+        y2={50}
+        stroke={i % 10 === 0 ? "var(--input-highlight)" : "var(--text-muted)"}
+        strokeWidth={i % 10 === 0 ? 0.5 : 0.2}
+        transform={`rotate(${i * 3.6} 50 50)`}
+    />
+));
+
 const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses: FinanceChangeDto[] }) => {
     const [isIncome, setIsIncome] = useState(false);
     const [hovered, setHovered] = useState<string | null>(null);
+    const [pointer, setPointer] = useState(0);
 
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
@@ -44,10 +58,15 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
     for (const [category, amount] of sorted) {
         const percent = (amount / total) * 100;
         const length = percent > gap * 2 ? percent - gap : percent;
-        slices.push({ category, amount, percent, length, start });
+        slices.push({ category, amount, percent, length, start, angle: (start + percent / 2) * 3.6 });
         start += percent;
     }
     const active = slices.find((slice) => slice.category === hovered);
+
+    const hover = (slice: { category: string; angle: number }) => {
+        setHovered(slice.category);
+        setPointer((prev) => prev + ((((slice.angle - prev) % 360) + 540) % 360) - 180);
+    };
 
     return (
         <section className="flex flex-1 min-h-0 flex-col max-laptop:flex-none">
@@ -63,17 +82,21 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                     </div>
                 ) : (
                     <>
-                        <div className="relative aspect-square w-40 shrink-0">
+                        <div className="relative aspect-square w-52 shrink-0">
                             <svg viewBox="0 0 100 100" className="size-full -rotate-90">
+                                <linearGradient id="breakdown-brass" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stopColor="var(--glint)" />
+                                    <stop offset="1" stopColor="var(--ornament)" />
+                                </linearGradient>
                                 <mask id="breakdown-mask">
                                     <circle
                                         key={type}
                                         cx="50"
                                         cy="50"
-                                        r="40"
+                                        r="34.5"
                                         fill="none"
                                         stroke="white"
-                                        strokeWidth="20"
+                                        strokeWidth="17"
                                         pathLength="100"
                                         strokeDasharray="100 0"
                                         className="animate-draw"
@@ -85,21 +108,33 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                                             key={slice.category}
                                             cx="50"
                                             cy="50"
-                                            r="40"
+                                            r={slice === active ? 34.5 : 33}
                                             fill="none"
-                                            strokeWidth={slice.category === hovered ? 18 : 14}
+                                            strokeWidth={slice === active ? 15 : 12}
                                             pathLength="100"
                                             stroke={`var(${colors[index % colors.length]})`}
                                             strokeDasharray={`${slice.length} ${100 - slice.length}`}
                                             strokeDashoffset={-slice.start}
-                                            onMouseEnter={() => setHovered(slice.category)}
+                                            onMouseEnter={() => hover(slice)}
                                             onMouseLeave={() => setHovered(null)}
-                                            className={`cursor-pointer transition-all duration-400 ease-(--ease-punch) ${hovered && slice.category !== hovered ? "opacity-30" : ""}`}
+                                            className={`cursor-pointer transition-all duration-400 ease-(--ease-punch) ${active && slice !== active ? "opacity-30" : ""}`}
                                         />
                                     ))}
                                 </g>
+                                {ticks}
                                 <circle cx="50" cy="50" r="49.6" fill="none" stroke="var(--input-highlight)" strokeWidth="0.5" />
-                                <circle cx="50" cy="50" r="30.4" fill="none" stroke="var(--ornament)" strokeWidth="0.4" />
+                                <circle cx="50" cy="50" r="42.6" fill="none" stroke="var(--ornament)" strokeWidth="0.3" />
+                                <circle cx="50" cy="50" r="26.4" fill="none" stroke="var(--ornament)" strokeWidth="0.4" />
+                                {active && (
+                                    <path
+                                        d="M 93.2 50 L 98.8 47.4 L 98.8 52.6 Z"
+                                        fill="url(#breakdown-brass)"
+                                        stroke="var(--ornament)"
+                                        strokeWidth={0.3}
+                                        className="transition-transform duration-450 ease-(--ease-recoil)"
+                                        style={{ transform: `rotate(${pointer}deg)`, transformOrigin: "50px 50px", transformBox: "view-box" }}
+                                    />
+                                )}
                             </svg>
                             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
                                 <span className="label capitalize">{active ? active.category : isIncome ? "Income" : "Expenses"}</span>
@@ -111,9 +146,9 @@ const Breakdown = ({ income, expenses }: { income: FinanceChangeDto[]; expenses:
                             {slices.map((slice, index) => (
                                 <li
                                     key={slice.category}
-                                    onMouseEnter={() => setHovered(slice.category)}
+                                    onMouseEnter={() => hover(slice)}
                                     onMouseLeave={() => setHovered(null)}
-                                    className={`row-in flex items-center gap-2 px-2 py-1 ${slice.category === hovered ? "bg-(--bg-light)" : ""}`}
+                                    className={`row-in flex items-center gap-2 px-2 py-1 ${slice === active ? "bg-(--bg-light)" : ""}`}
                                     style={{ "--i": index } as CSSProperties}
                                 >
                                     <span
