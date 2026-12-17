@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     icons: {
         icon: [
             {
-                url: "/dashboardWhite.png",
+                url: "/irisWhite.png",
                 media: "(prefers-color-scheme: dark)",
             },
             {
-                url: "/dashboardBlack.png",
+                url: "/irisBlack.png",
                 media: "(prefers-color-scheme: light)",
             },
         ],
