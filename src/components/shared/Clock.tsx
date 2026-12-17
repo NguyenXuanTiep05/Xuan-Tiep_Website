@@ -53,7 +53,6 @@ const drawGear = (gear: (typeof gears)[number], index: number) => {
     return (
         <g key={index} transform={`translate(${gear.x} ${gear.y}) rotate(${gear.phase})`}>
             <g
-                className="clock-gear"
                 fill={layer.fill}
                 stroke={layer.stroke}
                 strokeWidth={0.3}
@@ -133,12 +132,12 @@ const back = (
 );
 
 const movement = (
-    <>
+    <g className="clock-movement">
         {gears.map(drawGear)}
         <g transform="translate(53.29 43.82) rotate(28) scale(0.55) translate(0 -13)">
             <Escapement />
         </g>
-    </>
+    </g>
 );
 
 const dial = (

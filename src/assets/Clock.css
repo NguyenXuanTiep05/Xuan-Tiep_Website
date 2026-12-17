@@ -22,8 +22,22 @@
     }
 }
 
-.clock-gear {
-    transition: transform 110ms var(--ease-punch);
+@property --tick {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --beat {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+.clock-movement {
+    transition:
+        --tick 110ms var(--ease-punch),
+        --beat 110ms var(--ease-punch);
 }
 
 .clock-balance {
