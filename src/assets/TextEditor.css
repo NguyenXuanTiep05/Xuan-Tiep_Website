@@ -29,7 +29,7 @@
 .notes-editor pre.vditor-reset,
 .notes-editor .vditor-sv {
     min-height: 300px;
-    padding: 0.5rem 1rem 4rem 2.5rem !important;
+    padding: 3rem max(1rem, calc(50% - 22rem)) 8rem max(2.5rem, calc(50% - 22rem)) !important;
     font-family: inherit;
     font-size: 18px;
     line-height: 1.7;
@@ -48,7 +48,7 @@
 .notes-editor .vditor-reset h2,
 .notes-editor .vditor-reset h3,
 .notes-editor .vditor-reset h4 {
-    margin: 2em 0 0.75em;
+    margin: 1.6em 0 0.4em;
     padding: 0;
     border: 0;
     font-family: var(--font-bodoni), Didot, serif;
@@ -58,9 +58,7 @@
 }
 
 .notes-editor .vditor-reset h1 {
-    margin-top: 0.5em;
-    font-size: 2em;
-    text-align: center;
+    font-size: 2.25em;
 }
 
 .notes-editor .vditor-reset h2 {
@@ -73,6 +71,10 @@
 
 .notes-editor .vditor-reset h4 {
     font-size: 1em;
+}
+
+.notes-editor .vditor-reset > :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 2rem;
 }
 
 .notes-editor .vditor-reset > :is(h1, h2, h3, h4, h5, h6)::before {
@@ -91,17 +93,12 @@
     color: var(--text-muted);
 }
 
-.notes-editor .vditor-reset p {
-    margin-bottom: 1em;
+.notes-editor .vditor-reset > :first-child {
+    margin-top: 0.25em;
 }
 
-.notes-editor .vditor-reset > h1 + p::first-letter {
-    float: left;
-    margin: 0.06em 0.12em 0 0;
-    font-family: var(--font-bodoni), Didot, serif;
-    font-size: 3.5em;
-    line-height: 0.8;
-    color: var(--input-highlight);
+.notes-editor .vditor-reset p {
+    margin-bottom: 0.5em;
 }
 
 .notes-editor .vditor-reset strong {
@@ -129,10 +126,9 @@
 }
 
 .notes-editor .vditor-reset blockquote:not(.callout) {
-    padding-left: 1em;
-    border-left: 1px solid var(--ornament);
-    font-style: italic;
-    color: var(--text-muted);
+    padding-left: 0.9em;
+    border-left: 3px solid var(--ornament);
+    color: var(--text-lighter);
 }
 
 .notes-editor .vditor-reset blockquote:not(.callout)::before {
@@ -140,27 +136,13 @@
 }
 
 .notes-editor .vditor-reset hr {
-    position: relative;
-    display: block;
-    width: 40%;
     height: 1px;
-    margin: 2.5em auto;
-    overflow: visible;
-    background: linear-gradient(90deg, transparent, var(--ornament) 25%, var(--ornament) 44%, transparent 44% 56%, var(--ornament) 56%, var(--ornament) 75%, transparent);
+    margin: 1.25em 0;
+    border: 0;
+    background-color: var(--border);
 }
 
-.notes-editor .vditor-reset hr::after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    background-color: var(--input-highlight);
-    content: "";
-    transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.notes-editor .vditor-reset code:not(.hljs):not(.highlight-chroma) {
+.notes-editor .vditor-reset :not(pre) > code:not(.hljs):not(.highlight-chroma) {
     padding: 0.1em 0.35em;
     border: 1px solid var(--border);
     border-radius: 0;
@@ -170,9 +152,80 @@
     color: var(--text);
 }
 
-.notes-editor .vditor-reset pre > code {
-    border: 1px solid var(--border);
-    background-color: var(--bg);
+.notes-editor .vditor-ir__node[data-type="code-block"]:not(.vditor-ir__node--expand) {
+    line-height: 0;
+}
+
+.notes-editor .vditor-reset pre > code:not(.highlight-chroma) {
+    padding: 1em 1.25em;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--bg-light);
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.8em;
+    line-height: 1.65;
+    color: var(--text-lighter);
+}
+
+.notes-editor .vditor-reset .hljs-comment,
+.notes-editor .vditor-reset .hljs-code,
+.notes-editor .vditor-reset .hljs-formula {
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.notes-editor .vditor-reset .hljs-keyword,
+.notes-editor .vditor-reset .hljs-doctag,
+.notes-editor .vditor-reset .hljs-template-tag,
+.notes-editor .vditor-reset .hljs-meta,
+.notes-editor .vditor-reset .hljs-selector-tag,
+.notes-editor .vditor-reset .hljs-name {
+    color: var(--input-highlight);
+}
+
+.notes-editor .vditor-reset .hljs-title,
+.notes-editor .vditor-reset .hljs-type,
+.notes-editor .vditor-reset .hljs-section,
+.notes-editor .vditor-reset .hljs-built_in {
+    color: var(--glint);
+}
+
+.notes-editor .vditor-reset .hljs-string,
+.notes-editor .vditor-reset .hljs-regexp,
+.notes-editor .vditor-reset .hljs-quote,
+.notes-editor .vditor-reset .hljs-addition {
+    color: var(--success-text);
+}
+
+.notes-editor .vditor-reset .hljs-number,
+.notes-editor .vditor-reset .hljs-literal,
+.notes-editor .vditor-reset .hljs-symbol,
+.notes-editor .vditor-reset .hljs-bullet {
+    color: var(--ember);
+}
+
+.notes-editor .vditor-reset .hljs-attr,
+.notes-editor .vditor-reset .hljs-attribute,
+.notes-editor .vditor-reset .hljs-variable,
+.notes-editor .vditor-reset .hljs-template-variable,
+.notes-editor .vditor-reset .hljs-operator,
+.notes-editor .vditor-reset .hljs-selector-attr,
+.notes-editor .vditor-reset .hljs-selector-class,
+.notes-editor .vditor-reset .hljs-selector-id,
+.notes-editor .vditor-reset .hljs-selector-pseudo,
+.notes-editor .vditor-reset .hljs-subst,
+.notes-editor .vditor-reset .hljs-emphasis,
+.notes-editor .vditor-reset .hljs-strong {
+    color: var(--text);
+}
+
+.notes-editor .vditor-reset .hljs-deletion {
+    color: var(--warning-text);
+}
+
+.notes-editor .vditor-reset .hljs-addition,
+.notes-editor .vditor-reset .hljs-deletion {
+    background-color: transparent;
 }
 
 .notes-editor .vditor-reset table tr {
