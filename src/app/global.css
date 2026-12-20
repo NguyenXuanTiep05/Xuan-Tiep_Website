@@ -412,36 +412,30 @@
     .intro .foil {
         animation-delay: 1.9s;
     }
-    .frame-glint {
-        @apply pointer-events-none absolute -inset-px border border-transparent;
-
-        background: var(--glint-band) border-box;
-        background-size: 250% 100%;
-        background-position: 100% 0;
-        mask:
-            linear-gradient(#000 0 0) padding-box exclude,
-            linear-gradient(#000 0 0) border-box;
-        transition: background-position 1.2s var(--ease-emphasized);
+    .frame {
+        box-shadow: 0 14px 30px -14px black;
     }
-    .frame-sweep {
-        @apply pointer-events-none absolute inset-2;
-
-        background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.03) 44%, rgb(255 236 190 / 0.13) 49%, rgb(255 255 255 / 0.03) 54%, transparent 58%);
-        background-size: 300% 100%;
-        background-position: 100% 0;
-        transition: background-position 1.2s var(--ease-emphasized);
+    .frame-inlay {
+        @apply pointer-events-none absolute inset-[7px] size-[calc(100%_-_14px)] overflow-visible;
     }
-    .group\/frame:hover > .frame-glint,
-    .group\/frame:hover > .frame-sweep {
-        background-position: 0% 0;
+    .frame-inlay__gild {
+        stroke: var(--glint);
+        stroke-width: 1.5;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 0.5s ease-in;
+    }
+    .group\/frame:hover .frame-inlay__gild {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 1.1s var(--ease-emphasized);
     }
     .plaque {
         @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-(--ornament) bg-(--bg-dark) px-4.5 py-0.5 font-display text-lg font-medium whitespace-nowrap text-(--text) transition-[border-color,box-shadow] duration-300;
     }
     .group\/frame:hover .plaque {
-        @apply border-(--input-highlight);
+        @apply border-(--glint);
 
-        box-shadow: 0 0 14px -4px color-mix(in srgb, var(--input-highlight) 50%, transparent);
+        box-shadow: 0 0 14px -4px color-mix(in srgb, var(--glint) 50%, transparent);
     }
     .currency {
         @apply ml-2 font-sans text-base font-normal text-(--text-muted);
