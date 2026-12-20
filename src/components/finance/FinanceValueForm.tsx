@@ -25,7 +25,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
         const controller = new AbortController();
         const load = async () => {
             try {
-                const res = await apiClient.get("finance/categories", { signal: controller.signal });
+                const res = await apiClient.get("/finance/categories", { signal: controller.signal });
                 setCategories(res.data);
             } catch (e) {
                 if (axios.isCancel(e)) {
@@ -81,7 +81,7 @@ const FinanceValueForm = ({ onAdd }: { onAdd: (record: FinanceChangeDto) => void
             const description = desc.trim() === "" ? "Others" : desc;
 
             const res = await apiClient.post(
-                isIncome ? "finance/create_income" : "finance/create_expense",
+                isIncome ? "/finance/create_income" : "/finance/create_expense",
                 { value, description, category },
             );
             onAdd({

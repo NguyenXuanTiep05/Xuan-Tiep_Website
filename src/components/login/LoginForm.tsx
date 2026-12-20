@@ -26,7 +26,7 @@ const LoginForm = () => {
     });
     const router = useRouter();
 
-    const handleLogin = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+    const handleLogin = async (e: React.SubmitEvent) => {
         e.preventDefault();
         setError("");
         setSubmitting(true);
@@ -98,7 +98,6 @@ const LoginForm = () => {
                 <ErrorMessage text={error} />
                 <button
                     type="submit"
-                    id="login-btn"
                     className={`primary-btn btn mt-2 py-2 ${submitting ? "saving" : ""}`}
                     disabled={submitting}
                 >

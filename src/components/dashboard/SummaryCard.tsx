@@ -25,7 +25,7 @@ const SummaryCard = ({
             <h2 className="plaque">{income ? "Income" : "Expenses"}</h2>
             <p className={`num text-2xl font-semibold ${color}`}>
                 <CountUp value={total} />
-                <span className="ml-2 font-sans text-base font-normal text-(--text-muted)">{currency}</span>
+                <span className="currency">{currency}</span>
             </p>
             <div className={`flex h-1.5 w-full overflow-hidden bg-(--bg-light) ${income ? "justify-end" : ""}`}>
                 <div

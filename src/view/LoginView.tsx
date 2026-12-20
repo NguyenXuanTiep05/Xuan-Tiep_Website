@@ -4,10 +4,9 @@ import "@/assets/LoginView.css";
 const LoginView = () => {
     return (
         <>
-            <section className="panel-left w-1/2 h-full bg-(--bg-dark) text-(--text) flex items-center justify-center"></section>
+            <section className="panel-left w-1/2 h-full"></section>
             <LoginForm />
-
-            <section className="panel-right w-1/2 h-full bg-(--bg-dark) text-(--text) flex items-center justify-center"></section>
+            <section className="panel-right w-1/2 h-full"></section>
         </>
     );
 };

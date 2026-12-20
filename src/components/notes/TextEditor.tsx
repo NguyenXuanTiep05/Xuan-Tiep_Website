@@ -24,7 +24,7 @@ const TextEditor = ({
         let cancelled = false;
         let instance: Vditor | null = null;
 
-        (async () => {
+        const load = async () => {
             const { default: VditorClass } = await import("vditor");
             if (cancelled || !containerRef.current) {
                 return;
@@ -59,7 +59,8 @@ const TextEditor = ({
             });
 
             editorRef.current = instance;
-        })();
+        };
+        load();
 
         return () => {
             cancelled = true;

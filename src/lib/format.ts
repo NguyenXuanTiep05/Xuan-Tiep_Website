@@ -8,6 +8,14 @@ export const toParam = (date: Date) => {
     return `${date.getFullYear()}-${month}-${day}`;
 };
 
+export const currentMonth = () => {
+    const today = new Date();
+    return {
+        from: new Date(today.getFullYear(), today.getMonth(), 1),
+        to: new Date(today.getFullYear(), today.getMonth() + 1, 0),
+    };
+};
+
 export const formatMoney = (value: number) => {
     return value.toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 };

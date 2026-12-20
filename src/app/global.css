@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @theme {
     --breakpoint-laptop: 1340px;
@@ -227,13 +226,6 @@
     }
 }
 
-@keyframes pop {
-    from {
-        opacity: 0;
-        scale: 0.6;
-    }
-}
-
 @keyframes sway {
     from {
         rotate: -5deg;
@@ -450,6 +442,9 @@
         @apply border-(--input-highlight);
 
         box-shadow: 0 0 14px -4px color-mix(in srgb, var(--input-highlight) 50%, transparent);
+    }
+    .currency {
+        @apply ml-2 font-sans text-base font-normal text-(--text-muted);
     }
     .tag {
         @apply inline-flex items-center px-2 py-0.5 font-sans text-sm leading-none tracking-wide;

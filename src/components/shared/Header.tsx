@@ -95,13 +95,13 @@ const Header = () => {
         </ViewTransition>
     );
 
-    const tabLink = (tab: (typeof tabs)[number], delay: string) => {
+    const tabLink = (tab: { label: string; href: string }, delay: string, className = "") => {
         return (
             <Link
                 key={tab.href}
                 href={tab.href}
                 transitionTypes={directionTo(pathname, tab.href)}
-                className={pathname === tab.href ? "masthead__link masthead__link--active" : "masthead__link"}
+                className={`${pathname === tab.href ? "masthead__link masthead__link--active" : "masthead__link"} ${className}`}
                 style={{ "--delay": delay } as CSSProperties}
             >
                 {tab.label}
@@ -113,15 +113,11 @@ const Header = () => {
     return (
         <nav className="masthead relative z-50 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-4 bg-(--bg) px-10 pt-2 pb-3 select-none max-tablet:flex max-tablet:flex-wrap max-tablet:justify-center max-tablet:gap-1 max-tablet:px-4 max-phone:grid max-phone:grid-cols-4 max-phone:gap-x-0 max-phone:px-2">
             <div className="flex items-center max-tablet:contents">
-                <Link
-                    href="/help"
-                    transitionTypes={directionTo(pathname, "/help")}
-                    className={`${pathname === "/help" ? "masthead__link masthead__link--active" : "masthead__link"} text-base italic [font-variant-caps:normal] max-phone:row-start-1 max-phone:justify-self-start`}
-                    style={{ "--delay": "1.45s" } as CSSProperties}
-                >
-                    Help
-                    {pathname === "/help" && underline}
-                </Link>
+                {tabLink(
+                    { label: "Help", href: "/help" },
+                    "1.45s",
+                    "text-base italic [font-variant-caps:normal] max-phone:row-start-1 max-phone:justify-self-start",
+                )}
                 <div className="ml-auto flex gap-4 max-tablet:contents">
                     {tabLink(tabs[0], "1.35s")}
                     {tabLink(tabs[1], "1.25s")}

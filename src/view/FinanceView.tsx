@@ -12,7 +12,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import FinanceOverviewDto from "@/models/finance/FinanceOverviewDto";
 import FinanceChangeDto from "@/models/finance/FinanceChangeDto";
 import DateRangePicker from "@/components/finance/DateRangePicker";
-import { round, toParam } from "@/lib/format";
+import { currentMonth, round, toParam } from "@/lib/format";
 
 const FinanceView = ({ savedRange }: { savedRange?: string }) => {
     const [data, setData] = useState<FinanceOverviewDto>();
@@ -23,11 +23,7 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
             const [from, to] = savedRange.split("_");
             return { from: new Date(`${from}T00:00`), to: new Date(`${to}T00:00`) };
         }
-        const today = new Date();
-        return {
-            from: new Date(today.getFullYear(), today.getMonth(), 1),
-            to: new Date(today.getFullYear(), today.getMonth() + 1, 0),
-        };
+        return currentMonth();
     });
 
     useEffect(() => {

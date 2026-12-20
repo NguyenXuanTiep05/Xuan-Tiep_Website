@@ -72,7 +72,7 @@ const FinanceOverview = ({ children }: { children: React.ReactNode }) => {
                     <span className="label text-base">Balance</span>
                     <p className={`num text-3xl font-semibold ${amountColor(balance)}`}>
                         <CountUp value={balance} />
-                        <span className="ml-2 font-sans text-base font-normal text-(--text-muted)">{data.currency}</span>
+                        <span className="currency">{data.currency}</span>
                     </p>
                 </div>
             </section>

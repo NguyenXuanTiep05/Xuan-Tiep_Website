@@ -50,7 +50,7 @@ const FinanceList = ({
         setDeleting(key);
         setError("");
         try {
-            await apiClient.post("finance/del_finance_rec", { id, type });
+            await apiClient.post("/finance/del_finance_rec", { id, type });
 
             const row = rows.current.get(key);
             if (row) {

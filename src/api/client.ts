@@ -48,5 +48,3 @@ apiClient.interceptors.response.use(
         return apiClient(original);
     },
 );
-
-export default apiClient;

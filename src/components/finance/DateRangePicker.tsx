@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Popover from "@/components/shared/Popover";
+import { currentMonth } from "@/lib/format";
 
 const weekDays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
@@ -70,11 +71,10 @@ const DateRangePicker = ({
     };
 
     const clear = () => {
-        const now = new Date();
-        const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-        setDraftFrom(monthStart);
-        setDraftTo(new Date(now.getFullYear(), now.getMonth() + 1, 0));
-        setView(monthStart);
+        const month = currentMonth();
+        setDraftFrom(month.from);
+        setDraftTo(month.to);
+        setView(month.from);
     };
 
     const apply = () => {

@@ -214,18 +214,16 @@ const Clock = ({
     svgClassName = "",
     dTimeClassName = "",
     clockSize = "80%",
-    showDTime = true,
     showFocus = true,
 }: {
     containerClassName?: string;
     svgClassName?: string;
     dTimeClassName?: string;
     clockSize?: string;
-    showDTime?: boolean;
     showFocus?: boolean;
 }) => {
     const [focus, setFocus] = useState(false);
-    const [timeVisible, setTimeVisible] = useState(showDTime);
+    const [timeVisible, setTimeVisible] = useState(true);
     const [isLoaded, setIsLoaded] = useState(false);
     const [time, setTime] = useState(new Date());
     const [ticks, setTicks] = useState(0);
