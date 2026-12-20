@@ -1,12 +1,12 @@
+import IrisBackdrop from "@/components/login/IrisBackdrop";
 import LoginForm from "@/components/login/LoginForm";
 import "@/assets/LoginView.css";
 
 const LoginView = () => {
     return (
         <>
-            <section className="panel-left w-1/2 h-full"></section>
+            <IrisBackdrop />
             <LoginForm />
-            <section className="panel-right w-1/2 h-full"></section>
         </>
     );
 };

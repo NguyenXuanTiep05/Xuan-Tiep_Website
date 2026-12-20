@@ -37,6 +37,9 @@ const LoginForm = () => {
 
             const emblem = document.querySelector(".login-emblem")!;
             const rect = emblem.getBoundingClientRect();
+            const iris = document.querySelector<HTMLElement>(".iris-backdrop__iris")!;
+            const bloom = iris.getBoundingClientRect();
+            iris.style.setProperty("--gy", `${rect.top + rect.height / 2 - bloom.top - bloom.height * 0.22}px`);
             const x = window.innerWidth / 2 - rect.left - rect.width / 2;
             const y = window.innerHeight / 2 - 6 - rect.top - rect.height / 2;
             const scale = 144 / rect.width;
@@ -46,9 +49,6 @@ const LoginForm = () => {
                 { duration: 700, delay: 250, easing, fill: "forwards" },
             );
             document.getElementById("login-form")?.classList.add("handoff");
-            document.querySelectorAll(".panel-left, .panel-right").forEach((element) => {
-                element.classList.add("slide");
-            });
             setTimeout(() => {
                 router.push(callbackUrl);
             }, 1000);
@@ -58,12 +58,23 @@ const LoginForm = () => {
         }
     };
 
+    const handleInput = () => {
+        const spark = document.createElement("span");
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+        const distance = 5 + Math.random() * 6;
+        spark.className = "iris-backdrop__spark";
+        spark.style.setProperty("--dx", `${Math.cos(angle) * distance}vmin`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * distance}vmin`);
+        spark.addEventListener("animationend", () => spark.remove());
+        document.querySelector(".iris-backdrop__sparks")!.append(spark);
+    };
+
     return (
         <article
             id="login-form"
             className="z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-fit border-4 border-double border-(--ornament) bg-(--bg) text-(--text) shadow-2xl shadow-black/60 max-[492px]:w-11/12"
         >
-            <form onSubmit={handleLogin} className="flex flex-col gap-4 p-8 max-[492px]:p-6">
+            <form onSubmit={handleLogin} onInput={handleInput} className="flex flex-col gap-4 p-8 max-[492px]:p-6">
                 <div className="mb-2 flex flex-col items-center text-center">
                     <Emblem className="login-emblem mb-4 size-14" />
                     <h1 className="font-display text-3xl font-medium tracking-tight">
@@ -72,6 +83,7 @@ const LoginForm = () => {
                     <p className="mt-1 italic text-(--text-muted)">
                         Sign in to continue
                     </p>
+                    <span className="login-rule"></span>
                 </div>
                 <label className="flex flex-col gap-1.5">
                     <span className="label">Username</span>
