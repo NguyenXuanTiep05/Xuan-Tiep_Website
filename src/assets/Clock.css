@@ -40,16 +40,6 @@
         --beat 275ms var(--ease-recoil);
 }
 
-.clock-flicker {
-    animation: flicker 3.7s ease-in-out infinite;
-}
-
-.clock-flare {
-    animation:
-        flare 2.2s ease-out,
-        flicker 3.7s ease-in-out 2.2s infinite;
-}
-
 .clock-creep {
     animation:
         creep 23.5s linear infinite,
@@ -78,18 +68,23 @@
     }
 }
 
-@keyframes flare {
-    from {
-        opacity: 0.45;
-        stroke-width: 1.2;
+.clock-ember {
+    animation: smoulder ease-in-out infinite;
+}
+
+@keyframes smoulder {
+    0%,
+    100% {
+        opacity: 0;
     }
-    12% {
-        opacity: 1;
-        stroke-width: 3.2;
+    30% {
+        opacity: 0.25;
     }
-    to {
-        opacity: 0.45;
-        stroke-width: 1.2;
+    50% {
+        opacity: 0.8;
+    }
+    70% {
+        opacity: 0.35;
     }
 }
 

@@ -3,7 +3,6 @@
 import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
-import Embers from "@/components/shared/Embers";
 import Escapement from "@/components/shared/Escapement";
 import MoonPhase from "@/components/shared/MoonPhase";
 import { round } from "@/lib/format";
@@ -15,6 +14,30 @@ const layers = [
     { fill: "url(#clock-brass-dark)", stroke: "var(--input-highlight)" },
     { fill: "url(#clock-brass)", stroke: "var(--glint)" },
 ];
+
+const embers = [
+    { dash: "7 93", offset: 0, duration: 4.3, delay: -1.2 },
+    { dash: "5 95", offset: -18, duration: 5.9, delay: -3.4 },
+    { dash: "9 91", offset: -35, duration: 3.7, delay: -0.4 },
+    { dash: "4 96", offset: -52, duration: 6.7, delay: -5.1 },
+    { dash: "6 94", offset: -68, duration: 4.9, delay: -2.2 },
+    { dash: "8 92", offset: -84, duration: 5.3, delay: -4 },
+];
+
+const shadows = [
+    { id: "clock-shadow", dx: 0.9, dy: 1.7, blur: 2, opacity: 1 },
+    { id: "clock-press", dx: 0.2, dy: 0.35, blur: 0.12, opacity: 0.7 },
+    { id: "clock-depth", dx: 0.5, dy: 0.9, blur: 0.6, opacity: 0.85 },
+    { id: "clock-lift-hour", dx: 0.4, dy: 0.8, blur: 0.45, opacity: 0.75 },
+    { id: "clock-lift-minute", dx: 0.8, dy: 1.4, blur: 0.65, opacity: 0.7 },
+    { id: "clock-lift-second", dx: 1.1, dy: 1.9, blur: 0.75, opacity: 0.6 },
+];
+
+const hourHand =
+    "M49.3 56 L50.7 56 L50.45 35 L51.9 31.5 L50.35 28 L50.2 26.5 L50 23.5 L49.8 26.5 L49.65 28 L48.1 31.5 L49.55 35 Z M50 33.6 L50.85 31.5 L50 29.4 L49.15 31.5 Z";
+
+const minuteHand =
+    "M49.35 58 L50.65 58 L50.4 22 L51.3 19.5 L50.25 17 L50.12 10 L50 6.5 L49.88 10 L49.75 17 L48.7 19.5 L49.6 22 Z M50 21.1 L50.5 19.5 L50 17.9 L49.5 19.5 Z";
 
 const gears = [
     { teeth: 64, size: 0.4167, spokes: 6, x: 37.17, y: 66.42, phase: 309.69, speed: -0.05625, layer: 0 },
@@ -90,6 +113,9 @@ const back = (
                 <rect width={100} height={100} fill="white" />
                 <path d={tear} fill="black" filter="url(#clock-rough)" />
             </mask>
+            <mask id="clock-hole" maskUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
+                <path d={tear} fill="white" filter="url(#clock-rough)" />
+            </mask>
             <filter id="clock-rough" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
                 <feTurbulence type="fractalNoise" baseFrequency={0.5} numOctaves={3} seed={4} />
                 <feDisplacementMap in="SourceGraphic" scale={1.8} xChannelSelector="R" yChannelSelector="G" />
@@ -109,12 +135,35 @@ const back = (
                 <feDisplacementMap in="SourceGraphic" scale={1.8} xChannelSelector="R" yChannelSelector="G" />
                 <feGaussianBlur stdDeviation={0.6} />
             </filter>
-            <filter id="clock-shadow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx={0} dy={0.8} stdDeviation={1.2} floodColor="black" floodOpacity={0.9} />
-            </filter>
-            <filter id="clock-lift" filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
-                <feDropShadow dx={0.4} dy={0.8} stdDeviation={0.5} floodColor="black" floodOpacity={0.8} />
-            </filter>
+            {shadows.map((shadow) => (
+                <filter key={shadow.id} id={shadow.id} filterUnits="userSpaceOnUse" x={0} y={0} width={100} height={100}>
+                    <feOffset in="SourceAlpha" dx={shadow.dx} dy={shadow.dy} />
+                    <feGaussianBlur stdDeviation={shadow.blur} />
+                    <feComponentTransfer>
+                        <feFuncA type="linear" slope={shadow.opacity} />
+                    </feComponentTransfer>
+                </filter>
+            ))}
+            <clipPath id="clock-face">
+                <circle cx={50} cy={50} r={48.6} />
+            </clipPath>
+            <clipPath id="clock-hand-shade" clipPathUnits="userSpaceOnUse">
+                <rect x={50} width={50} height={100} />
+            </clipPath>
+            <radialGradient id="clock-dial" cx={0.42} cy={0.38} r={0.65}>
+                <stop offset={0} stopColor="var(--bg-hover)" />
+                <stop offset={0.55} stopColor="var(--bg-light)" />
+                <stop offset={1} stopColor="var(--bg)" />
+            </radialGradient>
+            <radialGradient id="clock-cavity" cx={0.5} cy={0.5} r={0.5}>
+                <stop offset={0.2} stopColor="black" stopOpacity={0} />
+                <stop offset={1} stopColor="black" stopOpacity={0.8} />
+            </radialGradient>
+            <radialGradient id="clock-plate" cx={0.45} cy={0.42} r={0.6}>
+                <stop offset={0} stopColor="var(--highlight)" />
+                <stop offset={0.6} stopColor="var(--bg-light)" />
+                <stop offset={1} stopColor="var(--bg-dark)" />
+            </radialGradient>
             <linearGradient id="clock-brass" gradientUnits="userSpaceOnUse" x1={-8} y1={-8} x2={8} y2={8}>
                 <stop offset={0} stopColor="var(--glint)" />
                 <stop offset={0.5} stopColor="var(--ornament)" />
@@ -130,6 +179,15 @@ const back = (
                 <stop offset={0.55} stopColor="var(--steel-dark)" />
                 <stop offset={1} stopColor="var(--steel)" />
             </linearGradient>
+            <linearGradient id="clock-gilt" x1={0} y1={0} x2={0} y2={1}>
+                <stop offset={0} stopColor="var(--glint)" />
+                <stop offset={1} stopColor="var(--ornament)" />
+            </linearGradient>
+            <radialGradient id="clock-coals" cx={0.5} cy={0.5} r={0.5}>
+                <stop offset={0} stopColor="var(--ember)" stopOpacity={0.25} />
+                <stop offset={0.6} stopColor="var(--ember)" stopOpacity={0.08} />
+                <stop offset={1} stopColor="var(--ember)" stopOpacity={0} />
+            </radialGradient>
             <radialGradient id="clock-ruby" cx={0.35} cy={0.35} r={0.8}>
                 <stop offset={0} stopColor="var(--warning-text)" />
                 <stop offset={0.6} stopColor="var(--ruby)" />
@@ -137,28 +195,75 @@ const back = (
             </radialGradient>
         </defs>
         <circle cx={50} cy={50} r={49} fill="var(--bg-dark)" stroke="var(--input-highlight)" strokeWidth={0.8} />
+        <circle cx={50} cy={50} r={44} fill="url(#clock-plate)" />
     </>
 );
 
 const movement = (
-    <g className="clock-movement">
-        {gears.map(drawGear)}
-        <g transform="translate(53.29 43.82) rotate(28) scale(0.55) translate(0 -13)">
-            <Escapement />
+    <>
+        <use href="#clock-movement" filter="url(#clock-depth)" />
+        <g id="clock-movement" className="clock-movement">
+            {gears.map(drawGear)}
+            <g transform="translate(53.29 43.82) rotate(28) scale(0.55) translate(0 -13)">
+                <Escapement />
+            </g>
         </g>
-    </g>
+        <circle cx={50} cy={50} r={44} fill="url(#clock-cavity)" />
+    </>
 );
 
 const dial = (
     <>
-        <g filter="url(#clock-shadow)">
+        <use href="#clock-sheet" filter="url(#clock-shadow)" />
+        <g id="clock-sheet">
             <g mask="url(#clock-window)">
-                <circle cx={50} cy={50} r={48.6} fill="var(--bg-light)" />
+                <circle cx={50} cy={50} r={48.6} fill="url(#clock-dial)" />
+                <circle cx={50} cy={50} r={45.8} fill="none" stroke="var(--bg)" strokeWidth={5.6} opacity={0.6} />
+                <g clipPath="url(#clock-face)">
+                    <circle
+                        cx={50.6}
+                        cy={51}
+                        r={48.6}
+                        fill="none"
+                        stroke="black"
+                        strokeWidth={3}
+                        opacity={0.55}
+                        filter="url(#clock-burn)"
+                    />
+                </g>
+                {[43, 48.2].map((radius) => (
+                    <g key={radius} fill="none" strokeWidth={0.3}>
+                        <circle cx={50} cy={50.25} r={radius} stroke="var(--highlight)" />
+                        <circle cx={50} cy={50} r={radius} stroke="var(--bg-dark)" />
+                    </g>
+                ))}
                 <path d={tear} fill="none" stroke="var(--scorch)" strokeWidth={16} opacity={0.85} filter="url(#clock-scorch)" />
                 <path d={tear} fill="none" stroke="var(--scorch)" strokeWidth={5} opacity={0.9} filter="url(#clock-burn)" />
+                <path d={tear} fill="none" stroke="var(--char)" strokeWidth={4.6} opacity={0.6} filter="url(#clock-rough)" />
                 <path d={tear} fill="none" stroke="var(--char)" strokeWidth={2.6} filter="url(#clock-rough)" />
-                <path d={tear} fill="none" stroke="var(--ember)" strokeWidth={0.4} filter="url(#clock-rough)" />
+                <path d={tear} fill="none" stroke="var(--ember)" strokeWidth={0.4} opacity={0.7} filter="url(#clock-rough)" />
             </g>
+        </g>
+        <g mask="url(#clock-hole)">
+            <ellipse cx={48} cy={50} rx={24} ry={30} fill="url(#clock-coals)" style={{ mixBlendMode: "screen" }} />
+            <path
+                d={tear}
+                fill="none"
+                stroke="var(--char)"
+                strokeWidth={3}
+                opacity={0.9}
+                transform="translate(0.7 1.1)"
+                filter="url(#clock-rough)"
+            />
+            <path
+                d={tear}
+                fill="none"
+                stroke="var(--ember)"
+                strokeWidth={0.35}
+                opacity={0.55}
+                transform="translate(1.6 2.4)"
+                filter="url(#clock-rough)"
+            />
         </g>
         <path
             className="clock-creep"
@@ -171,35 +276,38 @@ const dial = (
             filter="url(#clock-glow)"
         />
         <circle cx={50} cy={50} r={47} fill="none" stroke="var(--ornament)" strokeWidth={0.4} />
-        {Array.from({ length: 60 }, (_, i) => {
-            const isHour = i % 5 === 0;
-            return (
-                <line
-                    key={i}
-                    x1={50}
-                    y1={5}
-                    x2={50}
-                    y2={isHour ? 9 : 7}
-                    stroke={isHour ? "var(--input-highlight)" : "var(--text-muted)"}
-                    strokeWidth={isHour ? 1 : 0.4}
-                    transform={`rotate(${i * 6} 50 50)`}
-                />
-            );
-        })}
-        <g
-            className="font-display"
-            fill="var(--text)"
-            fontSize={10.5}
-            fontWeight={600}
-            letterSpacing={-0.4}
-            textAnchor="middle"
-            dominantBaseline="central"
-        >
-            {numerals.map((numeral, i) => (
-                <text key={numeral} transform={`rotate(${i * 30} 50 50) translate(50 15) scale(0.42 1)`}>
-                    {numeral}
-                </text>
-            ))}
+        <use href="#clock-numerals" filter="url(#clock-press)" />
+        <g id="clock-numerals">
+            {Array.from({ length: 60 }, (_, i) => {
+                const isHour = i % 5 === 0;
+                return (
+                    <line
+                        key={i}
+                        x1={50}
+                        y1={5}
+                        x2={50}
+                        y2={isHour ? 9 : 7}
+                        stroke={isHour ? "var(--input-highlight)" : "var(--text-muted)"}
+                        strokeWidth={isHour ? 1 : 0.4}
+                        transform={`rotate(${i * 6} 50 50)`}
+                    />
+                );
+            })}
+            <g
+                className="font-display"
+                fill="var(--text)"
+                fontSize={10.5}
+                fontWeight={600}
+                letterSpacing={-0.4}
+                textAnchor="middle"
+                dominantBaseline="central"
+            >
+                {numerals.map((numeral, i) => (
+                    <text key={numeral} transform={`rotate(${i * 30} 50 50) translate(50 15) scale(0.42 1)`}>
+                        {numeral}
+                    </text>
+                ))}
+            </g>
         </g>
     </>
 );
@@ -313,8 +421,6 @@ const Clock = ({
     });
 
     const beat = ticks % 2 === 0 ? 1 : -1;
-    const hour = Math.floor(ticks / 3600);
-    const flare = hour > Math.floor(start / 3600) ? hour : 0;
 
     return (
         <div
@@ -333,48 +439,66 @@ const Clock = ({
                 {back}
                 {isLoaded && movement}
                 {dial}
-                <path
-                    key={flare}
-                    className={flare ? "clock-flare" : "clock-flicker"}
-                    d={tear}
-                    fill="none"
-                    stroke="var(--ember)"
-                    strokeWidth={1.2}
-                    filter="url(#clock-glow)"
-                />
-                <Embers path={tear} flare={flare} />
+                <g filter="url(#clock-glow)" stroke="var(--ember)" fill="none">
+                    <path d={tear} strokeWidth={0.8} opacity={0.3} />
+                    {embers.map((ember) => (
+                        <path
+                            key={ember.offset}
+                            className="clock-ember"
+                            d={tear}
+                            pathLength={100}
+                            strokeWidth={1}
+                            strokeDasharray={ember.dash}
+                            strokeDashoffset={ember.offset}
+                            strokeLinecap="round"
+                            style={{ animationDuration: `${ember.duration}s`, animationDelay: `${ember.delay}s` }}
+                        />
+                    ))}
+                </g>
                 {isLoaded && <MoonPhase date={time} />}
                 {isLoaded && (
-                    <g filter="url(#clock-lift)">
-                        <g
-                            className="clock-hand"
-                            fill="var(--text)"
-                            stroke="var(--bg-dark)"
-                            strokeWidth={0.3}
-                            style={handStyle(ticks / 120)}
-                        >
-                            <path d="M49.3 56 L50.7 56 L50.6 33 L52 30 L50 22.5 L48 30 L49.4 33 Z" />
+                    <>
+                        <use href="#clock-hour" filter="url(#clock-lift-hour)" />
+                        <g id="clock-hour">
+                            <g className="clock-hand" style={handStyle(ticks / 120)}>
+                                <path d={hourHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
+                                <path
+                                    d={hourHand}
+                                    fill="var(--text-muted)"
+                                    opacity={0.55}
+                                    fillRule="evenodd"
+                                    clipPath="url(#clock-hand-shade)"
+                                />
+                                <path d="M50 33.1 L50.6 31.5 L50 29.9 L49.4 31.5 Z" fill="url(#clock-gilt)" />
+                            </g>
                         </g>
-                        <g
-                            className="clock-hand"
-                            fill="var(--text)"
-                            stroke="var(--bg-dark)"
-                            strokeWidth={0.3}
-                            style={handStyle((ticks - Math.floor(start / 3600) * 3600) / 10)}
-                        >
-                            <path d="M49.3 58 L50.7 58 L50.4 14 L50 6.5 L49.6 14 Z" />
+                        <use href="#clock-minute" filter="url(#clock-lift-minute)" />
+                        <g id="clock-minute">
+                            <g className="clock-hand" style={handStyle((ticks - Math.floor(start / 3600) * 3600) / 10)}>
+                                <path d={minuteHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
+                                <path
+                                    d={minuteHand}
+                                    fill="var(--text-muted)"
+                                    opacity={0.55}
+                                    fillRule="evenodd"
+                                    clipPath="url(#clock-hand-shade)"
+                                />
+                            </g>
+                            <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
                         </g>
-                        <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
-                        <g
-                            className="clock-hand"
-                            fill="none"
-                            stroke="var(--warning-text)"
-                            style={handStyle((ticks - Math.floor(start / 60) * 60) * 6)}
-                        >
-                            <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
-                            <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
+                        <use href="#clock-second" filter="url(#clock-lift-second)" />
+                        <g id="clock-second">
+                            <g
+                                className="clock-hand"
+                                fill="none"
+                                stroke="var(--warning-text)"
+                                style={handStyle((ticks - Math.floor(start / 60) * 60) * 6)}
+                            >
+                                <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
+                                <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
+                            </g>
                         </g>
-                    </g>
+                    </>
                 )}
                 <circle cx={50} cy={50} r={1.8} fill="var(--input-highlight)" />
             </svg>

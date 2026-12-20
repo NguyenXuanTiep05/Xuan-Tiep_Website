@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const NotesOutline = ({ body, onSelect }: { body: string; onSelect: (index: number) => void }) => {
-    const [collapsed, setCollapsed] = useState<number[]>([]);
+    const [expanded, setExpanded] = useState<number[]>([]);
 
     const headings = [];
     let inCode = false;
@@ -17,7 +17,7 @@ const NotesOutline = ({ body, onSelect }: { body: string; onSelect: (index: numb
     }
 
     const toggle = (index: number) => {
-        setCollapsed((prev) => (prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]));
+        setExpanded((prev) => (prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]));
     };
 
     const minLevel = Math.min(...headings.map((heading) => heading.level));
@@ -29,7 +29,7 @@ const NotesOutline = ({ body, onSelect }: { body: string; onSelect: (index: numb
             continue;
         }
         const hasChildren = i + 1 < headings.length && headings[i + 1].level > heading.level;
-        const isCollapsed = collapsed.includes(i);
+        const isCollapsed = !expanded.includes(i);
         const isTop = heading.level === minLevel;
         hiddenBelow = isCollapsed ? heading.level : 7;
 
