@@ -2,11 +2,56 @@
 .focused {
     @apply fixed! w-full! h-full! z-50! inset-0! bg-(--bg-dark) py-10;
 }
-.focused svg {
+.focused .clock-stack {
     width: 100%;
     height: auto;
     flex: 1;
     min-height: 0;
+}
+
+.clock-stack {
+    position: relative;
+    width: var(--clock-size);
+    aspect-ratio: 1;
+    container-type: size;
+    overflow: hidden;
+}
+.clock-stack > *,
+.clock-stack svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.clock-gears,
+.clock-embers,
+.clock-hand {
+    will-change: transform;
+}
+
+.clock-gears {
+    filter: drop-shadow(0.5cqmin 0.9cqmin 1.2cqmin rgb(0 0 0 / 0.85));
+}
+
+.clock-coals {
+    mix-blend-mode: screen;
+}
+
+.clock-embers {
+    filter: blur(0.6cqmin);
+}
+
+.clock-lift-hour {
+    filter: drop-shadow(0.4cqmin 0.8cqmin 0.9cqmin rgb(0 0 0 / 0.75));
+}
+
+.clock-lift-minute {
+    filter: drop-shadow(0.8cqmin 1.4cqmin 1.3cqmin rgb(0 0 0 / 0.7));
+}
+
+.clock-lift-second {
+    filter: drop-shadow(1.1cqmin 1.9cqmin 1.5cqmin rgb(0 0 0 / 0.6));
 }
 
 .clock-hand {

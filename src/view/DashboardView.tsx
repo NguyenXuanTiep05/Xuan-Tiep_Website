@@ -8,7 +8,7 @@ const DashboardView = () => {
             <PageHeader title="Dashboard" />
             <FinanceOverview>
                 <Clock
-                    clockSize="288"
+                    clockSize="288px"
                     svgClassName="h-auto max-w-full"
                     dTimeClassName="num text-base text-(--text-lighter)"
                     containerClassName="max-w-full"
