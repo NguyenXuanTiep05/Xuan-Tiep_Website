@@ -57,7 +57,7 @@ const Escapement = () => {
     return (
         <>
             <g transform="translate(0 13) scale(-1 1) rotate(5.25)">
-                <g style={{ transform: "rotate(calc(var(--tick) * 9deg))" }}>
+                <g className="clock-wheel" style={{ transform: "rotate(calc(var(--tick) * 9deg))" }}>
                     <path d={teeth} fill="url(#clock-steel)" fillRule="evenodd" stroke="var(--steel-dark)" strokeWidth={0.12} />
                     {[0, 72, 144, 216, 288].map((angle) => (
                         <g key={angle}>
@@ -76,7 +76,7 @@ const Escapement = () => {
             <g transform="translate(0 -1.6)">
                 <g transform="translate(-2.3 -5.2)">{jewel(0.28)}</g>
                 <g transform="translate(2.3 -5.2)">{jewel(0.28)}</g>
-                <g style={{ transform: "rotate(calc(var(--beat) * -9deg))" }}>
+                <g className="clock-wheel" style={{ transform: "rotate(calc(var(--beat) * -9deg))" }}>
                     {bar("M -0.6 0.4 C -2.4 1.4 -2.23 2.36 -3.33 4.06", 1.15, "url(#clock-steel)", "var(--steel-dark)")}
                     {bar("M 0.6 0.4 C 2.4 1.4 2.23 2.36 3.33 4.06", 1.15, "url(#clock-steel)", "var(--steel-dark)")}
                     <path

@@ -78,6 +78,7 @@ const drawGear = (gear: (typeof gears)[number], index: number) => {
     return (
         <g key={index} transform={`translate(${gear.x} ${gear.y}) rotate(${gear.phase})`}>
             <g
+                className="clock-wheel"
                 fill={layer.fill}
                 stroke={layer.stroke}
                 strokeWidth={0.3}
@@ -199,15 +200,19 @@ const back = (
     </>
 );
 
+const gearTrain = (
+    <>
+        {gears.map(drawGear)}
+        <g transform="translate(53.29 43.82) rotate(28) scale(0.55) translate(0 -13)">
+            <Escapement />
+        </g>
+    </>
+);
+
 const movement = (
     <>
-        <use href="#clock-movement" filter="url(#clock-depth)" />
-        <g id="clock-movement" className="clock-movement">
-            {gears.map(drawGear)}
-            <g transform="translate(53.29 43.82) rotate(28) scale(0.55) translate(0 -13)">
-                <Escapement />
-            </g>
-        </g>
+        <g filter="url(#clock-depth)">{gearTrain}</g>
+        {gearTrain}
         <circle cx={50} cy={50} r={44} fill="url(#clock-cavity)" />
     </>
 );
@@ -422,6 +427,48 @@ const Clock = ({
 
     const beat = ticks % 2 === 0 ? 1 : -1;
 
+    const hourHandGroup = (
+        <g className="clock-hand" style={handStyle(ticks / 120)}>
+            <path d={hourHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
+            <path
+                d={hourHand}
+                fill="var(--text-muted)"
+                opacity={0.55}
+                fillRule="evenodd"
+                clipPath="url(#clock-hand-shade)"
+            />
+            <path d="M50 33.1 L50.6 31.5 L50 29.9 L49.4 31.5 Z" fill="url(#clock-gilt)" />
+        </g>
+    );
+
+    const minuteHandGroup = (
+        <>
+            <g className="clock-hand" style={handStyle((ticks - Math.floor(start / 3600) * 3600) / 10)}>
+                <path d={minuteHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
+                <path
+                    d={minuteHand}
+                    fill="var(--text-muted)"
+                    opacity={0.55}
+                    fillRule="evenodd"
+                    clipPath="url(#clock-hand-shade)"
+                />
+            </g>
+            <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
+        </>
+    );
+
+    const secondHandGroup = (
+        <g
+            className="clock-hand"
+            fill="none"
+            stroke="var(--warning-text)"
+            style={handStyle((ticks - Math.floor(start / 60) * 60) * 6)}
+        >
+            <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
+            <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
+        </g>
+    );
+
     return (
         <div
             className={`relative flex flex-col justify-center items-center select-none ${containerClassName} ${focus ? "focused" : ""}`}
@@ -458,46 +505,12 @@ const Clock = ({
                 {isLoaded && <MoonPhase date={time} />}
                 {isLoaded && (
                     <>
-                        <use href="#clock-hour" filter="url(#clock-lift-hour)" />
-                        <g id="clock-hour">
-                            <g className="clock-hand" style={handStyle(ticks / 120)}>
-                                <path d={hourHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
-                                <path
-                                    d={hourHand}
-                                    fill="var(--text-muted)"
-                                    opacity={0.55}
-                                    fillRule="evenodd"
-                                    clipPath="url(#clock-hand-shade)"
-                                />
-                                <path d="M50 33.1 L50.6 31.5 L50 29.9 L49.4 31.5 Z" fill="url(#clock-gilt)" />
-                            </g>
-                        </g>
-                        <use href="#clock-minute" filter="url(#clock-lift-minute)" />
-                        <g id="clock-minute">
-                            <g className="clock-hand" style={handStyle((ticks - Math.floor(start / 3600) * 3600) / 10)}>
-                                <path d={minuteHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
-                                <path
-                                    d={minuteHand}
-                                    fill="var(--text-muted)"
-                                    opacity={0.55}
-                                    fillRule="evenodd"
-                                    clipPath="url(#clock-hand-shade)"
-                                />
-                            </g>
-                            <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
-                        </g>
-                        <use href="#clock-second" filter="url(#clock-lift-second)" />
-                        <g id="clock-second">
-                            <g
-                                className="clock-hand"
-                                fill="none"
-                                stroke="var(--warning-text)"
-                                style={handStyle((ticks - Math.floor(start / 60) * 60) * 6)}
-                            >
-                                <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
-                                <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
-                            </g>
-                        </g>
+                        <g filter="url(#clock-lift-hour)">{hourHandGroup}</g>
+                        {hourHandGroup}
+                        <g filter="url(#clock-lift-minute)">{minuteHandGroup}</g>
+                        {minuteHandGroup}
+                        <g filter="url(#clock-lift-second)">{secondHandGroup}</g>
+                        {secondHandGroup}
                     </>
                 )}
                 <circle cx={50} cy={50} r={1.8} fill="var(--input-highlight)" />

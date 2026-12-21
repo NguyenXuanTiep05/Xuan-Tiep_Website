@@ -22,22 +22,8 @@
     }
 }
 
-@property --tick {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
-}
-
-@property --beat {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 1;
-}
-
-.clock-movement {
-    transition:
-        --tick 275ms var(--ease-recoil),
-        --beat 275ms var(--ease-recoil);
+.clock-wheel {
+    transition: transform 275ms var(--ease-recoil);
 }
 
 .clock-creep {
@@ -96,6 +82,12 @@
 
 .clock-balance {
     animation: var(--swing) 1s ease-out;
+}
+
+:active-view-transition .clock-ember,
+:active-view-transition .clock-creep,
+:active-view-transition .clock-balance {
+    animation-play-state: paused;
 }
 
 @keyframes swing-right {

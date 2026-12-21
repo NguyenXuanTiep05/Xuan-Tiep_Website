@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import axios from "axios";
 import { apiClient } from "@/api/client";
 import Breakdown from "@/components/finance/Breakdown";
@@ -15,6 +16,7 @@ import DateRangePicker from "@/components/finance/DateRangePicker";
 import { currentMonth, round, toParam } from "@/lib/format";
 
 const FinanceView = ({ savedRange }: { savedRange?: string }) => {
+    const router = useRouter();
     const [data, setData] = useState<FinanceOverviewDto>();
     const [error, setError] = useState("");
     const [added, setAdded] = useState("");
@@ -49,6 +51,7 @@ const FinanceView = ({ savedRange }: { savedRange?: string }) => {
     const changeRange = (from: Date, to: Date) => {
         setRange({ from, to });
         document.cookie = `financeRange=${toParam(from)}_${toParam(to)}; path=/; max-age=31536000`;
+        router.refresh();
     };
 
     const addRecord = (record: FinanceChangeDto) => {

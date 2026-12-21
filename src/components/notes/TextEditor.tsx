@@ -2,8 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import type Vditor from "vditor";
+import { transitionEnd } from "@/lib/transitions";
 import "vditor/dist/index.css";
 import "@/assets/TextEditor.css";
+
+let kept: { element: HTMLDivElement; editor: Vditor; ready: boolean; shown: string } | null = null;
+let latestValue = "";
+let onInput: (markdown: string) => void = () => {};
+
+const syncValue = () => {
+    if (!kept || !kept.ready || kept.shown === latestValue) {
+        return;
+    }
+    kept.shown = latestValue;
+    kept.editor.setValue(latestValue, true);
+};
 
 const TextEditor = ({
     value,
@@ -15,24 +28,27 @@ const TextEditor = ({
     placeholder?: string;
 }) => {
     const containerRef = useRef<HTMLDivElement>(null);
-    const editorRef = useRef<Vditor | null>(null);
-    const readyRef = useRef(false);
-
-    const onChangeRef = useRef(onChange);
 
     useEffect(() => {
         let cancelled = false;
-        let instance: Vditor | null = null;
+        onInput = onChange;
 
         const load = async () => {
+            if (kept) {
+                containerRef.current!.append(kept.element);
+                return;
+            }
+            await transitionEnd();
             const { default: VditorClass } = await import("vditor");
-            if (cancelled || !containerRef.current) {
+            if (cancelled) {
                 return;
             }
 
-            instance = new VditorClass(containerRef.current, {
+            const element = document.createElement("div");
+            containerRef.current!.append(element);
+            const editor = new VditorClass(element, {
                 mode: "ir",
-                value,
+                value: latestValue,
                 placeholder,
                 theme: "dark",
                 preview: { mode: "editor", theme: { current: "dark" } },
@@ -42,43 +58,39 @@ const TextEditor = ({
                 toolbar: [],
                 cache: { enable: false },
                 cdn: "/vditor",
-                input: (md) => onChangeRef.current(md),
+                input: (md) => {
+                    kept!.shown = md;
+                    onInput(md);
+                },
                 keydown: (e) => {
                     if (!e.ctrlKey || e.altKey || e.key.toLowerCase() !== "e") {
                         return;
                     }
                     e.preventDefault();
-                    const code = editorRef.current?.getCurrentMode() === "ir" ? "Digit9" : "Digit8";
+                    const code = editor.getCurrentMode() === "ir" ? "Digit9" : "Digit8";
                     e.target?.dispatchEvent(
                         new KeyboardEvent("keydown", { code, ctrlKey: true, altKey: true, bubbles: true }),
                     );
                 },
                 after: () => {
-                    readyRef.current = true;
+                    kept!.ready = true;
+                    syncValue();
                 },
             });
-
-            editorRef.current = instance;
+            kept = { element, editor, ready: false, shown: latestValue };
         };
         load();
 
         return () => {
             cancelled = true;
-            readyRef.current = false;
-            instance?.destroy();
-            editorRef.current = null;
+            kept?.element.remove();
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
-        const editor = editorRef.current;
-        if (!editor || !readyRef.current) {
-            return;
-        }
-        if (editor.getValue().trimEnd() !== value.trimEnd()) {
-            editor.setValue(value);
-        }
+        latestValue = value;
+        syncValue();
     }, [value]);
 
     return (

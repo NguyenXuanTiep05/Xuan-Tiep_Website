@@ -6,6 +6,7 @@ import { apiClient } from "@/api/client";
 import Emblem from "@/components/shared/Emblem";
 import ErrorMessage from "@/components/shared/ErrorMessage";
 import { isTextField, skipShortcut, tabs } from "@/lib/shortcuts";
+import { finishTransition } from "@/lib/transitions";
 import "@/assets/Header.css";
 
 const directionTo = (pathname: string, href: string) => {
@@ -65,6 +66,7 @@ const Header = () => {
                 clearTimeout(timer);
                 const tab = tabs.find((t) => t.key === key);
                 if (tab) {
+                    finishTransition();
                     router.push(tab.href, { transitionTypes: directionTo(pathname, tab.href) });
                 }
                 return;
@@ -78,6 +80,7 @@ const Header = () => {
                 return;
             }
             if (e.key === "?") {
+                finishTransition();
                 router.push("/help", { transitionTypes: directionTo(pathname, "/help") });
             }
         };
@@ -101,6 +104,8 @@ const Header = () => {
                 key={tab.href}
                 href={tab.href}
                 transitionTypes={directionTo(pathname, tab.href)}
+                prefetch
+                onClick={finishTransition}
                 className={`${pathname === tab.href ? "masthead__link masthead__link--active" : "masthead__link"} ${className}`}
                 style={{ "--delay": delay } as CSSProperties}
             >
@@ -123,7 +128,7 @@ const Header = () => {
                     {tabLink(tabs[1], "1.25s")}
                 </div>
             </div>
-            <Link href="/" transitionTypes={directionTo(pathname, "/")} className="masthead__home flex flex-col items-center px-8 max-tablet:px-2 max-phone:col-span-2 max-phone:row-start-1">
+            <Link href="/" transitionTypes={directionTo(pathname, "/")} prefetch onClick={finishTransition} className="masthead__home flex flex-col items-center px-8 max-tablet:px-2 max-phone:col-span-2 max-phone:row-start-1">
                 <Emblem className="masthead__emblem size-9" />
                 <h1 className="masthead__name font-display text-[17px] text-(--text) max-tablet:hidden">Xuan Tiep</h1>
             </Link>
