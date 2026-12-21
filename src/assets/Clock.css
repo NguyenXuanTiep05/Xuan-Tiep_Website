@@ -42,16 +42,16 @@
     filter: blur(0.6cqmin);
 }
 
-.clock-lift-hour {
-    filter: drop-shadow(0.4cqmin 0.8cqmin 0.9cqmin rgb(0 0 0 / 0.75));
+.clock-shadow-hour {
+    translate: 0.4cqmin 0.8cqmin;
 }
 
-.clock-lift-minute {
-    filter: drop-shadow(0.8cqmin 1.4cqmin 1.3cqmin rgb(0 0 0 / 0.7));
+.clock-shadow-minute {
+    translate: 0.8cqmin 1.4cqmin;
 }
 
-.clock-lift-second {
-    filter: drop-shadow(1.1cqmin 1.9cqmin 1.5cqmin rgb(0 0 0 / 0.6));
+.clock-shadow-second {
+    translate: 1.1cqmin 1.9cqmin;
 }
 
 .clock-hand {

@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
+import { CSSProperties, Fragment, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 import "@/assets/Clock.css";
 import Escapement from "@/components/shared/Escapement";
@@ -27,6 +27,9 @@ const embers = [
 const shadows = [
     { id: "clock-shadow", dx: 0.9, dy: 1.7, blur: 2, opacity: 1 },
     { id: "clock-press", dx: 0.2, dy: 0.35, blur: 0.12, opacity: 0.7 },
+    { id: "clock-hour-shadow", dx: 0, dy: 0, blur: 0.9, opacity: 0.75 },
+    { id: "clock-minute-shadow", dx: 0, dy: 0, blur: 1.3, opacity: 0.7 },
+    { id: "clock-second-shadow", dx: 0, dy: 0, blur: 1.5, opacity: 0.6 },
 ];
 
 const hourHand =
@@ -292,6 +295,35 @@ const dial = (
     </>
 );
 
+const hourFace = (
+    <>
+        <path d={hourHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
+        <path d={hourHand} fill="var(--text-muted)" opacity={0.55} fillRule="evenodd" clipPath="url(#clock-hand-shade)" />
+        <path d="M50 33.1 L50.6 31.5 L50 29.9 L49.4 31.5 Z" fill="url(#clock-gilt)" />
+    </>
+);
+
+const minuteFace = (
+    <>
+        <path d={minuteHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
+        <path d={minuteHand} fill="var(--text-muted)" opacity={0.55} fillRule="evenodd" clipPath="url(#clock-hand-shade)" />
+        <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
+    </>
+);
+
+const secondFace = (
+    <g fill="none" stroke="var(--warning-text)">
+        <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
+        <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
+    </g>
+);
+
+const hands = [
+    { name: "hour", face: hourFace },
+    { name: "minute", face: minuteFace },
+    { name: "second", face: secondFace },
+];
+
 const forward = (prev: number, next: number) => {
     const delta = (((next - prev) % 43200) + 43200) % 43200;
     return prev + delta;
@@ -400,6 +432,12 @@ const Clock = ({
 
     const beat = ticks % 2 === 0 ? 1 : -1;
 
+    const angles: Record<string, number> = {
+        hour: ticks / 120,
+        minute: (ticks - Math.floor(start / 3600) * 3600) / 10,
+        second: (ticks - Math.floor(start / 60) * 60) * 6,
+    };
+
     return (
         <div
             className={`relative flex flex-col justify-center items-center select-none ${containerClassName} ${focus ? "focused" : ""}`}
@@ -460,52 +498,17 @@ const Clock = ({
                         ))}
                     </g>
                 </svg>
-                {isLoaded && (
-                    <>
-                        <div className="clock-lift-hour">
-                            <svg viewBox="0 0 100 100" className="clock-hand" style={handStyle(ticks / 120)}>
-                                <path d={hourHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
-                                <path
-                                    d={hourHand}
-                                    fill="var(--text-muted)"
-                                    opacity={0.55}
-                                    fillRule="evenodd"
-                                    clipPath="url(#clock-hand-shade)"
-                                />
-                                <path d="M50 33.1 L50.6 31.5 L50 29.9 L49.4 31.5 Z" fill="url(#clock-gilt)" />
+                {isLoaded &&
+                    hands.map((hand) => (
+                        <Fragment key={hand.name}>
+                            <svg viewBox="0 0 100 100" className={`clock-hand clock-shadow-${hand.name}`} style={handStyle(angles[hand.name])}>
+                                <g filter={`url(#clock-${hand.name}-shadow)`}>{hand.face}</g>
                             </svg>
-                        </div>
-                        <div className="clock-lift-minute">
-                            <svg
-                                viewBox="0 0 100 100"
-                                className="clock-hand"
-                                style={handStyle((ticks - Math.floor(start / 3600) * 3600) / 10)}
-                            >
-                                <path d={minuteHand} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} fillRule="evenodd" />
-                                <path
-                                    d={minuteHand}
-                                    fill="var(--text-muted)"
-                                    opacity={0.55}
-                                    fillRule="evenodd"
-                                    clipPath="url(#clock-hand-shade)"
-                                />
-                                <circle cx={50} cy={50} r={2.4} fill="var(--text)" stroke="var(--bg-dark)" strokeWidth={0.3} />
+                            <svg viewBox="0 0 100 100" className="clock-hand" style={handStyle(angles[hand.name])}>
+                                {hand.face}
                             </svg>
-                        </div>
-                        <div className="clock-lift-second">
-                            <svg
-                                viewBox="0 0 100 100"
-                                className="clock-hand"
-                                fill="none"
-                                stroke="var(--warning-text)"
-                                style={handStyle((ticks - Math.floor(start / 60) * 60) * 6)}
-                            >
-                                <path d="M50 8 L50 56.2 M50 59.8 L50 63" strokeWidth={0.4} />
-                                <circle cx={50} cy={58} r={1.8} strokeWidth={0.5} />
-                            </svg>
-                        </div>
-                    </>
-                )}
+                        </Fragment>
+                    ))}
                 <svg viewBox="0 0 100 100">
                     <circle cx={50} cy={50} r={1.8} fill="var(--input-highlight)" />
                 </svg>

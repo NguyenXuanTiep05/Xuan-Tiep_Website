@@ -95,7 +95,7 @@ const TextEditor = ({
 
     return (
         <div className="notes-editor">
-            <div ref={containerRef} />
+            <div ref={containerRef} className="h-full" />
         </div>
     );
 };
