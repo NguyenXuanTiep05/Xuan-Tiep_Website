@@ -1,6 +1,5 @@
 import NotesView from "@/view/NotesView";
 import type { Metadata } from "next";
-import PageTransition from "@/components/shared/PageTransition";
 
 export const metadata: Metadata = {
     title: "Notes",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-    return (
-        <PageTransition>
-            <NotesView />
-        </PageTransition>
-    );
+    return <NotesView />;
 }

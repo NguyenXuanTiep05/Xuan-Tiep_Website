@@ -1,6 +1,5 @@
 import HelpView from "@/view/HelpView";
 import type { Metadata } from "next";
-import PageTransition from "@/components/shared/PageTransition";
 
 export const metadata: Metadata = {
     title: "Help",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-    return (
-        <PageTransition>
-            <HelpView />
-        </PageTransition>
-    );
+    return <HelpView />;
 }

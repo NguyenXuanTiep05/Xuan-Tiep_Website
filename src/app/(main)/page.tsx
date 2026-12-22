@@ -1,6 +1,5 @@
 import DashboardView from "@/view/DashboardView";
 import type { Metadata } from "next";
-import PageTransition from "@/components/shared/PageTransition";
 
 export const metadata: Metadata = {
     title: "Dashboard",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-    return (
-        <PageTransition>
-            <DashboardView />
-        </PageTransition>
-    );
+    return <DashboardView />;
 }

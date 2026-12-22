@@ -60,7 +60,7 @@ const NotesView = () => {
             </NotesSidebar>
             <section className="flex flex-1 min-h-0 min-w-0 flex-col">
                 <p className="flex h-11 shrink-0 items-center px-4 text-sm whitespace-nowrap text-(--text-muted)">
-                    Notes
+                    <span data-curtain-title="fade">Notes</span>
                     <span className="mx-2 text-(--ornament)">/</span>
                     <span className="truncate text-(--text-lighter)">{getTitle(active.body)}</span>
                 </p>

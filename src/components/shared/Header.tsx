@@ -1,27 +1,42 @@
 "use client";
-import { CSSProperties, useEffect, useState, ViewTransition } from "react";
+import { CSSProperties, useEffect, useEffectEvent, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { apiClient } from "@/api/client";
 import Emblem from "@/components/shared/Emblem";
 import ErrorMessage from "@/components/shared/ErrorMessage";
+import Curtain, { textures } from "@/components/transition/Curtain";
 import { isTextField, skipShortcut, tabs } from "@/lib/shortcuts";
-import { finishTransition } from "@/lib/transitions";
 import "@/assets/Header.css";
-
-const directionTo = (pathname: string, href: string) => {
-    if (href === "/help") {
-        return ["nav-back"];
-    }
-    const current = tabs.findIndex((tab) => tab.href === pathname);
-    const next = tabs.findIndex((tab) => tab.href === href);
-    return [next > current ? "nav-forward" : "nav-back"];
-};
 
 const Header = () => {
     const [error, setError] = useState("");
     const router = useRouter();
     const pathname = usePathname();
+    const [curtain, setCurtain] = useState<{ href: string; id: number } | null>(null);
+    const [shownPath, setShownPath] = useState(pathname);
+
+    const startCurtain = (href: string) => {
+        if (!tabs.some((tab) => tab.href === href) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+        setCurtain((prev) => ({ href, id: (prev?.id ?? 0) + 1 }));
+    };
+
+    const play = (href: string) => {
+        if (href !== pathname) {
+            startCurtain(href);
+        }
+    };
+
+    const playFromKey = useEffectEvent(play);
+
+    if (pathname !== shownPath) {
+        setShownPath(pathname);
+        if (curtain?.href !== pathname) {
+            startCurtain(pathname);
+        }
+    }
 
     const logOut = async () => {
         setError("");
@@ -47,6 +62,15 @@ const Header = () => {
     }, []);
 
     useEffect(() => {
+        const timer = setTimeout(() => {
+            for (const url of textures) {
+                new Image().src = url;
+            }
+        }, 4500);
+        return () => clearTimeout(timer);
+    }, []);
+
+    useEffect(() => {
         let waitingForKey = false;
         let timer: ReturnType<typeof setTimeout>;
 
@@ -66,8 +90,8 @@ const Header = () => {
                 clearTimeout(timer);
                 const tab = tabs.find((t) => t.key === key);
                 if (tab) {
-                    finishTransition();
-                    router.push(tab.href, { transitionTypes: directionTo(pathname, tab.href) });
+                    playFromKey(tab.href);
+                    router.push(tab.href);
                 }
                 return;
             }
@@ -80,8 +104,7 @@ const Header = () => {
                 return;
             }
             if (e.key === "?") {
-                finishTransition();
-                router.push("/help", { transitionTypes: directionTo(pathname, "/help") });
+                router.push("/help");
             }
         };
 
@@ -92,20 +115,15 @@ const Header = () => {
         };
     }, [router, pathname]);
 
-    const underline = (
-        <ViewTransition name="nav-underline" share="nav-underline" default="none">
-            <span className="absolute inset-x-3 bottom-0 h-px bg-(--input-highlight)"></span>
-        </ViewTransition>
-    );
+    const underline = <span className="masthead__underline absolute inset-x-3 bottom-0 h-px bg-(--input-highlight)"></span>;
 
     const tabLink = (tab: { label: string; href: string }, delay: string, className = "") => {
         return (
             <Link
                 key={tab.href}
                 href={tab.href}
-                transitionTypes={directionTo(pathname, tab.href)}
                 prefetch
-                onClick={finishTransition}
+                onClick={() => play(tab.href)}
                 className={`${pathname === tab.href ? "masthead__link masthead__link--active" : "masthead__link"} ${className}`}
                 style={{ "--delay": delay } as CSSProperties}
             >
@@ -128,7 +146,7 @@ const Header = () => {
                     {tabLink(tabs[1], "1.25s")}
                 </div>
             </div>
-            <Link href="/" transitionTypes={directionTo(pathname, "/")} prefetch onClick={finishTransition} className="masthead__home flex flex-col items-center px-8 max-tablet:px-2 max-phone:col-span-2 max-phone:row-start-1">
+            <Link href="/" prefetch onClick={() => play("/")} className="masthead__home flex flex-col items-center px-8 max-tablet:px-2 max-phone:col-span-2 max-phone:row-start-1">
                 <Emblem className="masthead__emblem size-9" />
                 <h1 className="masthead__name font-display text-[17px] text-(--text) max-tablet:hidden">Xuan Tiep</h1>
             </Link>
@@ -147,6 +165,7 @@ const Header = () => {
                 </button>
             </div>
             <span className="masthead__glint pointer-events-none absolute inset-x-0 bottom-0 h-1" aria-hidden="true"></span>
+            {curtain && <Curtain key={curtain.id} href={curtain.href} onDone={() => setCurtain(null)} />}
         </nav>
     );
 };

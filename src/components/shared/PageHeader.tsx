@@ -9,7 +9,7 @@ const PageHeader = ({
 }) => {
     return (
         <header className="mb-8 flex shrink-0 flex-col items-center text-center">
-            <h1 className="foil font-display text-[2.75rem] leading-tight font-medium tracking-tight max-tablet:text-4xl">
+            <h1 data-curtain-title className="foil font-display text-[2.75rem] leading-tight font-medium tracking-tight max-tablet:text-4xl">
                 {title}
             </h1>
             {children ? (

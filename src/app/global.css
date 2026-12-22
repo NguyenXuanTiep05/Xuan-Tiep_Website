@@ -139,6 +139,28 @@
     .intro .slide-in > :nth-child(n + 4) {
         animation-delay: 1.8s;
     }
+
+    .curtain-on .slide-in > * {
+        animation-delay: 1.45s;
+    }
+    .curtain-on .slide-in > :nth-child(2) {
+        animation-delay: 1.53s;
+    }
+    .curtain-on .slide-in > :nth-child(3) {
+        animation-delay: 1.61s;
+    }
+    .curtain-on .slide-in > :nth-child(n + 4) {
+        animation-delay: 1.69s;
+    }
+    .curtain-on .slide-in > header {
+        animation: none;
+    }
+    .curtain-on .slide-in > header > :not([data-curtain-title]) {
+        animation: var(--animate-fade-in) 1.45s backwards;
+    }
+    .curtain-on [data-curtain-title] {
+        opacity: 0;
+    }
 }
 
 @keyframes slide-in {
@@ -344,6 +366,10 @@
     .intro .rule-grow {
         animation-delay: 1.65s;
     }
+    .curtain-on .flourish-line,
+    .curtain-on .rule-grow {
+        animation-delay: 1.3s;
+    }
     .intro .fill {
         animation-delay: 2s;
     }
@@ -527,70 +553,6 @@
 @keyframes scroll-shadow {
     to {
         box-shadow: 0 10px 12px -10px rgb(0 0 0 / 0.8);
-    }
-}
-
-::view-transition-group(.nav-underline) {
-    animation-duration: 0.45s;
-    animation-timing-function: var(--ease-punch);
-}
-
-::view-transition-old(.page-out) {
-    animation: page-out 0.15s ease-in both;
-}
-
-::view-transition-new(.page-in) {
-    animation: fade-in 0.2s ease-out 0.1s both;
-}
-
-::view-transition-old(.page-to-left) {
-    animation: page-to-left 0.2s ease-in both;
-}
-
-::view-transition-old(.page-to-right) {
-    animation: page-to-right 0.2s ease-in both;
-}
-
-::view-transition-new(.page-from-right) {
-    animation: page-from-right 0.45s var(--ease-punch) 0.1s both;
-}
-
-::view-transition-new(.page-from-left) {
-    animation: page-from-left 0.45s var(--ease-punch) 0.1s both;
-}
-
-@keyframes page-to-left {
-    to {
-        opacity: 0;
-        translate: -48px 0;
-    }
-}
-
-@keyframes page-to-right {
-    to {
-        opacity: 0;
-        translate: 48px 0;
-    }
-}
-
-@keyframes page-from-right {
-    from {
-        opacity: 0;
-        translate: 48px 0;
-    }
-}
-
-@keyframes page-from-left {
-    from {
-        opacity: 0;
-        translate: -48px 0;
-    }
-}
-
-@keyframes page-out {
-    to {
-        opacity: 0;
-        translate: 0 -8px;
     }
 }
 

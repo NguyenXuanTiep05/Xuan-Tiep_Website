@@ -131,7 +131,10 @@
 
 :active-view-transition .clock-ember,
 :active-view-transition .clock-creep,
-:active-view-transition .clock-balance {
+:active-view-transition .clock-balance,
+.curtain-on .clock-ember,
+.curtain-on .clock-creep,
+.curtain-on .clock-balance {
     animation-play-state: paused;
 }
 
